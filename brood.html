@@ -38,7 +38,7 @@
    "genre": ["Survival", "Simulation"],
    "playMode": ["SinglePlayer", "MultiPlayer"],
    "numberOfPlayers": {"@type": "QuantitativeValue", "minValue": 1, "maxValue": 4},
-   "softwareVersion": "0.9.27 (Early Access)",
+   "softwareVersion": "0.9.28 (Early Access)",
    "fileSize": "467 MB",
    "downloadUrl": "https://collbusinesssolutions.com/brood.html#download",
    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
@@ -178,11 +178,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;
     <p class="lead">A spider survival game. Hatch as one of 12 real spider species, hunt, spin webs and molt your way up from a tiny spiderling, on an island and a backyard garden where you are the top predator. Play alone or online with up to 12 players.</p>
     <div class="dl">
       <button class="btn" id="get" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>Download for Windows (free)</button>
-      <span class="facts">Version 0.9.27 · Early Access<br>489 MB · Windows 10 or 11 (64-bit)</span>
+      <span class="facts">Version 0.9.28 · Early Access<br>489 MB · Windows 10 or 11 (64-bit)</span>
     </div>
     <div class="dl" id="android" style="margin-top:12px">
       <button class="btn" id="getapk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>Download for Android (free)</button>
-      <span class="facts">Version 0.9.27 · Early Access, phone build<br>288 MB · Android 10 or newer, 64-bit phone</span>
+      <span class="facts">Version 0.9.28 · Early Access, phone build<br>288 MB · Android 10 or newer, 64-bit phone</span>
     </div>
     <div class="prog" id="prog" aria-live="polite"><div class="bar"><i id="bar"></i></div><p id="msg">Starting…</p></div>
    </div>
@@ -228,7 +228,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;
   <section aria-labelledby="h-install">
     <h2 id="h-install">How to install</h2>
     <ol class="steps">
-      <li>Click <b>Download for Windows</b> above. Keep the page open until it says it's done (about 20 seconds on a fast connection).</li>
+      <li>Click <b>Download for Windows</b> above. Your browser downloads <b>Brood-Setup.exe</b> (about 490 MB).</li>
       <li>Open <b>Brood-Setup.exe</b> from your browser's downloads (click it at the top right of the browser, or find it in your <b>Downloads</b> folder). If Windows shows <b>"Windows protected your PC"</b>, click <b>More info</b>, then <b>Run anyway</b> (the game is new, so Windows doesn't know it yet).</li>
       <li>That's it: Brood installs itself, puts a <b>Brood</b> shortcut on your desktop and in the Start menu, and starts. Next time, just double-click the desktop shortcut.</li>
       <li>The first time you host an online game, Windows may ask whether Brood can use your network. Click <b>Allow</b> so friends can join.</li>
@@ -236,14 +236,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;
     <div class="card" style="margin-top:20px;max-width:820px">
       <h3>Prefer PowerShell?</h3>
       <p>This one command downloads Brood, installs it, puts the shortcut on your desktop and starts the game. Paste it into PowerShell (Start menu, type <b>PowerShell</b>) and press Enter.</p>
-      <div class="ps"><pre id="pscmd">$s="$env:TEMP\Brood-Setup.exe"; $b="https://raw.githubusercontent.com/jeremymcollins89-prog/coll-landing-page/main/downloads/brood/setup/0.9.27/Brood-Setup.exe"; $o=[IO.File]::Create($s); foreach($n in 1..10){ $p="$s.part"; Invoke-WebRequest ("$b.{0:D3}" -f $n) -OutFile $p -UseBasicParsing; $i=[IO.File]::OpenRead($p); $i.CopyTo($o); $i.Close(); Remove-Item $p }; $o.Close(); Start-Process $s -ArgumentList '/S'</pre><button type="button" id="copyps">Copy</button></div>
+      <div class="ps"><pre id="pscmd">$ProgressPreference='SilentlyContinue'; $s="$env:TEMP\Brood-Setup.exe"; Invoke-WebRequest "https://github.com/jeremymcollins89-prog/coll-landing-page/releases/download/brood-latest/Brood-Setup.exe" -OutFile $s -UseBasicParsing; Start-Process $s -ArgumentList '/S'</pre><button type="button" id="copyps">Copy</button></div>
     </div>
   </section>
 
   <section aria-labelledby="h-phone">
     <h2 id="h-phone">On your Android phone</h2>
     <ol class="steps">
-      <li>On your phone, open this page in <b>Chrome</b> and tap <b>Download for Android</b>. Keep the page open until it says it's done (about a minute on Wi-Fi).</li>
+      <li>On your phone, open this page in <b>Chrome</b> and tap <b>Download for Android</b>. Chrome downloads <b>Brood.apk</b> (about 290 MB).</li>
       <li>Tap <b>Open</b> on the download message (or open <b>Brood.apk</b> from <b>Files &gt; Downloads</b>).</li>
       <li>The first time, Android says Chrome isn't allowed to install apps: tap <b>Settings</b>, turn on <b>Allow from this source</b>, then go back and tap <b>Install</b>. If Play Protect asks about an unknown app, tap <b>More details &gt; Install anyway</b>.</li>
       <li>Open <b>Brood</b> from your home screen. Turn the phone sideways.</li>
@@ -300,89 +300,22 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;
 
 <script>
 (function(){
-  var RAW = 'https://raw.githubusercontent.com/jeremymcollins89-prog/coll-landing-page/main';
+  // The game files live on the website's releases page (one file each, from GitHub's download network).
+  var REL = 'https://github.com/jeremymcollins89-prog/coll-landing-page/releases/download/brood-latest/';
   var KINDS = {
-    win: {dir: '/downloads/brood/setup/0.9.27/', btn: 'get', done: function(n){ return 'Done! Click ' + n + ' in your browser\'s downloads (top right) to install. It puts a Brood shortcut on your desktop and starts the game.'; }, type: 'application/octet-stream'},
-    apk: {dir: '/downloads/brood/android/0.9.27/', btn: 'getapk', done: function(n){ return 'Done! Tap Open on the download message (or open ' + n + ' from Files > Downloads) and tap Install.'; }, type: 'application/vnd.android.package-archive'}
+    win: {file: 'Brood-Setup.exe', btn: 'get', done: 'Your download has started (about 490 MB). When it finishes, click Brood-Setup.exe in your browser\'s downloads (top right) to install - it puts a Brood shortcut on your desktop and starts the game.'},
+    apk: {file: 'Brood.apk', btn: 'getapk', done: 'Your download has started (about 290 MB). When it finishes, tap Open on the download message (or open Brood.apk from Files > Downloads) and tap Install.'}
   };
-  var BASE, kind;
-  var btn = document.getElementById('get'), prog = document.getElementById('prog'), bar = document.getElementById('bar'), msg = document.getElementById('msg');
-  var busy = false;
-  function mb(n){ return (n / 1000000).toFixed(0) + ' MB'; }
+  var prog = document.getElementById('prog'), bar = document.getElementById('bar'), msg = document.getElementById('msg');
   function say(t, err){ msg.textContent = t; msg.className = err ? 'err' : ''; }
-
-  // Fetch one piece, reporting bytes as they arrive. Tries up to 3 times.
-  async function getPart(url, onBytes){
-    for (var attempt = 1; ; attempt++){
-      try {
-        var r = await fetch(url);
-        if (!r.ok) throw new Error('HTTP ' + r.status);
-        var reader = r.body.getReader(), chunks = [], got = 0;
-        for (;;){
-          var x = await reader.read();
-          if (x.done) break;
-          chunks.push(x.value); got += x.value.length; onBytes(x.value.length);
-        }
-        return {chunks: chunks, size: got};
-      } catch (e) {
-        if (attempt >= 3) throw e;
-        await new Promise(function(res){ setTimeout(res, 1500 * attempt); });
-      }
-    }
-  }
-
-  async function download(which){
-    if (busy) return; busy = true;
-    kind = KINDS[which]; BASE = RAW + kind.dir; btn = document.getElementById(kind.btn);
-    btn.disabled = true; prog.classList.add('on'); bar.style.width = '0%'; say('Getting ready…');
-    var writable = null, blobs = [];
-    try {
-      // Always ask for the newest version first, so a page the browser kept from before an update still works.
-      try {
-        var L = await (await fetch(RAW + '/downloads/brood/latest.json', {cache: 'no-store'})).json();
-        var mp = which === 'apk' ? L.apk : L.win;
-        if (mp){ kind.dir = '/' + mp.replace(/manifest\.json$/, ''); BASE = RAW + kind.dir; }
-      } catch (e) {}
-      var m = await (await fetch(BASE + 'manifest.json', {cache: 'no-store'})).json();
-      // Chrome and Edge can write straight to a file you pick (no big memory use).
-      if (false && window.showSaveFilePicker){ // (the browser's own download is one click to open, so no file picker)
-        try {
-          var h = await window.showSaveFilePicker({suggestedName: m.name, types: [{description: 'Zip file', accept: {'application/zip': ['.zip']}}]});
-          writable = await h.createWritable();
-        } catch (e) { if (e && e.name === 'AbortError'){ throw {quiet: true}; } writable = null; }
-      }
-      var done = 0, total = m.size, t0 = Date.now();
-      for (var i = 0; i < m.parts.length; i++){
-        var before = done;
-        var part = await getPart(BASE + m.parts[i].file, function(n){
-          done += n;
-          bar.style.width = (100 * done / total).toFixed(1) + '%';
-          var secs = (Date.now() - t0) / 1000, rate = done / Math.max(secs, 0.5);
-          if (done < 15000000) secs = 0; // wait for a fair speed reading before guessing the time
-          var left = Math.max(0, (total - done) / Math.max(rate, 1));
-          say('Downloading… ' + mb(done) + ' of ' + mb(total) + (secs > 3 ? ' · about ' + (left > 90 ? Math.ceil(left / 60) + ' min' : Math.ceil(left) + ' s') + ' left' : ''));
-        });
-        if (part.size !== m.parts[i].size){ done = before; throw new Error('piece ' + (i + 1) + ' came down incomplete'); }
-        if (writable){ for (var c = 0; c < part.chunks.length; c++) await writable.write(part.chunks[c]); }
-        else blobs.push(new Blob(part.chunks));
-      }
-      if (writable){ await writable.close(); say('Done! Open ' + m.name + ' to install Brood and get the desktop shortcut.'); }
-      else {
-        var file = new Blob(blobs, {type: kind.type});
-        var a = document.createElement('a');
-        a.href = URL.createObjectURL(file); a.download = m.name;
-        document.body.appendChild(a); a.click(); a.remove();
-        setTimeout(function(){ URL.revokeObjectURL(a.href); }, 120000);
-        say(kind.done(m.name));
-      }
-      bar.style.width = '100%';
-      if (window.gtag) try { gtag('event', 'brood_download', {version: m.version, platform: which}); } catch (e) {}
-    } catch (e) {
-      if (writable) try { await writable.abort(); } catch (x) {}
-      if (e && e.quiet){ prog.classList.remove('on'); }
-      else say('The download stopped (' + (e && e.message ? e.message : 'network error') + '). ' + (which === 'apk' ? 'Tap the button to try again.' : 'Click the button to try again, or use the PowerShell command below.'), true);
-    }
-    btn.disabled = false; busy = false;
+  function download(which){
+    var k = KINDS[which];
+    var a = document.createElement('a');
+    a.href = REL + k.file; a.rel = 'noopener';
+    document.body.appendChild(a); a.click(); a.remove();
+    prog.classList.add('on'); bar.style.width = '100%';
+    say(k.done);
+    if (window.gtag) try { gtag('event', 'brood_download', {platform: which}); } catch (e) {}
   }
   document.getElementById('get').addEventListener('click', function(){ download('win'); });
   document.getElementById('getapk').addEventListener('click', function(){ download('apk'); });

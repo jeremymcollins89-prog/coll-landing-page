@@ -1,0 +1,50 @@
+# Publishes a Brood build to the release the website's download buttons, the PowerShell command and the game's
+# own Update button point at:
+#   https://github.com/<owner>/coll-landing-page/releases/download/brood-latest/Brood-Setup.exe
+#   https://github.com/<owner>/coll-landing-page/releases/download/brood-latest/Brood.apk
+# The build arrives in pieces on a short-lived "brood-upload" branch (version.txt, sums.txt, Brood-Setup.exe.NNN,
+# Brood.apk.NNN). This joins them, checks them, replaces the brood-latest release, then deletes the branch - so the
+# big files never stay in the website's history. (Not marked "latest": the Windows apps' links use that.)
+name: Brood release
+
+on:
+  push:
+    branches: [brood-upload]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: brood-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: brood-upload
+
+      - name: Join and check the files
+        run: |
+          set -e
+          V=$(tr -d '\r\n ' < upload/version.txt)
+          cat upload/Brood-Setup.exe.* > Brood-Setup.exe
+          cat upload/Brood.apk.* > Brood.apk
+          sha256sum -c upload/sums.txt
+          echo "V=$V" >> "$GITHUB_ENV"
+
+      - name: Replace the brood-latest release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          gh release delete brood-latest --cleanup-tag --yes --repo "$GITHUB_REPOSITORY" || true
+          sleep 5
+          gh release create brood-latest Brood-Setup.exe Brood.apk --repo "$GITHUB_REPOSITORY" --target main \
+            --title "Brood $V" --notes "Brood $V (Early Access) - Coll Business Solutions LLC" --latest=false
+
+      - name: Delete the upload branch
+        if: always()
+        run: git push origin --delete brood-upload || true
