@@ -6552,6 +6552,162 @@ const XMAS = [
     rex(p, 170, 620, 1.05, false, DCOL.purple, santaHat);
   } }
 ];
+/* ---- Winter pictures (after Christmas in December, first in January and February) ---- */
+function penguin(p, x, y, s, flip = false, scarfC = null) {
+  p.at(x, y, s, 0, flip);
+  p.add(pE(-26, 118, 26, 12), '#ffb23d'); p.add(pE(26, 118, 26, 12), '#ffb23d');
+  p.add(pE(0, 30, 72, 92), '#3b4a6b');
+  p.at(-70, 30, 1, 18); p.add(pE(0, 0, 18, 56), '#2e3a57'); p.pop(); p.at(70, 30, 1, -18); p.add(pE(0, 0, 18, 56), '#2e3a57'); p.pop();
+  p.add(pE(0, 46, 50, 70), '#ffffff');
+  p.add(pC(0, -72, 56), '#3b4a6b'); p.add(pE(0, -60, 40, 36), '#ffffff');
+  p.add(pC(-16, -76, 8), '#2e1a47'); p.add(pC(16, -76, 8), '#2e1a47'); p.add(pC(-13, -79, 3), '#ffffff'); p.add(pC(19, -79, 3), '#ffffff');
+  p.add(pPL([[-12, -60], [12, -60], [0, -44]]), '#ffb23d'); p.add(pC(-32, -52, 8), '#ffb3d1'); p.add(pC(32, -52, 8), '#ffb3d1');
+  if (scarfC) { p.add(pRR(-52, -26, 104, 20, 10), scarfC); p.add(pRR(20, -18, 20, 56, 8), scarfC); }
+  p.pop();
+}
+function igloo(p, x, y, s) {
+  p.at(x, y, s);
+  for (let i = 0; i < 4; i++) p.add(pArc(0, 0, i * 60, i * 60 + 60, 180, 360, 28), i % 2 ? '#eef5ff' : '#ffffff');
+  [[-170, -30], [-90, -30], [-10, -30], [70, -30], [150, -30]].forEach(([bx]) => p.add(pRR(bx, -36, 6, 36, 3), '#cfe0f5'));
+  p.add(pRR(-70, -110, 140, 110, 60), '#d6e6fa'); p.add(pRR(-50, -86, 100, 86, 50), '#4a5f8c');
+  p.add(pRR(-260, -8, 520, 20, 10), '#e6f0ff');
+  p.pop();
+}
+function polarBear(p, x, y, s, flip = false) {
+  p.at(x, y, s, 0, flip);
+  [[-110], [-60], [60], [110]].forEach(([dx]) => { p.add(pRR(dx - 26, 10, 52, 110, 24), '#f4f8ff'); p.add(pE(dx, 116, 30, 12), '#e6eefc'); });
+  p.add(pE(0, 0, 160, 90), '#ffffff'); p.add(pC(-150, -10, 16), '#f4f8ff');
+  p.add(pC(150, -60, 66), '#ffffff'); p.add(pC(112, -116, 20), '#ffffff'); p.add(pC(188, -116, 20), '#ffffff'); p.add(pC(112, -116, 10), '#ffc4dc'); p.add(pC(188, -116, 10), '#ffc4dc');
+  p.add(pE(178, -40, 34, 26), '#f4f8ff'); p.add(pE(196, -48, 12, 9), '#2e1a47');
+  p.add(pC(134, -74, 8), '#2e1a47'); p.add(pC(137, -77, 3), '#ffffff'); p.add(pC(120, -46, 10), '#ffc4dc');
+  p.pop();
+}
+function aurora(p, cols) { cols.forEach((c, i) => band(p, 120 + i * 70, 40, .006, i * 1.3, c, [], [], 190 + i * 70)); }
+function mitten(p, x, y, s, c, cuff, rot = 0) {
+  p.at(x, y, s, rot);
+  p.add(pRR(-46, -70, 92, 130, 46), c); p.at(-46, -10, 1, -30); p.add(pE(0, 0, 18, 34), c); p.pop();
+  p.add(pRR(-50, 50, 100, 36, 12), cuff); p.add(pStar(0, -10, 20), cuff);
+  p.pop();
+}
+function beanie(p, x, y, s, c, band2) {
+  p.at(x, y, s);
+  p.add('M-90 0 C-90 -120 90 -120 90 0Z', c); [-40, 0, 40].forEach(dx => p.add(pRR(dx - 8, -86, 16, 80, 8), band2));
+  p.add(pRR(-100, -10, 200, 44, 18), band2); p.add(pC(0, -112, 30), '#ffffff');
+  p.pop();
+}
+function snowballs(p, x, y, s) { [[-60, 0], [0, 0], [60, 0], [-30, -52], [30, -52], [0, -104]].forEach(([dx, dy]) => p.add(pC(x + dx * s, y + dy * s, 30 * s), (dx + dy) % 3 ? '#ffffff' : '#eef5ff')); }
+function snowFort(p, x, y, s) {
+  p.at(x, y, s);
+  for (let r = 0; r < 3; r++) for (let i = 0; i < 5 - (r === 2 ? 1 : 0); i++) p.add(pRR(-250 + i * 100 + (r % 2) * 50, -60 - r * 60, 96, 56, 14), (i + r) % 2 ? '#dbe9fb' : '#c9dcf5');
+  p.pop();
+}
+function snowPine(p, x, y, s) { pine(p, x, y, s, '#4fa37f', '#3f8f6b', '#8a5a3c'); [[-70, -60], [70, -60], [-46, -170], [46, -170], [0, -270]].forEach(([dx, dy]) => p.add(pE(x + dx * s, y + dy * s, 40 * s, 14 * s), '#ffffff')); }
+function cardinal(p, x, y, s, flip = false) {
+  p.at(x, y, s, 0, flip); p.add(pPL([[24, -60], [44, -96], [64, -62]]), '#e8433f');
+  p.add(pE(0, 0, 60, 46), '#e8433f'); p.add(pC(46, -36, 34), '#e8433f'); p.add(pE(-12, 6, 36, 22), '#c9302c');
+  p.add(pPL([[56, -48], [80, -30], [56, -20]]), '#2e1a47'); p.add(pPL([[74, -40], [104, -30], [74, -24]]), '#ffb23d'); p.add(pC(52, -44, 7), '#ffffff'); p.add(pC(53, -44, 4), '#2e1a47');
+  p.add(pPL([[-56, -6], [-110, -30], [-104, 18]]), '#c9302c'); p.add(pRR(-10, 40, 6, 24, 3), '#8a5a3c'); p.add(pRR(10, 40, 6, 24, 3), '#8a5a3c');
+  p.pop();
+}
+function snowBranch(p, x0, y0, x1, y1, w = 26) {
+  const a = Math.atan2(y1 - y0, x1 - x0) / D2R, L = Math.hypot(x1 - x0, y1 - y0);
+  p.at(x0, y0, 1, a); p.add(pRR(0, -w / 2, L, w, w / 2), '#8a5a3c'); p.add(pRR(10, -w / 2 - 16, L - 30, 22, 11), '#ffffff'); p.pop();
+}
+const WSKY = p => band(p, 0, 0, 0, 0, '#dcebff', [330, 670], ['#e6f2ff', '#d2e6fc']);
+const WSNOW = (p, y = 680) => { band(p, y, 18, .01, 1, '#ffffff', [300, 700], ['#f4f8ff', '#eaf2ff']); };
+const WINTER = [
+  { id: 'wi-snowman', name: 'Build a Snowman', tag: '⛄', build: p => {
+    WSKY(p); mountain(p, 760, 560, 520, 260, '#c4d2f2', '#aebfe8', '#ffffff');
+    WSNOW(p, 620); snowPine(p, 90, 700, 1.1); snowPine(p, 930, 720, 1.2);
+    drawSnowman(p, 620, 700, 1.9);
+    rex(p, 20, 480, 1.6, false, DCOL.purple, scarfHat);
+    snowfall(p, [[120, 100], [330, 180], [520, 80], [880, 140], [760, 320], [250, 360]], 22);
+  } },
+  { id: 'wi-sled', name: 'Sledding Hill', tag: '🛷', build: p => {
+    WSKY(p); cloud(p, 760, 140, 1, '#ffffff', '#f0f6ff'); cloud(p, 260, 110, .8, '#ffffff', '#f0f6ff');
+    p.add(pPL([...wav(380, 20, .004, 0, 0, 420), [1000, 760], [1000, 1000], [0, 1000]]), '#ffffff');
+    p.add(pPL([[0, 560], [1000, 900], [1000, 1000], [0, 1000]]), '#eef5ff');
+    snowPine(p, 120, 420, .9); snowPine(p, 300, 440, .7);
+    p.at(560, 640, 1, 22); sled(p, 0, 0, 1.2, '#ff6b6b'); p.pop();
+    trike(p, 470, 470, 3.2, false, DC2.sun);
+    rex(p, 20, 160, 1.2, false, DCOL.purple, scarfHat);
+    snowfall(p, [[620, 300], [880, 360], [480, 120]], 20);
+  } },
+  { id: 'wi-penguins', name: 'Penguin Pals', tag: '🐧', build: p => {
+    band(p, 0, 0, 0, 0, '#e2f2ff', [330, 670], ['#ecf7ff', '#d6ecff']);
+    mountain(p, 220, 520, 520, 320, '#cfe6fa', '#b8d6f2', '#ffffff'); mountain(p, 780, 520, 600, 380, '#c4def7', '#aacdee', '#ffffff');
+    p.add(pRR(0, 500, 1000, 120, 0), '#8fc8f0'); band(p, 520, 8, .03, 0, '#a6d8f5', [], [], 560);
+    p.add(pPL([...wav(600, 14, .012, 2), [1000, 1000], [0, 1000]]), '#ffffff');
+    penguin(p, 260, 760, 1.5, false, '#ff6b6b'); penguin(p, 520, 800, 1.1, true, '#7fd38f'); penguin(p, 720, 830, .75, false, '#ffd23d');
+    snowfall(p, [[120, 120], [460, 80], [840, 150], [640, 260]], 20);
+  } },
+  { id: 'wi-igloo', name: 'Cozy Igloo', tag: '🏠', build: p => {
+    NIGHT(p, ['#1f3a5f', '#26476f', '#2e557f', '#38638f', '#44729f', '#5281af', '#6290bf']);
+    moonBig(p, 820, 150, 80, '#fff2b0', '#ffe57a'); starsAround(p, 14, 820, 150, 120, 400);
+    p.add(pPL([...wav(640, 16, .009, 1), [1000, 1000], [0, 1000]]), '#ffffff');
+    igloo(p, 460, 760, 1.25);
+    penguin(p, 850, 790, 1, true, '#ff8fc2'); snowPine(p, 90, 740, .9);
+  } },
+  { id: 'wi-polar', name: 'Polar Bear Night', tag: '🐻', build: p => {
+    NIGHT(p, ['#14233f', '#1a2c4d', '#20365b', '#27416a', '#2f4c79', '#385888', '#426597']);
+    aurora(p, ['#7fe3b0', '#7fd8c3', '#b994f2']); starsAround(p, 16, 0, 0, 0, 120);
+    p.add(pRR(0, 600, 1000, 400, 0), '#3f6fae'); band(p, 640, 10, .02, 0, '#4f7fbf', [], [], 700);
+    p.add(pE(500, 760, 420, 110), '#ffffff'); p.add(pE(500, 790, 360, 70), '#eef5ff');
+    polarBear(p, 420, 620, 1.3);
+    p.add(pE(860, 900, 80, 24), '#ffffff'); p.add(pE(120, 920, 60, 18), '#ffffff');
+  } },
+  { id: 'wi-mittens', name: 'Mittens and Hat', tag: '🧤', build: p => {
+    band(p, 0, 0, 0, 0, '#e6f0ff', [330, 670], ['#eef5ff', '#dce9fc']);
+    for (let i = 0; i < 12; i++) drawSnowflake(p, 60 + (i % 6) * 176, 120 + Math.floor(i / 6) * 640 + (i % 2) * 90, 26, '#ffffff', '#d6e8ff');
+    p.add('M0 240 Q500 330 1000 240 L1000 252 Q500 342 0 252Z', '#8a5a3c');
+    mitten(p, 150, 380, 1.2, '#ff6b6b', '#ffffff', -6); mitten(p, 290, 400, 1.2, '#ff6b6b', '#ffffff', 6);
+    beanie(p, 500, 420, 1.3, '#6fb2ff', '#ffffff');
+    mitten(p, 710, 400, 1.2, '#ffd23d', '#ff6fa8', -6); mitten(p, 850, 380, 1.2, '#ffd23d', '#ff6fa8', 6);
+    [150, 290, 710, 850].forEach(cx => p.add(pRR(cx - 9, 236 + 180 * (cx / 1000) * (1 - cx / 1000), 18, 48, 6), '#ffd27a'));
+    p.add(pRR(0, 760, 1000, 240, 0), '#c9a8f5'); p.add(pRR(0, 760, 1000, 24, 0), '#a77be8');
+    rex(p, 260, 560, 1.1, false, DCOL.teal, scarf('#ffd23d', '#ff6fa8'));
+  } },
+  { id: 'wi-fort', name: 'Snow Fort', tag: '❄️', build: p => {
+    WSKY(p); WSNOW(p, 560); snowPine(p, 900, 600, 1); snowPine(p, 760, 560, .7);
+    rex(p, 120, 420, 1.5, false, DCOL.purple, scarfHat);
+    snowFort(p, 330, 860, 1.1);
+    stego(p, 520, 540, 4, true, DC2.mint);
+    [[560, 380, 26], [620, 330, 22]].forEach(([bx, by, r]) => p.add(pC(bx, by, r), '#ffffff'));
+    snowballs(p, 860, 930, .9);
+    snowfall(p, [[120, 120], [400, 80], [720, 150]], 20);
+  } },
+  { id: 'wi-window', name: 'Snowy Window', tag: '☕', build: p => {
+    band(p, 0, 0, 0, 0, '#ffe9e0', [330, 670], ['#fff0ea', '#ffe0d4']);
+    windowPane(p, 250, 110, 500, 420, '#4a6aa8');
+    snowfall(p, [[330, 190], [470, 260], [640, 180], [700, 400], [360, 430]], 20);
+    p.add(pRR(230, 540, 540, 36, 12), '#ffffff');
+    curtain(p, 150, 90, 120, 520, '#ff8fc2'); curtain(p, 730, 90, 120, 520, '#ff8fc2');
+    mug(p, 640, 520, .6);
+    p.add(pRR(0, 760, 1000, 240, 0), '#b9784a'); [820, 900].forEach(y => p.add(pRR(0, y, 1000, 10, 0), '#a8693e'));
+    rug(p, 500, 880, .9);
+    drawKitty(p, 330, 820, 1.2, '#ffb070', '#ffc4dc', '#7fd38f', '#fff1c9');
+    rex(p, 560, 560, 1.1, false, DCOL.purple, scarfHat);
+  } },
+  { id: 'wi-birds', name: 'Winter Birds', tag: '🐦', build: p => {
+    band(p, 0, 0, 0, 0, '#e8f2ff', [330, 670], ['#f0f7ff', '#dcebfc']);
+    snowBranch(p, -20, 360, 640, 300, 34); snowBranch(p, 1020, 640, 380, 600, 34); snowBranch(p, 300, 330, 380, 230, 18);
+    [[440, 340], [470, 360], [455, 380], [700, 630], [730, 650], [715, 670]].forEach(([bx, by]) => p.add(pC(bx, by, 14), '#e8433f'));
+    cardinal(p, 220, 280, 1.4); cardinal(p, 760, 560, 1.2, true);
+    bird(p, 520, 230, 1.1, '#6fb2ff');
+    snowfall(p, [[120, 120], [660, 120], [880, 260], [200, 640], [520, 820], [860, 860]], 22);
+  } },
+  { id: 'wi-forest', name: 'Snowy Forest', tag: '🦉', build: p => {
+    NIGHT(p, ['#2a1a48', '#33205a', '#3c276b', '#462e7c', '#52378c', '#5e409c', '#6a49ac']);
+    moonBig(p, 180, 150, 80, '#fff2b0', '#ffe57a'); starsAround(p, 12, 180, 150, 120, 360);
+    p.add(pPL([...wav(660, 18, .008, 0), [1000, 1000], [0, 1000]]), '#ffffff');
+    snowPine(p, 300, 720, 1.5); snowPine(p, 120, 760, 1.1); snowPine(p, 880, 740, 1.3);
+    p.add(pRR(590, 260, 40, 440, 16), '#7a4f37'); snowBranch(p, 610, 380, 780, 330, 20);
+    drawOwl(p, 720, 280, 1.1, '#b07a4f', '#f2dcc0', '#8a5a3c');
+    bunny(p, 520, 860, .9);
+    [[700, 900, 70], [780, 930, 80], [860, 900, 70], [940, 940, 80]].forEach(([fx, fy, r]) => footprint(p, fx, fy, .7, r, '#dce8f8'));
+  } }
+];
+WINTER.forEach((h, i) => { h.seed = 6401 + i * 31; });
 XMAS.forEach((h, i) => { h.seed = 6101 + i * 29; });
 THANKS.forEach((h, i) => { h.seed = 5101 + i * 23; });
 
@@ -6561,13 +6717,13 @@ PICS.splice(HALLOWEEN.length, 0, ...HALLOWEEN2);
 PICS.splice(HALLOWEEN.length + HALLOWEEN2.length, 0, ...FALL);
 PICS.splice(HALLOWEEN.length + HALLOWEEN2.length + FALL.length, 0, ...DINO2);
 /* In November the Thanksgiving pictures come first; the rest of the year they sit after the dinos. */
-PICS.splice(HALLOWEEN.length + HALLOWEEN2.length + FALL.length + DINO2.length, 0, ...THANKS, ...XMAS);
+PICS.splice(HALLOWEEN.length + HALLOWEEN2.length + FALL.length + DINO2.length, 0, ...THANKS, ...XMAS, ...WINTER);
 /* The season's pictures move to the front of the gallery (see orderPics, run when the season is applied). */
 const SEASON_PICS = {
-  winter: ['snow', 'skating', 'cocoa', 'xm-village', 'xm-reindeer'], valentine: ['love', 'mama', 'wreath', 'teaparty'],
+  winter: [...WINTER.map(h => h.id), 'snow', 'skating', 'xm-village', 'xm-reindeer'], valentine: ['love', 'mama', 'wreath', 'teaparty'],
   spring: ['tulips', 'bgarden', 'rain', 'hatch', 'pond', 'butterfly', 'monarch', 'wreath'], summer: ['beach', 'icecream', 'picnic', 'boatride', 'ocean', 'sea', 'balloons', 'sunflowers'],
   fall: ['apples', 'leafpile', 'windy', 'scarecrow', 'squirrel', 'hayride', 'barn', 'hedgehog'], halloween: ['pumpkins', 'ghosts', 'candy', 'witch', 'porch', 'cat', 'cauldron', 'spider', 'owls'],
-  thanks: THANKS.map(h => h.id), xmas: XMAS.map(h => h.id)
+  thanks: THANKS.map(h => h.id), xmas: [...XMAS.map(h => h.id), ...WINTER.map(h => h.id)]
 };
 let PICS_BASE = null;
 function orderPics() { if (!PICS_BASE) PICS_BASE = PICS.slice(); const first = (SEASON_PICS[seasonNow()] || []).map(id => PICS_BASE.find(q => q.id === id)).filter(Boolean); PICS.length = 0; PICS.push(...first, ...PICS_BASE.filter(q => !first.includes(q))); }
