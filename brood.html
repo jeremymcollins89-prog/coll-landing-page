@@ -309,10 +309,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;
   };
   var prog = document.getElementById('prog'), bar = document.getElementById('bar'), msg = document.getElementById('msg');
   function say(t, err){ msg.textContent = t; msg.className = err ? 'err' : ''; }
-  function download(which){
+  function download(which, update){
     var k = KINDS[which];
     var a = document.createElement('a');
     a.href = REL + k.file; a.rel = 'noopener';
+    if (update) a.setAttribute('data-no-count', '');   // the game updating itself is not a new download
     document.body.appendChild(a); a.click(); a.remove();
     prog.classList.add('on'); bar.style.width = '100%';
     say(k.done);
@@ -325,7 +326,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;
   if (upd === 'apk' || upd === 'win'){
     var target = document.getElementById(upd === 'apk' ? 'android' : 'get');
     if (target && target.scrollIntoView) target.scrollIntoView({block: 'center'});
-    setTimeout(function(){ download(upd); }, 600);
+    setTimeout(function(){ download(upd, true); }, 600);
   }
   // Phones: lead with the Android button.
   if (/Android/i.test(navigator.userAgent)){ var dw = document.getElementById('get').parentNode, da = document.getElementById('android'); dw.parentNode.insertBefore(da, dw); da.style.marginTop = '0'; dw.style.marginTop = '12px'; }

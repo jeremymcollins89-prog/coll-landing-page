@@ -45,3 +45,21 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready); else ready();
 })();
+
+/* Download counts. When someone clicks a Download button (a link to one of our .exe or .apk installers), tell our
+   server which app it was, so we can see how many downloads there are and roughly where from (the US state). No
+   cookie, nothing stored on the device, and the server keeps no internet address. It never gets in the way: the
+   link is untouched, and if the server can't be reached the download carries on exactly the same. A link marked
+   data-no-count (an app updating itself) is left out. */
+(function () {
+  var COUNT_URL = 'https://cleanroom-cloud-production.up.railway.app/api/dl/count';
+  document.addEventListener('click', function (e) {
+    try {
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a || a.hasAttribute('data-no-count')) return;
+      var m = /\/([^\/?#]+\.(?:exe|apk))(?:[?#]|$)/i.exec(a.href);
+      if (!m || !window.fetch) return;
+      fetch(COUNT_URL, { method: 'POST', mode: 'cors', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ file: m[1] }) }).catch(function () { /* not counted; the download is fine */ });
+    } catch (err) { /* not counted; the download is fine */ }
+  }, true);
+})();
