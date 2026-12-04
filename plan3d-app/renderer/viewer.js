@@ -3025,6 +3025,13 @@ function clearOfWalls(s, f, G, A) {
   }
   return best || s;
 }
+// The automatic ceiling puts a filter or light about every 48 sq ft. Past this many it stops: the program stays
+// usable instead of locking up on a huge room.
+const AUTO_FIXTURE_MAX = 4200;
+function ceilingTooBig(plan, A) {
+  try { A = A || analyze(plan); if (A.empty || !A.hardAny) return false; const B = A.bounds; return ((B.maxX - B.minX) * (B.maxZ - B.minZ)) / 48 > AUTO_FIXTURE_MAX; } catch (e) { return false; }
+}
+function autoCeilingTooBig(plan, A) { return !!plan && !plan.fixturesFinal && plan.ceilingMode !== 'manual' && ceilingTooBig(plan, A); }
 function ceilingFixtures(plan, A) {
   A = A || analyze(plan);
   const G = ceilingGrid(plan, A);
@@ -3037,6 +3044,9 @@ function ceilingFixtures(plan, A) {
   }
   // automatic layout: only where there's a cleanroom (hardwall) ceiling
   if (!A.hardAny) return [];
+  // a room too big to fill by itself (tens of thousands of filters and lights would lock the program up): none
+  // are placed, and the app says so. Split it into rooms, or generate / place the ceiling by hand.
+  if (autoCeilingTooBig(plan, A)) return [];
   const B = A.bounds, out = [], cw = G.cw, cl = G.cl, hx = cw / 2 - 0.1, hz = cl / 2 - 0.1; let k = 0;
   const gx0 = G.ox + Math.ceil((B.minX + cw - G.ox) / cw) * cw, gz0 = G.oz + Math.ceil((B.minZ + cl - G.oz) / cl) * cl;
   const stepX = G.swap ? 8 : 6, stepZ = G.swap ? 6 : 8;
@@ -6339,7 +6349,14 @@ function mount(container, plan, opts) {
   const exBtn = container.querySelector('.p3v-exb');
   function exBuild() {
     exList = [];
-    if (!built || !plan || built.levelObjs) return;
+    if (!built || !plan) return;
+    if (built.levelObjs) {
+      // several floors: they lift apart like a stack of trays, each floor's ceiling and roof a little higher still,
+      // so you can look down into every one. Everything on a floor stays on it.
+      const L = built.levelObjs.slice().sort((a, b) => a.k - b.k), gap = Math.max(12, ((A && A.H) || 9) * 1.4);
+      L.forEach((lv, i) => lv.objs.forEach((o, j) => { if (o && o.position) exList.push({ o, home: o.position.clone(), off: new THREE.Vector3(0, i * gap + (j > 0 ? gap * 0.45 : 0), 0) }); }));
+      return;
+    }
     const W = (plan.walls || []).filter(w => Math.hypot(w.x2 - w.x1, w.y2 - w.y1) > 0.05);
     if (!W.length) return;
     let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity;
@@ -6384,7 +6401,6 @@ function mount(container, plan, opts) {
   }
   function setExplode(on) {
     exOn = !!on; if (exBtn) exBtn.setAttribute('aria-pressed', String(exOn));
-    if (exOn && built && built.levelObjs) { exOn = false; if (exBtn) exBtn.setAttribute('aria-pressed', 'false'); }
   }
   function stepExplode(dt) {
     if (!exOn && exK <= 0 && exShown <= 0) return;
@@ -7453,7 +7469,7 @@ function mount(container, plan, opts) {
     built = buildStack(THREE, p, A); try { setFlyAs(); } catch (e) { console.error(e); }
     if (keep === false) playKey = null;
     if (p && p.play === 'unicorn' && playKey !== (p.name || '')) { playKey = p.name || ''; setTimeout(() => { try { startPlay(); } catch (e) { console.error(e); } }, 500); }
- exList = null; exShown = -1; if (built.levelObjs) { exOn = false; exK = 0; }
+ exList = null; exShown = -1;
     EYE = EYE0; try { if ((p.levels || []).length > 1) { const L = levelPlans(p).find(q => q.k === (p.level || 0)); if (L) EYE = EYE0 + L.elev; } } catch (e) { }
     for (const extra of [() => pressureArrows(THREE, built.root, p), () => floorFlow(THREE, built.root, p), () => flowArrows(THREE, built.root, p)]) { try { extra(); } catch (e) { console.error(e); } }
     scene.add(built.root);
@@ -7683,5 +7699,5 @@ function mount(container, plan, opts) {
   };
 }
 
-global.Plan3DViewer = { isBio, isSoft, SOFT_COLORS, softColor, SOFT_DIMS, softPosts, BIO_DIMS, bioRail, removableGrilles, plenumFit, grilleBlocked, dropBlocked, fitGrilles, wallModule, whipLines, WALL_CAP, wallCaps, wallCapSolids, lidTop, WHIP, whipPorts, whipRun, whipExt, wireFixtures, LIGHT_HH, LIGHT_BOX, removableLayout, removableOf, REM, TILE_TYPES, tileTypeOf, tileColorOf, tileName, GRID_COLORS, gridColorOf, PANEL_COLORS, panelColorOf, hangRects, subtractRects, clipRects, flowRoutes, ROOM_TYPES, RET_FPM, PA_TO_INWC, fixtureFrames, rectsMinus, gridAt, gridZoneAt, zoneGrid, gridPieces, generatedGridLines, ceilingSpaceAt, FINISH, finishOf, ceilingRects, inCeiling, generateCeiling, ISO_TARGETS, fixtureTurned, turnedOpenHalf, ceilAreas, ceilingAt, areaBulkheads, sectionTop, lightKey, BEAMS, beamSize, beamBottom, beamSeat, roofStructure, DEVICES, cleanroomCheck, gridTakeoff, studPoints, tileTakeoff, tileOpenings, isBuilt, builtLines, builtRects, splitByCeiling, roomKey, mount, analyze, analyzeAll, buildAll: (THREE, plan) => buildAll(THREE, plan), buildStack: (THREE, plan) => buildStack(THREE, plan), zones, flatten, transformPlan, insertXform, insertBox, centredCopy, WALL_KINDS, isHard, isFrame, ITEMS, itemCorners, FLOORS, roomRegions, roofField, shellHeight, footprint, grilleSize, ceilingGrid, ceilingLines, smartZoom, snapFixture, fmtFt, buildScene: (THREE, plan, A) => buildScene(THREE, plan, A || analyze(plan)), ceilingFixtures, segDist, snapToDrawn, placeFixture, doorSpec, panelStack, wallCeil, LEVEL_KEYS, levelData, levelPlans, stairRise, floorDepthOf, FOUNDATIONS, foundationOf, houseExtWalls, foundationTakeoff, deckShapes, deckBase, deckLevels, deckParts, deckSteps, headerSegs, headerGaps, wallJoints, colDims, colLabel, deckHeight, lidRects, autoRoute, studJoints, deviceOnStud };
+global.Plan3DViewer = { autoCeilingTooBig, ceilingTooBig, AUTO_FIXTURE_MAX, isBio, isSoft, SOFT_COLORS, softColor, SOFT_DIMS, softPosts, BIO_DIMS, bioRail, removableGrilles, plenumFit, grilleBlocked, dropBlocked, fitGrilles, wallModule, whipLines, WALL_CAP, wallCaps, wallCapSolids, lidTop, WHIP, whipPorts, whipRun, whipExt, wireFixtures, LIGHT_HH, LIGHT_BOX, removableLayout, removableOf, REM, TILE_TYPES, tileTypeOf, tileColorOf, tileName, GRID_COLORS, gridColorOf, PANEL_COLORS, panelColorOf, hangRects, subtractRects, clipRects, flowRoutes, ROOM_TYPES, RET_FPM, PA_TO_INWC, fixtureFrames, rectsMinus, gridAt, gridZoneAt, zoneGrid, gridPieces, generatedGridLines, ceilingSpaceAt, FINISH, finishOf, ceilingRects, inCeiling, generateCeiling, ISO_TARGETS, fixtureTurned, turnedOpenHalf, ceilAreas, ceilingAt, areaBulkheads, sectionTop, lightKey, BEAMS, beamSize, beamBottom, beamSeat, roofStructure, DEVICES, cleanroomCheck, gridTakeoff, studPoints, tileTakeoff, tileOpenings, isBuilt, builtLines, builtRects, splitByCeiling, roomKey, mount, analyze, analyzeAll, buildAll: (THREE, plan) => buildAll(THREE, plan), buildStack: (THREE, plan) => buildStack(THREE, plan), zones, flatten, transformPlan, insertXform, insertBox, centredCopy, WALL_KINDS, isHard, isFrame, ITEMS, itemCorners, FLOORS, roomRegions, roofField, shellHeight, footprint, grilleSize, ceilingGrid, ceilingLines, smartZoom, snapFixture, fmtFt, buildScene: (THREE, plan, A) => buildScene(THREE, plan, A || analyze(plan)), ceilingFixtures, segDist, snapToDrawn, placeFixture, doorSpec, panelStack, wallCeil, LEVEL_KEYS, levelData, levelPlans, stairRise, floorDepthOf, FOUNDATIONS, foundationOf, houseExtWalls, foundationTakeoff, deckShapes, deckBase, deckLevels, deckParts, deckSteps, headerSegs, headerGaps, wallJoints, colDims, colLabel, deckHeight, lidRects, autoRoute, studJoints, deviceOnStud };
 })(typeof window !== 'undefined' ? window : this);

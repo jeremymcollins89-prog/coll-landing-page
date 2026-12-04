@@ -2001,6 +2001,7 @@ async function lightsDrawingDialog(r0) {
 async function generateCeilingDialog() {
   const P = ed.plan;
   if (!P.walls.length) { toast('Draw or import the cleanroom walls first, then generate the ceiling inside them.'); return; }
+  if (Plan3DViewer.ceilingTooBig(P)) { toast(`This plan is too big to generate a ceiling for (more than ${Plan3DViewer.AUTO_FIXTURE_MAX.toLocaleString()} filters and lights). Draw it as several smaller cleanrooms instead.`); return; }
   const G0 = Plan3DViewer.ceilingGrid(P), has = P.ceilingSource || (P.ceilingGrid && P.ceilingGrid.length) || P.ceilingImage || (P.ceilingMode === 'manual' && (P.fixtures || []).length);
   const nF0 = (P.fixtures || []).filter(f => f.type === 'ffu').length, nL0 = (P.fixtures || []).length - nF0;
   const FM = P.ffuModel && P.ffuModel.sizes && P.ffuModel.sizes.length ? P.ffuModel : null;
@@ -3286,6 +3287,7 @@ async function handleLoaded(r) {
     let p; try { p = JSON.parse(r.json); } catch (e) { toast('That project file is damaged.'); return; }
     if (adoptImported(p)) return;
     projectPath = r.path; modePicked = true; ed.setPlan(p); hideBanner(); updateChrome(); if (view !== '2d' && viewer) viewer.loadPlan(clonePlan());
+    try { if (Plan3DViewer.autoCeilingTooBig(p)) toast('This plan is too big for the automatic ceiling, so no filters or lights are drawn. Draw it as several smaller cleanrooms, or place the ones you need by hand.'); } catch (e) { /* no message */ }
     // a plan that opens straight into play (plan.play) goes to the 3D view by itself
     if (p.play && view === '2d') setTimeout(() => { try { setView('3d'); } catch (e) { console.error(e); } }, 50);
     toast('Opened ' + (p.name || r.name)); trackJob(); setTimeout(() => checkComments(false), 1500); return;
@@ -3905,6 +3907,10 @@ async function tourVideo() {
    or light on top of another, and ceiling that doesn't reach. */
 function planProblems(P) {
   const V = Plan3DViewer, out = [];
+  // 0. a room too big for the automatic ceiling
+  try {
+    if (V.autoCeilingTooBig(P)) out.push({ key: 'toobig', text: `This plan is too big for the automatic ceiling (it would need more than ${V.AUTO_FIXTURE_MAX.toLocaleString()} filters and lights), so none are drawn. Draw it as several smaller cleanrooms instead (one file each), or place the filters and lights you need by hand.` });
+  } catch (e) { /* skip this check */ }
   // 1. receptacles, switches and data jacks not centred on a stud
   try {
     const taken = [], off = [];
