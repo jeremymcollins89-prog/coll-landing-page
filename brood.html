@@ -38,7 +38,7 @@
    "genre": ["Survival", "Simulation"],
    "playMode": ["SinglePlayer", "MultiPlayer"],
    "numberOfPlayers": {"@type": "QuantitativeValue", "minValue": 1, "maxValue": 4},
-   "softwareVersion": "0.9.32 (Early Access)",
+   "softwareVersion": "0.9.33 (Early Access)",
    "fileSize": "467 MB",
    "downloadUrl": "https://collbusinesssolutions.com/brood.html#download",
    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
@@ -118,6 +118,7 @@ h2{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;font-weight:800;margin:0
 .feat b{display:block;font-size:17px;margin-bottom:6px}
 .feat span{color:var(--body);font-size:15px;line-height:1.55}
 .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.trailer{display:block;width:100%;height:auto;border-radius:14px;background:#0d0d0d;aspect-ratio:16/9}
 .gal figure{margin:0;border-radius:14px;overflow:hidden;background:#0d0d0d;aspect-ratio:16/9;position:relative}
 .gal figure a{display:block;height:100%}
 .gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 9px;font-size:.82rem;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.72));pointer-events:none}
@@ -178,11 +179,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;
     <p class="lead">A spider survival game. Hatch as one of 12 real spider species, hunt, spin webs and molt your way up from a tiny spiderling, on an island and a backyard garden where you are the top predator. Play alone or online with up to 12 players.</p>
     <div class="dl">
       <button class="btn" id="get" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>Download for Windows (free)</button>
-      <span class="facts">Version 0.9.32 · Early Access<br>489 MB · Windows 10 or 11 (64-bit)</span>
+      <span class="facts">Version 0.9.33 · Early Access<br>489 MB · Windows 10 or 11 (64-bit)</span>
     </div>
     <div class="dl" id="android" style="margin-top:12px">
       <button class="btn" id="getapk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>Download for Android (free)</button>
-      <span class="facts">Version 0.9.32 · Early Access, phone build<br>288 MB · Android 10 or newer, 64-bit phone</span>
+      <span class="facts">Version 0.9.33 · Early Access, phone build<br>288 MB · Android 10 or newer, 64-bit phone</span>
     </div>
     <div class="prog" id="prog" aria-live="polite"><div class="bar"><i id="bar"></i></div><p id="msg">Starting…</p></div>
    </div>
@@ -191,6 +192,15 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;
 </section>
 
 <main class="wrap">
+  <section aria-labelledby="h-trailer">
+    <h2 id="h-trailer">Trailer</h2>
+    <p class="lede">38 seconds of real gameplay from the Early Access build.</p>
+    <video class="trailer" controls preload="none" playsinline poster="/img/games/brood-trailer-poster.webp" width="1280" height="720">
+      <source src="/video/brood-trailer.mp4" type="video/mp4">
+      <a href="/video/brood-trailer.mp4">Watch the Brood trailer</a>
+    </video>
+  </section>
+
   <section aria-labelledby="h-what">
     <h2 id="h-what">What you do</h2>
     <p class="lede">Everything is built at spider scale: a fallen leaf is a hill, a blade of grass is a climb, and a sunflower is a skyscraper.</p>
@@ -205,6 +215,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;
       <li><b>Molt and grow</b><span>Eat, drink and stay out of trouble to molt from spiderling to adult, then lay an egg sac and carry your lineage on. Each generation inherits its mother's traits and gains a new one: swift legs, strong jaws, a thick carapace, keen hairs or a hardy stomach.</span></li>
       <li><b>The Canopy</b><span>Climb a big tree into its crown and you're in a world of its own: green-gold light through the leaves, pollen drifting in the air, caterpillars along the branches and flies among the leaves. No bird or wasp reaches you there - but in solo games a jumping spider hunts most crowns, leaping branch to branch to pounce on you.</span></li>
       <li><b>Swing on silk</b><span>Jump, then hold Jump again in mid-air to shoot a line up to the branch ahead and swing under it. Let go to fling off and catch the next line - tree to tree through the canopy.</span></li>
+      <li><b>Photo mode</b><span>Press J to hide the whole HUD and take clean screenshots or videos of your spider. Press it again, or open the menu, to bring the HUD back.</span></li>
       <li><b>World events</b><span>Every few minutes something hits everyone at once, with a warning first: the gardener mows the lawn (climb into the raised beds to stay safe), a storm rolls in, the bird goes hunting, spider wasps raid, or it's mating season, when egg sacs pass on an extra trait.</span></li>
       <li><b>Packs and territory</b><span>Online, team up with other players: no bites between packmates, share food, and see each other anywhere on the map. Feel it when anything walks onto one of your webs, wherever you are.</span></li>
       <li><b>Two places to live</b><span>A leaf-litter island with a pond, reeds and real hazards, and a backyard garden: lawn, sunflowers, tomato cages, clay pots and a compost bin.</span></li>
