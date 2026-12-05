@@ -1,0 +1,15 @@
+{
+  "name": "coll-referrals",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Invite-a-friend referral server for Coll Business Solutions games. Cloudflare Workers + D1 free plan. Coll Business Solutions LLC.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"test/*.test.js\"",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "4.149.0"
+  }
+}

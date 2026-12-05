@@ -1,0 +1,21 @@
+# Invite-a-friend referral server for Coll Business Solutions games (Confetti Cats, Golden Gobblers,
+# Drop Zone Tree Co.). Cloudflare Workers + D1 on the free plan.
+# Deployed by .github/workflows/referral-worker.yml with the same Cloudflare secrets as the other workers.
+name = "coll-referrals"
+main = "src/index.js"
+compatibility_date = "2026-10-01"
+workers_dev = true
+
+# The workflow creates the "coll-referrals" database if it doesn't exist and writes its real id
+# over the placeholder below before deploying, so the id never has to be committed.
+[[d1_databases]]
+binding = "DB"
+database_name = "coll-referrals"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+[vars]
+# Most friends one player can earn rewards for, per game.
+MAX_REWARDED = "10"
+# Level the invited friend has to reach before anyone is rewarded.
+QUALIFY_LEVEL = "3"
