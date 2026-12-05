@@ -36,6 +36,8 @@ const CSS = `
 .p3v-modes button{font-family:inherit;font-size:13px;font-weight:600;letter-spacing:.03em;color:#9aa7ad;background:transparent;border:0;border-radius:999px;padding:7px 14px;cursor:pointer}
 .p3v-modes button[aria-pressed=true]{background:#eef2f3;color:#121719}
 .p3v-bottom{position:absolute;bottom:12px;left:12px;right:12px;display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:none;z-index:5}
+.p3v-disc{position:absolute;left:0;right:0;bottom:0;z-index:6;padding:5px 14px 6px;background:rgba(14,19,21,.62);color:#e3e9eb;font:11.5px/1.35 -apple-system,system-ui,'Segoe UI',Arial,sans-serif;text-align:center;pointer-events:none;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.p3v-title .disc{margin:18px auto 0;max-width:440px;font-size:12.5px;line-height:1.45;opacity:.82}
 .p3v-bottom>*{pointer-events:auto}
 .p3v-mini{width:130px;height:150px;display:block;cursor:crosshair}
 .p3v-chips{display:flex;gap:6px;overflow-x:auto;max-width:100%;scrollbar-width:none;padding:1px}
@@ -6524,6 +6526,18 @@ function mount(container, plan, opts) {
 
   // ---- Guided tour: walk the people route (plan.flows.people), stopping in each room with its name and class
   const tourBtn = $('.p3v-tour'), capEl = $('.p3v-cap');
+  // A walkthrough sent to a customer says what it is: a picture of the plan, not a promise of every detail. One line
+  // along the bottom the whole time, and on the title screen. opts.disclaimer: true for these words, or your own.
+  const DISCLAIMER = '*This 3D walkthrough is a visual representation only and is subject to change. The finished room may differ: conditions in the field sometimes require changes that were not accounted for here.';
+  const discText = opts.disclaimer ? (typeof opts.disclaimer === 'string' ? opts.disclaimer : DISCLAIMER) : '';
+  if (discText) {
+    const d = document.createElement('div'); d.className = 'p3v-disc'; d.textContent = discText; container.appendChild(d);
+    // everything that sits along the bottom moves up clear of it
+    // whatever sits along the bottom edge (room buttons, mini map, comments, joystick, captions) is measured where
+    // the page put it and moved up by the height of the line, so nothing ends up behind it
+    const lift = () => { const h = d.offsetHeight || 24; for (const el of container.querySelectorAll('.p3v-bottom, .p3v-clist, .p3v-joy, .p3v-cap, .p3v-ud')) { el.style.bottom = ''; const base = parseFloat(getComputedStyle(el).bottom); if (isFinite(base)) el.style.bottom = (base + h) + 'px'; } };
+    lift(); window.addEventListener('resize', lift); setTimeout(lift, 400); setTimeout(lift, 2500);
+  }
   let tour = null, autoPlayed = false, titleShown = false;
   // A walkthrough sent to a customer opens on a title screen: who it's from, the job's name and a button to start
   // (the automatic walkthrough, when the plan has one, or looking round on their own).
@@ -6532,7 +6546,7 @@ function mount(container, plan, opts) {
     const T = opts.titleScreen === true ? {} : opts.titleScreen, esc2 = (t) => String(t || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
     const auto = !!(plan.autoTour && plan.autoTour.on), el = document.createElement('div'); el.className = 'p3v-title';
     el.innerHTML = '<div class="bx">' + (T.company ? '<small>' + esc2(T.company) + '</small>' : '') + '<h1>' + esc2(plan.name || 'Cleanroom') + '</h1><p>3D walkthrough</p>'
-      + (auto ? '<button type="button" data-a="tour">▶ Start walkthrough</button><button type="button" class="sec" data-a="look">Look around myself</button>' : '<button type="button" data-a="look">▶ Start</button>') + '</div>';
+      + (auto ? '<button type="button" data-a="tour">▶ Start walkthrough</button><button type="button" class="sec" data-a="look">Look around myself</button>' : '<button type="button" data-a="look">▶ Start</button>') + (discText ? '<p class="disc">' + esc2(discText) + '</p>' : '') + '</div>';
     container.appendChild(el);
     el.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; e.stopPropagation(); el.remove(); if (b.dataset.a === 'tour') { autoPlayed = true; try { startTour(); } catch (err) { /* the viewer works without it */ } } });
     for (const ev of ['pointerdown', 'wheel', 'touchstart']) el.addEventListener(ev, (e) => e.stopPropagation());
