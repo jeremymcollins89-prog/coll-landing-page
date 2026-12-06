@@ -13,8 +13,9 @@ Source code for exactly this version:
   https://github.com/LibreDWG/libredwg/releases/download/0.14.8597/libredwg-0.14.8597.tar.xz
   (SHA-256 af2646681858a78d756cfb9e0eeb6901f61be3d09ae8f56a98e94b1490dec4ed)
 Project home: https://www.gnu.org/software/libredwg/
-Windows build used: https://github.com/LibreDWG/libredwg/releases/download/0.14.8597/libredwg-0.14.8597-win64.zip
-  (SHA-256 7fee5c67c4f451f0542c0d6a3b12e91e99b15faf363fbf8b98ad84bac17ddfa2)
+Windows build used: libredwg-0.14.8597-win64.zip from the LibreDWG project's releases. A copy of the four
+  programs from it is kept with Coll Plan3D's source (plan3d-app/build-deps), because the project has since
+  removed that download.
 Coll Business Solutions LLC will also provide the source on request: collbusinesssolutions@gmail.com
 
 Files: dwg2dxf.exe, dxf2dwg.exe, libredwg-0.dll, libiconv-2.dll (GNU libiconv, LGPL).
