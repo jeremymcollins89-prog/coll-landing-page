@@ -70,8 +70,12 @@ function buildMenu() {
         { label: 'About Coll Plan3D', click: () => dialog.showMessageBox(BrowserWindow.getFocusedWindow() || win, {
           type: 'info', title: 'About Coll Plan3D',
           message: 'Coll Plan3D ' + app.getVersion(),
-          detail: 'Floor plan to 3D walkthrough.\nColl Business Solutions LLC\ncollbusinesssolutions@gmail.com\n\nDWG files are read and saved with GNU LibreDWG (GPLv3), included as separate programs. License and source: resources\\libredwg\\README.txt in the install folder, or https://www.gnu.org/software/libredwg/'
-        }) }
+          detail: 'Floor plan to 3D walkthrough.\nColl Business Solutions LLC\ncollbusinesssolutions@gmail.com\n\nDWG files are read and saved with GNU LibreDWG (GPLv3), included as separate programs. See Help → Credits.'
+        }) },
+        { label: 'Credits', click: () => dialog.showMessageBox(BrowserWindow.getFocusedWindow() || win, {
+          type: 'info', title: 'Credits', message: 'Coll Plan3D is built with the help of free software. Thank you to the people who make it.',
+          detail: CREDITS, buttons: ['OK', 'Open the LibreDWG license and source notes']
+        }).then(r => { if (r.response === 1) { const L = findLibreDwg(); const f = L && path.join(L.dir, 'README.txt'); if (f && fs.existsSync(f)) shell.openPath(f); else shell.openExternal('https://www.gnu.org/software/libredwg/'); } }) }
       ]
     }
   ];
@@ -329,6 +333,15 @@ function odaConvert(file, type, version) {
     });
   });
 }
+// Help → Credits
+const CREDITS = [
+  'GNU LibreDWG 0.15, by Reini Urban and the LibreDWG contributors. Reads and saves AutoCAD DWG files. Free software under the GNU General Public License v3; it ships as separate programs, with its license, in the resources\\libredwg folder. Source code: https://collbusinesssolutions.com/plan3d-app/build-deps/libredwg-0.15.tar.xz and https://www.gnu.org/software/libredwg/',
+  'three.js, by the three.js authors. The 3D view. MIT License.',
+  'PDF.js, by Mozilla. Opens PDF plan sheets. Apache License 2.0.',
+  'Electron, by the OpenJS Foundation and contributors. The desktop app itself. MIT License.',
+  'ODA File Converter, by the Open Design Alliance, is used for DWG files when you have installed it. It is not included.'
+].join('\n\n');
+
 /* ---------- Built-in DWG support: LibreDWG (GPLv3, https://www.gnu.org/software/libredwg/) ----------
    dwg2dxf / dxf2dwg ship with the app as separate programs in resources/libredwg (see LICENSE.txt there).
    Used when ODA File Converter isn't installed; ODA, when present, is preferred for the newest DWG versions. */

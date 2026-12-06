@@ -40,10 +40,10 @@ jobs:
       - name: Get LibreDWG (built-in DWG reading and saving)
         shell: pwsh
         run: |
-          # Our own copy of the LibreDWG 0.14.8597 Windows programs, kept in the repo: the project's download for
-          # that build was taken down, which stopped every release. Checked against its SHA-256 before use.
-          $sha = 'f951170cac83e799d61c8d0518858d440b9c9360058bf7ac9555b4c33b9a8964'
-          $zip = 'build-deps/libredwg-0.14.8597-win64.zip'
+          # The official LibreDWG 0.15 Windows release, kept in the repo (build-deps) next to its source code, so the
+          # build never depends on a download that can be taken down. Checked against its SHA-256 before use.
+          $sha = 'd1470a554df855d6adc6423e6e6dc564ff1ac64506d552c34816ce6b454e23da'
+          $zip = 'build-deps/libredwg-0.15-win64.zip'
           $got = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLower()
           if ($got -ne $sha) { throw "LibreDWG copy doesn't match (got $got)" }
           $x = Join-Path $env:RUNNER_TEMP 'libredwg'
@@ -52,6 +52,15 @@ jobs:
           $v = & ./libredwg/dwg2dxf.exe --version 2>&1 | Out-String
           Write-Host $v
           if ($v -notmatch 'dwg2dxf') { throw 'dwg2dxf.exe did not run' }
+          # and it really converts, the way the app calls it: our blank drawing to DWG and back again.
+          # A release doesn't go out if this fails.
+          $t = Join-Path $env:RUNNER_TEMP 'dwgtest'; New-Item -ItemType Directory -Force $t | Out-Null
+          Copy-Item libredwg/template-r2000.dxf (Join-Path $t 'a.dxf')
+          & ./libredwg/dxf2dwg.exe -y --as r2000 -o (Join-Path $t 'a.dwg') (Join-Path $t 'a.dxf') 2>&1 | Select-Object -Last 5 | Write-Host
+          if (-not (Test-Path (Join-Path $t 'a.dwg')) -or (Get-Item (Join-Path $t 'a.dwg')).Length -lt 1000) { throw 'dxf2dwg did not make a DWG' }
+          & ./libredwg/dwg2dxf.exe -y -o (Join-Path $t 'b.dxf') (Join-Path $t 'a.dwg') 2>&1 | Select-Object -Last 5 | Write-Host
+          if (-not (Test-Path (Join-Path $t 'b.dxf')) -or (Get-Item (Join-Path $t 'b.dxf')).Length -lt 1000) { throw 'dwg2dxf did not read the DWG back' }
+          Write-Host "DWG round trip OK: $((Get-Item (Join-Path $t 'a.dwg')).Length) bytes DWG, $((Get-Item (Join-Path $t 'b.dxf')).Length) bytes DXF"
           $global:LASTEXITCODE = 0
           Get-ChildItem libredwg
 
