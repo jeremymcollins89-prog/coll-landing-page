@@ -40,12 +40,12 @@ jobs:
       - name: Get LibreDWG (built-in DWG reading and saving)
         shell: pwsh
         run: |
-          $ver = '0.14.8597'
-          $sha = '7fee5c67c4f451f0542c0d6a3b12e91e99b15faf363fbf8b98ad84bac17ddfa2'
-          $zip = Join-Path $env:RUNNER_TEMP 'libredwg.zip'
-          Invoke-WebRequest "https://github.com/LibreDWG/libredwg/releases/download/$ver/libredwg-$ver-win64.zip" -OutFile $zip
+          # Our own copy of the LibreDWG 0.14.8597 Windows programs, kept in the repo: the project's download for
+          # that build was taken down, which stopped every release. Checked against its SHA-256 before use.
+          $sha = 'f951170cac83e799d61c8d0518858d440b9c9360058bf7ac9555b4c33b9a8964'
+          $zip = 'build-deps/libredwg-0.14.8597-win64.zip'
           $got = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLower()
-          if ($got -ne $sha) { throw "LibreDWG download doesn't match (got $got)" }
+          if ($got -ne $sha) { throw "LibreDWG copy doesn't match (got $got)" }
           $x = Join-Path $env:RUNNER_TEMP 'libredwg'
           Expand-Archive $zip -DestinationPath $x -Force
           foreach ($f in 'dwg2dxf.exe', 'dxf2dwg.exe', 'libredwg-0.dll', 'libiconv-2.dll') { Copy-Item (Join-Path $x $f) libredwg/ }
