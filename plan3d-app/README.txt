@@ -67,3 +67,5 @@ DWG SUPPORT
   DWG files are read and saved with GNU LibreDWG (GPLv3), included as separate
   programs in the resources\libredwg folder of the install. License and source:
   see resources\libredwg\README.txt, or https://www.gnu.org/software/libredwg/
+  Thank you to Reini Urban and the LibreDWG contributors. The full list of
+  free software Coll Plan3D uses is under Help > Credits.

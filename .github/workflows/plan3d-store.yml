@@ -42,10 +42,10 @@ jobs:
       - name: Get LibreDWG (built-in DWG reading and saving)
         shell: pwsh
         run: |
-          # Our own copy of the LibreDWG 0.14.8597 Windows programs, kept in the repo: the project's download for
-          # that build was taken down, which stopped every release. Checked against its SHA-256 before use.
-          $sha = 'f951170cac83e799d61c8d0518858d440b9c9360058bf7ac9555b4c33b9a8964'
-          $zip = 'build-deps/libredwg-0.14.8597-win64.zip'
+          # The official LibreDWG 0.15 Windows release, kept in the repo (build-deps) next to its source code, so the
+          # build never depends on a download that can be taken down. Checked against its SHA-256 before use.
+          $sha = 'd1470a554df855d6adc6423e6e6dc564ff1ac64506d552c34816ce6b454e23da'
+          $zip = 'build-deps/libredwg-0.15-win64.zip'
           $got = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLower()
           if ($got -ne $sha) { throw "LibreDWG copy doesn't match (got $got)" }
           $x = Join-Path $env:RUNNER_TEMP 'libredwg'
