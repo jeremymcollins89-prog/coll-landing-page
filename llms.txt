@@ -14,7 +14,7 @@
 - [Coll Plan3D](https://collbusinesssolutions.com/projects.html): Windows app that turns an AutoCAD drawing (DXF or DWG) or a photo of a plan sheet into a 3D model you can walk through: modular cleanrooms, warehouses and houses, with plan sheets and parts lists.
 - [Coll Ledger](https://collbusinesssolutions.com/projects.html): Windows bookkeeping software for independent bookkeepers who look after several small businesses: bank, Square and QuickBooks imports, reconciling, month-end close, client reports and tax-time packages. Books stay on the bookkeeper's computer.
 - [Coll Ledger Academy](https://collbusinesssolutions.com/academy.html): bookkeeping courses with exams and certificates (Professional Bookkeeping; Advanced Accounting & Tax). [Verify a certificate](https://collbusinesssolutions.com/verify.html).
-- [TV Remote](https://collbusinesssolutions.com/projects.html#tv-remote): a free Android phone remote for Samsung, LG, Roku, Vizio, Google TV, Android TV and Fire TV, with typing, voice, a sleep timer and a TV guide.
+- [TV Remote](https://collbusinesssolutions.com/projects.html#tv-remote): a free Android phone remote for Samsung, LG, Roku, Vizio, Google TV, Android TV, Fire TV and Android boxes like VSeeBox, with typing, voice, a sleep timer and a TV guide.
 
 ## Games
 
