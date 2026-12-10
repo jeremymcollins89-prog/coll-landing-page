@@ -1,0 +1,47 @@
+# Publishes each client mockup in previews/<name>/ to its own private, no-index link on Cloudflare
+# (free plan): https://<name>-preview.jeremymcollins89.workers.dev
+# Kept off collbusinesssolutions.com on purpose. Same Cloudflare secrets as the other workers.
+name: Client previews
+
+on:
+  push:
+    branches: [main]
+    paths: ['previews/**', '.github/workflows/previews.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: previews
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      WRANGLER_SEND_METRICS: 'false'
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Publish each preview
+        run: |
+          set -euo pipefail
+          {
+            echo "## Client previews"
+            echo
+          } >> "$GITHUB_STEP_SUMMARY"
+          for dir in previews/*/; do
+            name="$(basename "$dir")"
+            [ -f "$dir/index.html" ] || continue
+            worker="$(echo "$name-preview" | tr '[:upper:]' '[:lower:]' | tr -c 'a-z0-9-\n' '-' | cut -c1-60)"
+            echo "Publishing $dir as $worker"
+            npx -y wrangler@4.149.0 deploy --name "$worker" --assets "$dir" --compatibility-date 2026-10-01 2>&1 | tee "$RUNNER_TEMP/$worker.log"
+            url="$(grep -Eo 'https://[A-Za-z0-9.-]+\.workers\.dev' "$RUNNER_TEMP/$worker.log" | head -n1 || true)"
+            echo "- **$name:** ${url:-see log}" >> "$GITHUB_STEP_SUMMARY"
+            echo "::notice title=$name preview::${url:-see log}"
+          done

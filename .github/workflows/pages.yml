@@ -31,7 +31,7 @@ jobs:
       - name: Gather the files
         run: |
           mkdir -p ../site
-          rsync -a --exclude '.git' --exclude '.github' ./ ../site/
+          rsync -a --exclude '.git' --exclude '.github' --exclude 'previews' ./ ../site/   # previews/ = private client mockups, published separately
           mv ../site ./_site
           du -sh _site
       - uses: actions/upload-pages-artifact@v3
