@@ -9,8 +9,12 @@
 //      friend gets a welcome gift and the inviter earns one    POST /api/ref/qualify  {game, device, level}
 //   4. The inviter's game picks up the rewards it has earned   POST /api/ref/collect  {game, device}
 //
+// Also serves the games' Hall of Fame leaderboards: see src/scores.js (POST /api/score/...).
+//
 // "device" is a SHA-256 hash of the game's own Android ID, made on the phone. The raw ID never leaves the phone.
 // A reinstall on the same phone gives the same hash, so nobody can farm rewards by reinstalling.
+
+import { handleScores } from './scores.js';
 
 export const GAMES = new Set(['cc', 'gg', 'dz']);
 const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // no 0/O or 1/I
@@ -79,6 +83,14 @@ export async function handle(request, env, now = Date.now()) {
   const url = new URL(request.url);
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
   if (url.pathname === '/api/health') return json({ ok: true, db: !!env.DB });
+  if (request.method === 'POST' && url.pathname.startsWith('/api/score/')) {
+    if (!env.DB) return json({ error: 'database not set up' }, 503);
+    let sb;
+    try { sb = await request.json(); } catch (e) { return json({ error: 'bad json' }, 400); }
+    const sg = cleanGame(sb && sb.game);
+    if (!sg) return json({ error: 'bad game' }, 400);
+    return handleScores(url.pathname.slice('/api/score/'.length), sb, env.DB, sg, now, json);
+  }
   if (request.method !== 'POST' || !url.pathname.startsWith('/api/ref/')) return json({ error: 'not found' }, 404);
   if (!env.DB) return json({ error: 'database not set up' }, 503);
 

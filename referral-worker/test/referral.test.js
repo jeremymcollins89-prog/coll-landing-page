@@ -8,6 +8,7 @@ import worker, { handle, cleanCode, cleanDevice, newCode } from '../src/index.js
 function fakeD1() {
   const db = new DatabaseSync(':memory:');
   db.exec(fs.readFileSync(new URL('../migrations/0001_init.sql', import.meta.url), 'utf8'));
+  db.exec(fs.readFileSync(new URL('../migrations/0002_scores.sql', import.meta.url), 'utf8'));
   return {
     prepare(sql) {
       let args = [];
