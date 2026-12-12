@@ -44,6 +44,9 @@ h1{margin:0;font-size:clamp(34px,6vw,56px);line-height:1.05;letter-spacing:-.01e
 .founder .code{display:inline-block;margin:12px 0 6px;padding:10px 22px;border-radius:14px;background:var(--gold);color:var(--plum);font-weight:900;font-size:28px;letter-spacing:.12em;user-select:all;-webkit-user-select:all}
 .founder .small{font-size:14px}
 .founder .keep{margin-top:22px}
+[hidden]{display:none!important}
+.play.web{margin-left:10px;background:var(--gold);color:var(--plum)}
+@media (max-width:620px){.play.web{margin:12px 0 0}}
 .founder .save{margin:14px 0 8px;padding:14px 24px;border:0;border-radius:999px;background:var(--gold);color:var(--plum);font:inherit;font-weight:800;font-size:17px;cursor:pointer}
 .founder .save:focus-visible{outline:3px solid #fff;outline-offset:2px}
 footer{margin-top:40px;font-size:14px;color:var(--soft);text-align:center}
@@ -59,21 +62,26 @@ footer a{color:var(--ink)}
       <h1>Dino Garden</h1>
       <p class="sub">A calm learning world for toddlers and preschoolers, with a gentle dino teacher who slows down when something is tricky and moves ahead when your child is ready.</p>
       <a class="play" href="https://play.google.com/store/apps/details?id=com.collbusinesssolutions.dinogarden"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3.5v17l9.2-8.5z" fill="#2e1a47"/><path d="M13.2 12 4 3.5l12.1 6.8z" fill="#5a2f72"/><path d="M13.2 12 4 20.5l12.1-6.8z" fill="#7d52c4"/><path d="M16.1 10.3 20 12.5l-3.9 2.2-2.9-2.7z" fill="#2e1a47"/></svg>Get it on Google Play</a>
-      <div class="note">For Android phones and tablets. Free to download, with free rooms, lessons, pictures and books to try.</div>
+      <a class="play web" id="webPlay" href="play/" hidden>▶ Play now in your browser</a>
+      <div class="note" id="noteAndroid">For Android phones and tablets. Free to download, with free rooms, lessons, pictures and books to try. On an iPad or iPhone? Open this page there to play free in the browser.</div>
+      <div class="note" id="noteApple" hidden>On iPad, iPhone and Mac, Dino Garden is free to play right here in your browser. Tap <b>Play now</b>, then Share → <b>Add to Home Screen</b> to keep it like an app. It works offline after the first visit.</div>
     </div>
   </section>
 
   <div class="card founder" id="founder" hidden>
     <h2>🦖 Thank you for being one of our first families!</h2>
+    <p id="fApple" hidden>Dino Garden is still free for you here on this device. Tap <b>Play now in your browser</b> above: your child's pet, stars, pictures and lessons are right where they left them. If you also have an Android phone or tablet, the code below unlocks the full app there for free.</p>
     <div id="fCode">
     <p>You played Dino Garden here before it moved to Google Play, so the full app is free for you, for good. Install it, tap the gear and answer the grown-up question, then tap <b>Unlock everything → Have a code?</b> and enter:</p>
     <div class="code">FIRSTFAMILY</div>
     <p class="small">Redeem it before February 1, 2027. Once it's entered, everything stays unlocked on that device.</p>
     </div>
+    <div id="fKeep">
     <h2 class="keep">Keep your child's progress</h2>
     <p>Your child's pet, stars, colored pictures and everything the dino has learned are saved in this browser. Save them to a file, then open the file in the app: tap the gear, answer the grown-up question, and tap <b>Restore a backup</b>. Restore your progress <b>before</b> you enter the code above.</p>
     <button class="save" id="fSave" type="button">💾 Save my child's progress</button>
     <p class="small" id="fMsg">Do this on the same device and browser your child played on. On an Android phone or tablet the file goes to your Downloads folder, ready for the app.</p>
+    </div>
   </div>
 
   <div class="shots" aria-label="Screenshots">
@@ -102,6 +110,10 @@ footer a{color:var(--ink)}
 const isGame = k => /^(dg-|dino-)/.test(k) || /^[a-z]{5}-(cbn|learn|match|pet|run-puzzle|run-v2|tutor|voice|paint-.+)$/.test(k);
 let gameKeys = [];
 try { gameKeys = Object.keys(localStorage).filter(isGame); } catch (e) {}
+const APPLE = /iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent);
+/* A home-screen icon saved from the old web version opens here: on Apple devices, go straight to the game. */
+try { if (APPLE && (navigator.standalone || matchMedia('(display-mode: standalone)').matches)) location.replace('play/'); } catch (e) {}
+if (APPLE) { document.getElementById('webPlay').hidden = false; document.getElementById('noteApple').hidden = false; document.getElementById('noteAndroid').hidden = true; document.getElementById('fApple').hidden = false; document.getElementById('fKeep').hidden = true; }
 if (gameKeys.length) {
   document.getElementById('founder').hidden = false;
   if (Date.now() >= new Date(2027, 1, 1).getTime()) document.getElementById('fCode').hidden = true;
@@ -119,8 +131,8 @@ document.getElementById('fSave').addEventListener('click', () => {
   } catch (e) { msg.textContent = 'That didn\u2019t work in this browser. Try Chrome, or email us and we\u2019ll help.'; }
 });
 /* The old web version of the game installed an offline copy; remove it so this page shows instead. */
-if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister())).catch(() => {});
-if (window.caches) caches.keys().then(ks => ks.forEach(k => caches.delete(k))).catch(() => {});
+if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => { if (!/\/play\/$/.test(r.scope)) r.unregister(); })).catch(() => {});
+if (window.caches) caches.keys().then(ks => ks.forEach(k => { if (!/^dino-garden-play/.test(k)) caches.delete(k); })).catch(() => {});
 </script>
 </body>
 </html>
