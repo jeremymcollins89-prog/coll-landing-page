@@ -7,7 +7,7 @@ import { cleanName, defaultName } from '../src/scores.js';
 
 function fakeD1() {
   const db = new DatabaseSync(':memory:');
-  for (const f of ['0001_init.sql', '0002_scores.sql']) db.exec(fs.readFileSync(new URL('../migrations/' + f, import.meta.url), 'utf8'));
+  for (const f of ['0001_init.sql', '0002_scores.sql', '0003_duels.sql']) db.exec(fs.readFileSync(new URL('../migrations/' + f, import.meta.url), 'utf8'));
   return { prepare(sql) { let args = []; const st = {
     bind(...a) { args = a; return st; },
     async first() { return db.prepare(sql).get(...args) ?? null; },

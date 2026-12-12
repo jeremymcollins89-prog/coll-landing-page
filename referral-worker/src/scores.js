@@ -31,7 +31,7 @@ function dayOf(board, day, now) {
   return day;
 }
 
-async function ensurePlayer(db, game, player, name, cat, now) {
+export async function ensurePlayer(db, game, player, name, cat, now) {
   const have = await db.prepare('SELECT name, cat FROM players WHERE game = ? AND player = ?').bind(game, player).first();
   if (!have) {
     const nm = name ? cleanName(name, player) : defaultName(player);

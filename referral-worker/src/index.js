@@ -15,6 +15,7 @@
 // A reinstall on the same phone gives the same hash, so nobody can farm rewards by reinstalling.
 
 import { handleScores } from './scores.js';
+import { handleDuels } from './duels.js';
 
 export const GAMES = new Set(['cc', 'gg', 'dz']);
 const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // no 0/O or 1/I
@@ -83,6 +84,14 @@ export async function handle(request, env, now = Date.now()) {
   const url = new URL(request.url);
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
   if (url.pathname === '/api/health') return json({ ok: true, db: !!env.DB });
+  if (request.method === 'POST' && url.pathname.startsWith('/api/duel/')) {
+    if (!env.DB) return json({ error: 'database not set up' }, 503);
+    let db2;
+    try { db2 = await request.json(); } catch (e) { return json({ error: 'bad json' }, 400); }
+    const dg = cleanGame(db2 && db2.game);
+    if (!dg) return json({ error: 'bad game' }, 400);
+    return handleDuels(url.pathname.slice('/api/duel/'.length), db2, env.DB, dg, now, json);
+  }
   if (request.method === 'POST' && url.pathname.startsWith('/api/score/')) {
     if (!env.DB) return json({ error: 'database not set up' }, 503);
     let sb;
