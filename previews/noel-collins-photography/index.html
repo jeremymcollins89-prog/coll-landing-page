@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noel Collins Photography | Family, Couples &amp; Senior Photographer in Strasburg &amp; Denver, CO</title>
+<meta name="description" content="Noel Collins Photography: warm, natural family, couples, senior, maternity and newborn sessions on Colorado's eastern plains and across the Denver metro.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#3A1B37">
+<link rel="preload" href="fonts/cormorant-garamond-latin-500-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%233A1B37'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-style='italic' font-size='30' fill='%23F5EFE6' text-anchor='middle'%3EnC%3C/text%3E%3C/svg%3E">
+<style>
+@font-face{font-family:'Cormorant';src:url(fonts/cormorant-garamond-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Cormorant';src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Cormorant';src:url(fonts/cormorant-garamond-latin-400-italic.woff2) format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'Cormorant';src:url(fonts/cormorant-garamond-latin-500-italic.woff2) format('woff2');font-weight:500;font-style:italic;font-display:swap}
+@font-face{font-family:'Jost';src:url(fonts/jost-latin-300-normal.woff2) format('woff2');font-weight:300;font-display:swap}
+@font-face{font-family:'Jost';src:url(fonts/jost-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Jost';src:url(fonts/jost-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+
+:root{
+  --plum:#3A1B37; --plum-2:#4E2649; --plum-l:#E9DCE6;
+  --army:#4B5320; --army-2:#5E6830; --army-l:#DDE0CC;
+  --linen:#F5EFE6; --cream:#FBF8F3; --line:#E4DACB;
+  --ink:#2A2028; --muted:#6E6370;
+  --max:1240px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Jost',system-ui,sans-serif;font-weight:300;color:var(--ink);background:var(--cream);font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:'Cormorant',Georgia,serif;font-weight:500;line-height:1.02;color:var(--plum);letter-spacing:-.01em}
+h1 em,h2 em,h3 em{font-style:italic;color:var(--army)}
+h2{font-size:clamp(42px,5.4vw,70px)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+.kicker{font-size:12px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--army)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 30px;font:500 13px/1 'Jost',sans-serif;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.btn-plum{background:var(--plum);color:var(--cream)}
+.btn-plum:hover{background:var(--army)}
+.btn-line{border-color:var(--plum);color:var(--plum);background:transparent}
+.btn-line:hover{background:var(--plum);color:var(--cream)}
+section{padding:120px 0}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:99;background:#fff;padding:10px 14px}
+
+/* preview ribbon */
+.ribbon{background:var(--army);color:#EEF0E3;text-align:center;font-size:13px;letter-spacing:.04em;padding:8px 16px}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(251,248,243,.92);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
+header.lined{border-color:var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:88px}
+.mark{text-decoration:none;display:flex;flex-direction:column;line-height:1}
+.mark b{font-family:'Cormorant';font-style:italic;font-weight:500;font-size:34px;color:var(--plum);letter-spacing:-.01em}
+.mark span{font-size:10px;letter-spacing:.5em;color:var(--army);margin-top:4px;padding-left:2px}
+nav.main{display:flex;align-items:center;gap:34px}
+nav.main a{text-decoration:none;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);font-weight:400;position:relative}
+nav.main a:not(.btn)::after{content:"";position:absolute;left:0;right:100%;bottom:-6px;height:1px;background:var(--army);transition:right .3s}
+nav.main a:not(.btn):hover::after{right:0}
+nav.main .btn{padding:13px 22px;color:var(--cream)}
+.burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer;color:var(--plum)}
+
+/* hero */
+.hero{padding:40px 0 100px;background:linear-gradient(180deg,var(--cream) 0%,var(--linen) 100%);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:60px;align-items:center}
+.hero h1{font-size:clamp(56px,7.6vw,112px);margin:24px 0 28px}
+.hero p{font-size:19px;color:var(--muted);max-width:480px;margin-bottom:38px}
+.hero .ctas{display:flex;gap:14px;flex-wrap:wrap}
+.hero .meta{display:flex;gap:34px;margin-top:54px;padding-top:28px;border-top:1px solid var(--line);flex-wrap:wrap}
+.hero .meta div{font-size:14px;color:var(--muted)}
+.hero .meta b{display:block;font-family:'Cormorant';font-weight:500;font-size:28px;color:var(--plum);line-height:1.1}
+.frames{position:relative;height:clamp(520px,62vw,720px)}
+.frames .f1{position:absolute;right:0;top:0;width:76%;height:88%;object-fit:cover;border-radius:220px 220px 4px 4px}
+.frames .f2{position:absolute;left:0;bottom:0;width:42%;height:46%;object-fit:cover;border:10px solid var(--cream);box-shadow:0 30px 60px rgba(58,27,55,.18)}
+.frames .tag{position:absolute;left:6%;top:12%;background:var(--plum);color:var(--cream);padding:18px 22px;max-width:190px;box-shadow:0 20px 40px rgba(58,27,55,.25)}
+.frames .tag small{display:block;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--army-l)}
+.frames .tag b{font-family:'Cormorant';font-style:italic;font-weight:500;font-size:26px;line-height:1.1;display:block;margin-top:6px}
+
+/* ticker */
+.ticker{background:var(--army);color:#EEF0E3;overflow:hidden;white-space:nowrap;padding:20px 0}
+.ticker div{display:inline-block;animation:tick 38s linear infinite;font-family:'Cormorant';font-style:italic;font-size:28px}
+.ticker span{margin:0 26px}
+.ticker i{font-style:normal;color:#B7BE93;font-size:18px;vertical-align:middle}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* portfolio */
+.head{display:flex;justify-content:space-between;align-items:end;gap:40px;flex-wrap:wrap;margin-bottom:46px}
+.head p{max-width:420px;color:var(--muted)}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:30px}
+.filters button{font:400 13px 'Jost';letter-spacing:.14em;text-transform:uppercase;padding:11px 18px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;transition:all .2s}
+.filters button[aria-pressed=true],.filters button:hover{background:var(--plum);border-color:var(--plum);color:var(--cream)}
+.masonry{columns:4 260px;column-gap:14px}
+.masonry figure{break-inside:avoid;margin-bottom:14px;position:relative;overflow:hidden;background:var(--linen);transition:opacity .35s}
+.masonry figure.hide{display:none}
+.masonry img{width:100%;height:auto;transition:transform .8s ease,filter .4s}
+.masonry figure:hover img{transform:scale(1.04)}
+.masonry figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 16px 14px;background:linear-gradient(transparent,rgba(42,20,40,.7));color:#fff;font-size:12px;letter-spacing:.2em;text-transform:uppercase;opacity:0;transition:opacity .3s}
+.masonry figure:hover figcaption{opacity:1}
+
+/* sessions */
+#sessions{background:var(--plum);color:var(--plum-l)}
+#sessions h2{color:var(--cream)}
+#sessions h2 em{color:#B7BE93}
+#sessions .kicker{color:#B7BE93}
+#sessions .head p{color:#CDB9C8}
+.sess{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);transition:transform .3s,background .3s}
+.card:hover{transform:translateY(-4px);background:rgba(255,255,255,.07)}
+.card img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.card div{padding:24px}
+.card h3{color:var(--cream);font-size:30px;margin-bottom:10px}
+.card p{font-size:15px;color:#CDB9C8;margin-bottom:16px}
+.card ul{list-style:none;font-size:14px;color:#E6D9E3;border-top:1px solid rgba(255,255,255,.12);padding-top:14px}
+.card li{padding:4px 0 4px 20px;position:relative}
+.card li::before{content:"";position:absolute;left:0;top:13px;width:10px;height:1px;background:#B7BE93}
+.card a{display:inline-block;margin-top:18px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#B7BE93;text-decoration:none;border-bottom:1px solid #B7BE93;padding-bottom:3px}
+.minis{margin-top:40px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;border:1px solid rgba(255,255,255,.14);padding:26px 30px}
+.minis b{font-family:'Cormorant';font-style:italic;font-weight:500;font-size:30px;color:var(--cream)}
+.minis span{display:block;color:#CDB9C8;font-size:15px}
+.minis .btn{background:var(--cream);color:var(--plum)}
+.minis .btn:hover{background:#B7BE93}
+
+/* about */
+.about{display:grid;grid-template-columns:.95fr 1fr;gap:80px;align-items:center}
+.about .pic{position:relative}
+.about .pic img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.about .pic::before{content:"";position:absolute;inset:-18px 18px 18px -18px;border:1px solid var(--army);z-index:-1}
+.about h2{margin:20px 0 26px}
+.about p{color:var(--muted);margin-bottom:18px;font-size:18px}
+.sig{font-family:'Cormorant';font-style:italic;font-size:44px;color:var(--plum);margin-top:12px}
+
+/* experience */
+#experience{background:var(--linen)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line)}
+.steps div{padding:34px 28px 10px 0;border-right:1px solid var(--line);margin-right:28px}
+.steps div:last-child{border-right:0;margin-right:0}
+.steps b{font-family:'Cormorant';font-style:italic;font-weight:500;font-size:56px;color:var(--army);line-height:1}
+.steps h3{font-size:30px;margin:12px 0 10px}
+.steps p{font-size:15px;color:var(--muted)}
+
+/* places */
+.places{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.place{position:relative;aspect-ratio:3/4;overflow:hidden}
+.place img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.place:hover img{transform:scale(1.05)}
+.place span{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 18px;background:linear-gradient(transparent,rgba(42,20,40,.78));color:#fff;font-family:'Cormorant';font-style:italic;font-size:26px;line-height:1.1}
+.place small{display:block;font-family:'Jost';font-style:normal;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#D7DBC2;margin-top:6px}
+
+/* faq */
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px}
+details{border-bottom:1px solid var(--line);padding:22px 0}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;font-family:'Cormorant';font-weight:500;font-size:26px;color:var(--plum)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:'Jost';font-weight:300;color:var(--army);font-size:26px;transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);margin-top:12px;max-width:640px}
+
+/* contact */
+#contact{background:var(--plum);color:var(--plum-l)}
+.contact{display:grid;grid-template-columns:.85fr 1.15fr;gap:70px;align-items:start}
+#contact h2{color:var(--cream)}
+#contact h2 em{color:#B7BE93}
+#contact .kicker{color:#B7BE93}
+#contact .intro p{color:#CDB9C8;margin:22px 0}
+.cinfo{margin-top:34px;border-top:1px solid rgba(255,255,255,.14)}
+.cinfo div{padding:16px 0;border-bottom:1px solid rgba(255,255,255,.14);display:flex;justify-content:space-between;gap:20px;font-size:15px}
+.cinfo span{color:#B7BE93;letter-spacing:.16em;text-transform:uppercase;font-size:12px;padding-top:3px}
+form{background:var(--cream);color:var(--ink);padding:44px}
+form h3{font-size:36px;margin-bottom:4px}
+form > p{color:var(--muted);font-size:15px;margin-bottom:26px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.f{margin-bottom:18px}
+label{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--plum);margin-bottom:8px;font-weight:500}
+input,textarea,select{width:100%;font:300 16px 'Jost',sans-serif;color:var(--ink);background:#fff;border:1px solid var(--line);padding:14px;border-radius:0;transition:border-color .2s,box-shadow .2s}
+input:focus,textarea:focus,select:focus{outline:0;border-color:var(--army);box-shadow:0 0 0 3px rgba(75,83,32,.14)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{margin:0;cursor:pointer;text-transform:none;letter-spacing:0;font-weight:400;font-size:14px;color:var(--ink)}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips span{display:inline-block;padding:9px 15px;border:1px solid var(--line);background:#fff;transition:all .2s}
+.chips input:checked+span{background:var(--army);border-color:var(--army);color:#fff}
+.chips input:focus-visible+span{box-shadow:0 0 0 3px rgba(75,83,32,.3)}
+.err{color:#9B2C3A;font-size:14px;min-height:20px;margin-bottom:6px}
+.thanks{display:none;background:var(--cream);color:var(--ink);padding:60px 44px;text-align:center}
+.thanks.show{display:block}
+.thanks h3{font-size:44px;margin-bottom:12px}
+.thanks p{color:var(--muted)}
+
+footer{background:#2A1228;color:#BFA9BB;padding:70px 0 36px;font-size:15px}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+footer .mark b{color:var(--cream)}
+footer .mark span{color:#B7BE93}
+footer h4{font-weight:500;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#B7BE93;margin-bottom:14px}
+footer ul{list-style:none}
+footer li{margin-bottom:8px}
+footer a{text-decoration:none;color:#E6D9E3}
+footer a:hover{color:#fff}
+.fb{margin-top:50px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px}
+.mbar{display:none}
+
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.ticker div{animation:none}html{scroll-behavior:auto}}
+
+@media (max-width:1050px){
+  .sess{grid-template-columns:1fr 1fr}
+  .places{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .steps div{border-right:0;margin-right:0;border-bottom:1px solid var(--line)}
+  .about,.faq,.contact{grid-template-columns:1fr;gap:50px}
+}
+@media (max-width:800px){
+  body{font-size:16px}
+  section{padding:80px 0}
+  header .wrap{height:72px}
+  .mark b{font-size:28px}
+  nav.main{display:none;position:fixed;top:72px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--cream);padding:6px 28px 26px;border-bottom:1px solid var(--line)}
+  nav.main.open{display:flex}
+  nav.main a{padding:16px 0;border-bottom:1px solid var(--line)}
+  nav.main .btn{margin-top:18px}
+  .burger{display:block}
+  .hero{padding:20px 0 70px}
+  .hero .wrap{grid-template-columns:1fr;gap:40px}
+  .frames{height:500px}
+  .frames .tag{top:auto;bottom:52%;left:0}
+  .sess,.places,.steps,.row{grid-template-columns:1fr}
+  .masonry{columns:2 140px;column-gap:8px}
+  .masonry figure{margin-bottom:8px}
+  form{padding:28px 22px}
+  .fg{grid-template-columns:1fr}
+  footer{padding-bottom:110px}
+  .mbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:40;gap:8px;padding:8px;background:var(--plum);box-shadow:0 14px 30px rgba(0,0,0,.3)}
+  .mbar a{flex:1;padding:15px 10px;font-size:12px}
+  .mbar .btn-line{border-color:rgba(255,255,255,.4);color:var(--cream)}
+  .mbar .btn-plum{background:var(--army)}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"ProfessionalService",
+  "name":"Noel Collins Photography",
+  "description":"Family, couples, senior, maternity and newborn photography on Colorado's eastern plains and across the Denver metro.",
+  "founder":{"@type":"Person","name":"Noel Collins"},
+  "areaServed":["Strasburg, CO","Bennett, CO","Byers, CO","Watkins, CO","Aurora, CO","Denver, CO"],
+  "knowsAbout":["Family photography","Couples photography","Senior portraits","Maternity photography","Newborn photography"]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="ribbon">Preview with sample photos. Noel's own portfolio goes here before launch.</div>
+
+<header id="hdr">
+  <div class="wrap">
+    <a class="mark" href="#" aria-label="Noel Collins Photography home"><b>Noel Collins</b><span>PHOTOGRAPHY</span></a>
+    <nav class="main" id="nav" aria-label="Main">
+      <a href="#portfolio">Portfolio</a>
+      <a href="#sessions">Sessions</a>
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a class="btn btn-plum" href="#contact">Book a session</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="wrap">
+    <div class="rv">
+      <div class="kicker">Colorado family &amp; portrait photographer</div>
+      <h1>Real moments, <em>beautifully</em> kept.</h1>
+      <p>Warm, golden-hour sessions on Colorado's eastern plains and across the Denver metro, for families, couples, seniors and brand-new babies.</p>
+      <div class="ctas">
+        <a class="btn btn-plum" href="#contact">Check availability</a>
+        <a class="btn btn-line" href="#portfolio">View portfolio</a>
+      </div>
+      <div class="meta">
+        <div><b>Families</b>&amp; milestones</div>
+        <div><b>Golden hour</b>natural light</div>
+        <div><b>Strasburg</b>to Denver</div>
+      </div>
+    </div>
+    <div class="frames rv">
+      <img class="f1" src="https://images.unsplash.com/photo-1784727808411-2e447a8332ab?w=1100&q=80&auto=format&fit=crop" alt="A couple walking hand in hand through a golden field at sunset" fetchpriority="high">
+      <img class="f2" src="https://images.unsplash.com/photo-1795154372275-f95ec7962c22?w=600&q=80&auto=format&fit=crop" alt="A family laughing together in a summer field">
+      <div class="tag"><small>Now booking</small><b>2027 sessions</b></div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div>
+  <span>Families</span><i>✦</i><span>Couples</span><i>✦</i><span>Seniors</span><i>✦</i><span>Maternity</span><i>✦</i><span>Newborns</span><i>✦</i><span>Milestones</span><i>✦</i>
+  <span>Families</span><i>✦</i><span>Couples</span><i>✦</i><span>Seniors</span><i>✦</i><span>Maternity</span><i>✦</i><span>Newborns</span><i>✦</i><span>Milestones</span><i>✦</i>
+</div></div>
+
+<section id="portfolio">
+  <div class="wrap">
+    <div class="head rv">
+      <div><div class="kicker">Portfolio</div><h2>A little <em>love</em>, a lot of light.</h2></div>
+      <p>Relaxed, natural sessions where you get to just be together. The real laughs and quiet in-between moments end up being the favorites.</p>
+    </div>
+    <div class="filters rv" role="group" aria-label="Filter portfolio">
+      <button aria-pressed="true" data-f="all">All</button>
+      <button aria-pressed="false" data-f="family">Families</button>
+      <button aria-pressed="false" data-f="couple">Couples</button>
+      <button aria-pressed="false" data-f="senior">Seniors</button>
+      <button aria-pressed="false" data-f="baby">Maternity &amp; Newborn</button>
+    </div>
+    <div class="masonry" id="grid">
+      <figure data-c="family"><img loading="lazy" src="https://images.unsplash.com/photo-1795154372275-f95ec7962c22?w=700&q=78&auto=format" alt="Parents lifting their child in a sunny field"><figcaption>Family</figcaption></figure>
+      <figure data-c="couple"><img loading="lazy" src="https://images.unsplash.com/photo-1785705568162-fc484ac41c9e?w=700&q=78&auto=format" alt="A couple holding hands in a field"><figcaption>Couples</figcaption></figure>
+      <figure data-c="senior"><img loading="lazy" src="https://images.unsplash.com/photo-1659736669427-44bbe3291836?w=700&q=78&auto=format" alt="A high school senior portrait outdoors"><figcaption>Senior</figcaption></figure>
+      <figure data-c="baby"><img loading="lazy" src="https://images.unsplash.com/photo-1610901158532-d246c011729e?w=700&q=78&auto=format" alt="A sleeping newborn in a knit hat"><figcaption>Newborn</figcaption></figure>
+      <figure data-c="baby"><img loading="lazy" src="https://images.unsplash.com/photo-1778184424827-71ab3336e6e8?w=700&q=78&auto=format" alt="An expecting mother at golden hour"><figcaption>Maternity</figcaption></figure>
+      <figure data-c="family"><img loading="lazy" src="https://images.unsplash.com/photo-1778184424350-5e088025d19a?w=700&q=78&auto=format" alt="A family walking together under a big tree"><figcaption>Family</figcaption></figure>
+      <figure data-c="couple"><img loading="lazy" src="https://images.unsplash.com/photo-1694393974535-f6593880e138?w=700&q=78&auto=format" alt="A black and white photo of a couple embracing"><figcaption>Couples</figcaption></figure>
+      <figure data-c="senior"><img loading="lazy" src="https://images.unsplash.com/photo-1659736669004-6445e6aa251f?w=700&q=78&auto=format" alt="A senior girl sitting in the grass"><figcaption>Senior</figcaption></figure>
+      <figure data-c="family"><img loading="lazy" src="https://images.unsplash.com/photo-1784727242013-1212ad947e1a?w=700&q=78&auto=format" alt="A family at sunset on the plains"><figcaption>Family</figcaption></figure>
+      <figure data-c="baby"><img loading="lazy" src="https://images.unsplash.com/photo-1679919996303-1824ae520235?w=700&q=78&auto=format" alt="A newborn wrapped and sleeping peacefully"><figcaption>Newborn</figcaption></figure>
+      <figure data-c="senior"><img loading="lazy" src="https://images.unsplash.com/photo-1659736668293-682f7ad33297?w=700&q=78&auto=format" alt="A senior portrait in a red sweater"><figcaption>Senior</figcaption></figure>
+      <figure data-c="couple"><img loading="lazy" src="https://images.unsplash.com/photo-1782786660981-08ce2c319a04?w=700&q=78&auto=format" alt="A couple at golden hour"><figcaption>Couples</figcaption></figure>
+      <figure data-c="baby"><img loading="lazy" src="https://images.unsplash.com/photo-1778184424305-0b9287041773?w=700&q=78&auto=format" alt="A maternity portrait in tall golden grass"><figcaption>Maternity</figcaption></figure>
+      <figure data-c="family"><img loading="lazy" src="https://images.unsplash.com/photo-1778184423978-d871d1df3e14?w=700&q=78&auto=format" alt="A family moment in an open field"><figcaption>Family</figcaption></figure>
+      <figure data-c="baby"><img loading="lazy" src="https://images.unsplash.com/photo-1570657891791-e39a9d185540?w=700&q=78&auto=format" alt="A mother holding her newborn close"><figcaption>Newborn</figcaption></figure>
+      <figure data-c="senior"><img loading="lazy" src="https://images.unsplash.com/photo-1791179789137-424433358d6a?w=700&q=78&auto=format" alt="A senior portrait in a red dress"><figcaption>Senior</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="sessions">
+  <div class="wrap">
+    <div class="head rv">
+      <div><div class="kicker">Sessions</div><h2>Made for <em>your</em> season of life.</h2></div>
+      <p>Every session includes help picking the spot and what to wear, plus a private online gallery to download, share and print from.</p>
+    </div>
+    <div class="sess">
+      <article class="card rv">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1778184424350-5e088025d19a?w=600&q=75&auto=format&fit=crop" alt="">
+        <div><h3>Families</h3><p>Little ones, big kids, grandparents and the dog too. Laid-back and full of play.</p>
+          <ul><li>Golden-hour session</li><li>Location &amp; outfit guide</li><li>Private online gallery</li></ul>
+          <a href="#contact" data-type="Family">Inquire</a></div>
+      </article>
+      <article class="card rv">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1785705568162-fc484ac41c9e?w=600&q=75&auto=format&fit=crop" alt="">
+        <div><h3>Couples</h3><p>Engagements, anniversaries or just because. Simple prompts, real connection.</p>
+          <ul><li>Engagement &amp; anniversary</li><li>Location scouting help</li><li>Private online gallery</li></ul>
+          <a href="#contact" data-type="Couples">Inquire</a></div>
+      </article>
+      <article class="card rv">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1659736669427-44bbe3291836?w=600&q=75&auto=format&fit=crop" alt="">
+        <div><h3>Seniors</h3><p>Celebrate the class of 2027 with portraits that actually feel like them.</p>
+          <ul><li>Outfit changes welcome</li><li>Bring your car, horse or hobby</li><li>Private online gallery</li></ul>
+          <a href="#contact" data-type="Senior">Inquire</a></div>
+      </article>
+      <article class="card rv">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1610901158532-d246c011729e?w=600&q=75&auto=format&fit=crop" alt="">
+        <div><h3>Maternity &amp; Newborn</h3><p>From the bump to those sleepy first weeks, gentle and unhurried.</p>
+          <ul><li>Outdoor maternity</li><li>In-home newborn lifestyle</li><li>Private online gallery</li></ul>
+          <a href="#contact" data-type="Maternity/Newborn">Inquire</a></div>
+      </article>
+    </div>
+    <div class="minis rv">
+      <div><b>Seasonal mini sessions</b><span>Short, sweet sessions for spring blooms, fall color and the holidays. Spots go fast.</span></div>
+      <a class="btn" href="#contact" data-type="Mini session">Join the mini list</a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about">
+    <div class="pic rv"><img loading="lazy" src="https://images.unsplash.com/photo-1778184424305-0b9287041773?w=900&q=78&auto=format&fit=crop" alt="Sample portrait in a golden field"></div>
+    <div class="rv">
+      <div class="kicker">Hi, I'm Noel</div>
+      <h2>Behind the camera, <em>again</em>.</h2>
+      <p>Photography has been part of my life for a long time, and I'm so happy to be back doing what I love. I'm a wife and mom living out on Colorado's eastern plains, where the light at sunset is honestly hard to beat.</p>
+      <p>My sessions are relaxed and real. No stiff poses, just you and your people with a little gentle direction. My goal is for you to look back on these photos in twenty years and feel exactly how that evening felt.</p>
+      <div class="sig">Noel</div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="head rv">
+      <div><div class="kicker">The experience</div><h2>Easy from <em>hello</em> to gallery.</h2></div>
+      <p>You don't need to know how to pose or what to wear. That's my job.</p>
+    </div>
+    <div class="steps">
+      <div class="rv"><b>01</b><h3>Say hello</h3><p>Send a quick note with what you're dreaming of and a few dates that work.</p></div>
+      <div class="rv"><b>02</b><h3>Plan together</h3><p>We'll pick the perfect spot and time, and you'll get my guide on what to wear.</p></div>
+      <div class="rv"><b>03</b><h3>Your session</h3><p>Relaxed, fun and timed for that warm golden light. Kids and pets welcome.</p></div>
+      <div class="rv"><b>04</b><h3>Your gallery</h3><p>Hand-edited images in a private online gallery, ready to download, share and print.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="places">
+  <div class="wrap">
+    <div class="head rv">
+      <div><div class="kicker">Where we'll shoot</div><h2>Favorite <em>spots</em></h2></div>
+      <p>Wide-open fields close to home, or somewhere that means something to you. I'm happy to travel across the Denver metro.</p>
+    </div>
+    <div class="places">
+      <div class="place rv"><img loading="lazy" src="https://images.unsplash.com/photo-1784727242013-1212ad947e1a?w=600&q=75&auto=format&fit=crop" alt=""><span>Eastern plains fields<small>Strasburg · Bennett · Byers</small></span></div>
+      <div class="place rv"><img loading="lazy" src="https://images.unsplash.com/photo-1778184423978-d871d1df3e14?w=600&q=75&auto=format&fit=crop" alt=""><span>State parks &amp; lakes<small>Cherry Creek · Barr Lake</small></span></div>
+      <div class="place rv"><img loading="lazy" src="https://images.unsplash.com/photo-1694393974535-f6593880e138?w=600&q=75&auto=format&fit=crop" alt=""><span>City &amp; downtown<small>Aurora · Denver</small></span></div>
+      <div class="place rv"><img loading="lazy" src="https://images.unsplash.com/photo-1570657891791-e39a9d185540?w=600&q=75&auto=format&fit=crop" alt=""><span>At home<small>Newborn &amp; lifestyle</small></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="background:var(--linen)">
+  <div class="wrap faq">
+    <div class="rv"><div class="kicker">Good to know</div><h2>Questions, <em>answered</em>.</h2></div>
+    <div class="rv">
+      <details><summary>What should we wear?</summary><p>Once you book, you'll get a simple style guide. Soft, coordinating colors and comfy layers look beautiful on the plains. Avoid big logos and neon, and dress for the weather so everyone stays happy.</p></details>
+      <details><summary>When do sessions happen?</summary><p>Most outdoor sessions are scheduled about an hour before sunset for that soft golden glow. Newborn sessions are usually in the first few weeks and work around baby's schedule.</p></details>
+      <details><summary>Where do you travel?</summary><p>I'm based in Strasburg and regularly shoot in Bennett, Byers, Watkins, Aurora and across the Denver metro. Just ask about anywhere farther out.</p></details>
+      <details><summary>What if the weather doesn't cooperate?</summary><p>Colorado weather keeps us guessing. If it's stormy, too windy or too cold for little ones, we'll pick a new date together.</p></details>
+      <details><summary>How do I book?</summary><p>Send an inquiry below with the type of session and a few dates. I'll reply by email with availability, pricing and next steps.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap contact">
+    <div class="intro rv">
+      <div class="kicker">Let's make something lovely</div>
+      <h2>Book your <em>session</em>.</h2>
+      <p>Tell me a little about you and what you're hoping for. I'll get back to you by email with availability and pricing.</p>
+      <div class="cinfo">
+        <div><span>Based in</span>Strasburg, Colorado</div>
+        <div><span>Serving</span>Eastern plains &amp; Denver metro</div>
+        <div><span>Booking</span>2027 sessions now</div>
+      </div>
+    </div>
+    <div class="rv">
+      <form id="inq" novalidate>
+        <h3>Session inquiry</h3>
+        <p>No commitment. Just a hello.</p>
+        <div class="row">
+          <div class="f"><label for="n">Your name</label><input id="n" autocomplete="name" required></div>
+          <div class="f"><label for="e">Email</label><input id="e" type="email" autocomplete="email" required></div>
+        </div>
+        <div class="f">
+          <label id="tl">Session type</label>
+          <div class="chips" role="radiogroup" aria-labelledby="tl">
+            <label><input type="radio" name="t" value="Family"><span>Family</span></label>
+            <label><input type="radio" name="t" value="Couples"><span>Couples</span></label>
+            <label><input type="radio" name="t" value="Senior"><span>Senior</span></label>
+            <label><input type="radio" name="t" value="Maternity/Newborn"><span>Maternity &amp; Newborn</span></label>
+            <label><input type="radio" name="t" value="Mini session"><span>Mini session</span></label>
+          </div>
+        </div>
+        <div class="row">
+          <div class="f"><label for="d">Preferred dates</label><input id="d" placeholder="e.g. late April evenings"></div>
+          <div class="f"><label for="p">How many people?</label><input id="p" placeholder="e.g. 2 adults, 3 kids"></div>
+        </div>
+        <div class="f"><label for="m">Tell me about you</label><textarea id="m" rows="4" placeholder="What are you celebrating? Any spots you love?"></textarea></div>
+        <div class="err" id="err" role="alert"></div>
+        <button class="btn btn-plum" type="submit" style="width:100%">Send my inquiry</button>
+      </form>
+      <div class="thanks" id="thanks" role="status" tabindex="-1">
+        <h3>Thank you!</h3>
+        <p>Your note is on its way. I'll reply by email soon with availability and next steps.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fg">
+      <div>
+        <a class="mark" href="#"><b>Noel Collins</b><span>PHOTOGRAPHY</span></a>
+        <p style="margin-top:18px;max-width:340px">Family, couples, senior, maternity and newborn photography on Colorado's eastern plains and across the Denver metro.</p>
+      </div>
+      <div><h4>Explore</h4><ul><li><a href="#portfolio">Portfolio</a></li><li><a href="#sessions">Sessions</a></li><li><a href="#about">About</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Book a session</a></li></ul></div>
+      <div><h4>Serving</h4><ul><li>Strasburg &amp; Bennett</li><li>Byers &amp; Watkins</li><li>Aurora</li><li>Denver metro</li></ul></div>
+    </div>
+    <div class="fb"><span>© 2026 Noel Collins Photography</span><span>Website by Coll Business Solutions LLC</span></div>
+  </div>
+</footer>
+
+<div class="mbar"><a class="btn btn-plum" href="#contact">Book a session</a><a class="btn btn-line" href="#portfolio">Portfolio</a></div>
+
+<script>
+(function(){
+  var h=document.getElementById('hdr');
+  function s(){h.classList.toggle('lined',scrollY>20)} s(); addEventListener('scroll',s,{passive:true});
+  var b=document.getElementById('burger'),n=document.getElementById('nav');
+  b.onclick=function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)};
+  n.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open');b.setAttribute('aria-expanded','false')})});
+
+  var btns=document.querySelectorAll('.filters button'),figs=document.querySelectorAll('#grid figure');
+  btns.forEach(function(x){x.onclick=function(){
+    btns.forEach(function(y){y.setAttribute('aria-pressed',y===x)});
+    var f=x.dataset.f; figs.forEach(function(g){g.classList.toggle('hide',f!=='all'&&g.dataset.c!==f)});
+  }});
+
+  document.querySelectorAll('[data-type]').forEach(function(a){a.addEventListener('click',function(){
+    var r=document.querySelector('input[name=t][value="'+a.dataset.type+'"]'); if(r) r.checked=true;
+  })});
+
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+  } else document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in')});
+
+  var f=document.getElementById('inq'),err=document.getElementById('err'),t=document.getElementById('thanks');
+  f.addEventListener('submit',function(e){
+    e.preventDefault(); err.textContent='';
+    var name=f.querySelector('#n').value.trim(),email=f.querySelector('#e').value.trim();
+    if(!name){err.textContent='Please add your name.';f.querySelector('#n').focus();return}
+    if(!/^\S+@\S+\.\S+$/.test(email)){err.textContent='Please add a valid email so I can reply.';f.querySelector('#e').focus();return}
+    f.style.display='none'; t.classList.add('show'); t.focus();
+  });
+})();
+</script>
+</body>
+</html>
