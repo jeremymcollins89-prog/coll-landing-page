@@ -219,7 +219,8 @@ input:focus,textarea:focus,select:focus{outline:0;border-color:var(--army);box-s
 .extras ul{list-style:none;font-size:15px;color:var(--muted)}
 .extras ul li{padding:10px 0;border-bottom:1px solid var(--line)}
 .extras ul b{color:var(--ink);font-weight:500}
-@media (max-width:1050px){.tiers,.more{grid-template-columns:1fr 1fr}}
+@media (max-width:900px){.tiers,.more{grid-template-columns:1fr 1fr}}
+@media (max-width:1050px) and (min-width:901px){.tier{padding:28px 22px}.tier .price{font-size:46px}}
 @media (max-width:800px){.tiers,.more,.extras{grid-template-columns:1fr}.extras{gap:36px}.founding .pct{font-size:48px}}
 
 footer{background:#2A1228;color:#BFA9BB;padding:70px 0 36px;font-size:15px}
