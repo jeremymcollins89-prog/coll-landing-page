@@ -187,6 +187,41 @@ input:focus,textarea:focus,select:focus{outline:0;border-color:var(--army);box-s
 .thanks h3{font-size:44px;margin-bottom:12px}
 .thanks p{color:var(--muted)}
 
+
+/* investment */
+#investment{background:var(--cream)}
+.founding{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;background:var(--army);color:#EEF0E3;padding:26px 32px;margin-bottom:44px}
+.founding b{font-family:'Cormorant';font-style:italic;font-weight:500;font-size:32px;color:#fff;display:block;line-height:1.1}
+.founding span{font-size:15px;color:#D7DBC2}
+.founding .pct{font-family:'Cormorant';font-size:64px;line-height:1;color:#fff}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tier{border:1px solid var(--line);background:#fff;padding:34px 30px;display:flex;flex-direction:column;position:relative}
+.tier.pop{border-color:var(--plum);box-shadow:0 30px 60px rgba(58,27,55,.12)}
+.tier .badge{position:absolute;top:-13px;left:30px;background:var(--plum);color:var(--cream);font-size:11px;letter-spacing:.2em;text-transform:uppercase;padding:6px 12px}
+.tier h3{font-size:34px}
+.tier .for{font-size:14px;color:var(--muted);margin:4px 0 18px}
+.tier .price{font-family:'Cormorant';font-weight:500;font-size:56px;color:var(--plum);line-height:1}
+.tier .price small{font-family:'Jost';font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-left:6px}
+.tier ul{list-style:none;margin:22px 0 26px;border-top:1px solid var(--line);padding-top:18px;flex:1}
+.tier li{padding:6px 0 6px 22px;position:relative;font-size:15px}
+.tier li::before{content:"";position:absolute;left:0;top:15px;width:12px;height:1px;background:var(--army)}
+.tier .btn{width:100%}
+.more{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:20px}
+.mini{border:1px solid var(--line);background:var(--linen);padding:26px 28px}
+.mini h4{font-family:'Cormorant';font-weight:500;font-size:28px;color:var(--plum);line-height:1.1}
+.mini .p{font-family:'Cormorant';font-size:38px;color:var(--army);margin:6px 0 8px;line-height:1}
+.mini p{font-size:14px;color:var(--muted)}
+.extras{display:grid;grid-template-columns:1fr 1fr;gap:50px;margin-top:60px}
+.extras h4{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--army);font-weight:500;margin-bottom:12px}
+.extras table{width:100%;border-collapse:collapse;font-size:15px}
+.extras td{padding:12px 0;border-bottom:1px solid var(--line)}
+.extras td:last-child{text-align:right;font-family:'Cormorant';font-size:22px;color:var(--plum);white-space:nowrap;padding-left:16px}
+.extras ul{list-style:none;font-size:15px;color:var(--muted)}
+.extras ul li{padding:10px 0;border-bottom:1px solid var(--line)}
+.extras ul b{color:var(--ink);font-weight:500}
+@media (max-width:1050px){.tiers,.more{grid-template-columns:1fr 1fr}}
+@media (max-width:800px){.tiers,.more,.extras{grid-template-columns:1fr}.extras{gap:36px}.founding .pct{font-size:48px}}
+
 footer{background:#2A1228;color:#BFA9BB;padding:70px 0 36px;font-size:15px}
 .fg{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
 footer .mark b{color:var(--cream)}
@@ -258,8 +293,8 @@ footer a:hover{color:#fff}
     <nav class="main" id="nav" aria-label="Main">
       <a href="#portfolio">Portfolio</a>
       <a href="#sessions">Sessions</a>
+      <a href="#investment">Pricing</a>
       <a href="#about">About</a>
-      <a href="#experience">Experience</a>
       <a class="btn btn-plum" href="#contact">Book a session</a>
     </nav>
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
@@ -343,30 +378,99 @@ footer a:hover{color:#fff}
         <img loading="lazy" src="https://images.unsplash.com/photo-1778184424350-5e088025d19a?w=600&q=75&auto=format&fit=crop" alt="">
         <div><h3>Families</h3><p>Little ones, big kids, grandparents and the dog too. Laid-back and full of play.</p>
           <ul><li>Golden-hour session</li><li>Location &amp; outfit guide</li><li>Private online gallery</li></ul>
-          <a href="#contact" data-type="Family">Inquire</a></div>
+          <a href="#investment">From $450 · See pricing</a></div>
       </article>
       <article class="card rv">
         <img loading="lazy" src="https://images.unsplash.com/photo-1785705568162-fc484ac41c9e?w=600&q=75&auto=format&fit=crop" alt="">
         <div><h3>Couples</h3><p>Engagements, anniversaries or just because. Simple prompts, real connection.</p>
           <ul><li>Engagement &amp; anniversary</li><li>Location scouting help</li><li>Private online gallery</li></ul>
-          <a href="#contact" data-type="Couples">Inquire</a></div>
+          <a href="#investment">From $350 · See pricing</a></div>
       </article>
       <article class="card rv">
         <img loading="lazy" src="https://images.unsplash.com/photo-1659736669427-44bbe3291836?w=600&q=75&auto=format&fit=crop" alt="">
         <div><h3>Seniors</h3><p>Celebrate the class of 2027 with portraits that actually feel like them.</p>
           <ul><li>Outfit changes welcome</li><li>Bring your car, horse or hobby</li><li>Private online gallery</li></ul>
-          <a href="#contact" data-type="Senior">Inquire</a></div>
+          <a href="#investment">From $425 · See pricing</a></div>
       </article>
       <article class="card rv">
         <img loading="lazy" src="https://images.unsplash.com/photo-1610901158532-d246c011729e?w=600&q=75&auto=format&fit=crop" alt="">
         <div><h3>Maternity &amp; Newborn</h3><p>From the bump to those sleepy first weeks, gentle and unhurried.</p>
           <ul><li>Outdoor maternity</li><li>In-home newborn lifestyle</li><li>Private online gallery</li></ul>
-          <a href="#contact" data-type="Maternity/Newborn">Inquire</a></div>
+          <a href="#investment">From $350 · See pricing</a></div>
       </article>
     </div>
     <div class="minis rv">
       <div><b>Seasonal mini sessions</b><span>Short, sweet sessions for spring blooms, fall color and the holidays. Spots go fast.</span></div>
-      <a class="btn" href="#contact" data-type="Mini session">Join the mini list</a>
+      <a class="btn" href="#contact" data-type="Mini session">Minis from $225</a>
+    </div>
+  </div>
+</section>
+
+
+<section id="investment">
+  <div class="wrap">
+    <div class="head rv">
+      <div><div class="kicker">Investment</div><h2>Simple, <em>honest</em> pricing.</h2></div>
+      <p>Every session includes planning help, a what-to-wear guide, hand-edited images in a private online gallery and a personal print release.</p>
+    </div>
+
+    <div class="founding rv">
+      <div><b>Founding client rates for 2027</b><span>My first 10 booked sessions save 15% in exchange for letting me share a few favorites and leaving an honest review.</span></div>
+      <div class="pct">15% off</div>
+    </div>
+
+    <div class="tiers">
+      <article class="tier rv">
+        <h3>Couples</h3><div class="for">Engagements, anniversaries, just because</div>
+        <div class="price">$350<small>session</small></div>
+        <ul><li>45-minute session</li><li>1 location, 1–2 outfits</li><li>35+ edited images</li><li>Online gallery &amp; print release</li></ul>
+        <a class="btn btn-line" href="#contact" data-type="Couples">Book couples</a>
+      </article>
+      <article class="tier pop rv">
+        <span class="badge">Most loved</span>
+        <h3>Family</h3><div class="for">Up to 6 people, kids and pets welcome</div>
+        <div class="price">$450<small>session</small></div>
+        <ul><li>60-minute golden-hour session</li><li>1 location, up to 2 outfits</li><li>50+ edited images</li><li>Online gallery &amp; print release</li></ul>
+        <a class="btn btn-plum" href="#contact" data-type="Family">Book family</a>
+      </article>
+      <article class="tier rv">
+        <h3>Senior</h3><div class="for">Class of 2027 and beyond</div>
+        <div class="price">$425<small>from</small></div>
+        <ul><li><b>Classic $425:</b> 60 min, 2 outfits, 50+ images</li><li><b>Golden $575:</b> 90 min, 2 locations, 4 outfits, 80+ images</li><li>Cap &amp; gown welcome</li><li>Online gallery &amp; print release</li></ul>
+        <a class="btn btn-line" href="#contact" data-type="Senior">Book senior</a>
+      </article>
+    </div>
+
+    <div class="more">
+      <div class="mini rv"><h4>Maternity</h4><div class="p">$350</div><p>45 minutes outdoors at golden hour, 35+ edited images. Best around 30–36 weeks.</p></div>
+      <div class="mini rv"><h4>In-home newborn</h4><div class="p">$475</div><p>Up to 2 relaxed hours at home in the first few weeks, 40+ edited images with the whole family.</p></div>
+      <div class="mini rv"><h4>Bump to Baby</h4><div class="p">$750</div><p>Maternity plus in-home newborn sessions together. Save $75 and book both at once.</p></div>
+      <div class="mini rv"><h4>Seasonal minis</h4><div class="p">$225</div><p>20 minutes on set dates for spring blooms, fall color and the holidays. 15 edited images.</p></div>
+      <div class="mini rv"><h4>Extended family</h4><div class="p">$600</div><p>Grandparents, cousins and everyone. Up to 15 people, 75 minutes, 75+ edited images.</p></div>
+      <div class="mini rv"><h4>Gift a session</h4><div class="p">Any amount</div><p>Gift cards for birthdays, Mother's Day and the holidays, good toward any session.</p></div>
+    </div>
+
+    <div class="extras">
+      <div class="rv">
+        <h4>Add-ons</h4>
+        <table>
+          <tr><td>Extra 30 minutes</td><td>$75</td></tr>
+          <tr><td>Extra location (same day)</td><td>$50</td></tr>
+          <tr><td>Each extra person over 6</td><td>$20</td></tr>
+          <tr><td>Rush gallery in 5 days</td><td>$75</td></tr>
+          <tr><td>Travel beyond 30 miles of Strasburg</td><td>$50</td></tr>
+        </table>
+      </div>
+      <div class="rv">
+        <h4>How booking works</h4>
+        <ul>
+          <li><b>$100 retainer</b> holds your date and goes toward your session.</li>
+          <li><b>Balance</b> is due on the day of your session.</li>
+          <li><b>Gallery</b> is delivered within 2 weeks (newborns within 3).</li>
+          <li><b>Weather</b> or sick kids? We reschedule for free.</li>
+          <li><b>Prints &amp; albums</b> are available through your gallery store.</li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
@@ -422,7 +526,7 @@ footer a:hover{color:#fff}
       <details><summary>When do sessions happen?</summary><p>Most outdoor sessions are scheduled about an hour before sunset for that soft golden glow. Newborn sessions are usually in the first few weeks and work around baby's schedule.</p></details>
       <details><summary>Where do you travel?</summary><p>I'm based in Strasburg and regularly shoot in Bennett, Byers, Watkins, Aurora and across the Denver metro. Just ask about anywhere farther out.</p></details>
       <details><summary>What if the weather doesn't cooperate?</summary><p>Colorado weather keeps us guessing. If it's stormy, too windy or too cold for little ones, we'll pick a new date together.</p></details>
-      <details><summary>How do I book?</summary><p>Send an inquiry below with the type of session and a few dates. I'll reply by email with availability, pricing and next steps.</p></details>
+      <details><summary>How do I book?</summary><p>Send an inquiry below with the type of session and a few dates. I'll reply by email with available dates. A $100 retainer holds your spot and goes toward your session, and the balance is due on the day of your session.</p></details>
     </div>
   </div>
 </section>
@@ -432,7 +536,7 @@ footer a:hover{color:#fff}
     <div class="intro rv">
       <div class="kicker">Let's make something lovely</div>
       <h2>Book your <em>session</em>.</h2>
-      <p>Tell me a little about you and what you're hoping for. I'll get back to you by email with availability and pricing.</p>
+      <p>Tell me a little about you and what you're hoping for. I'll get back to you by email with available dates.</p>
       <div class="cinfo">
         <div><span>Based in</span>Strasburg, Colorado</div>
         <div><span>Serving</span>Eastern plains &amp; Denver metro</div>
@@ -481,7 +585,7 @@ footer a:hover{color:#fff}
         <a class="mark" href="#"><b>Noel Collins</b><span>PHOTOGRAPHY</span></a>
         <p style="margin-top:18px;max-width:340px">Family, couples, senior, maternity and newborn photography on Colorado's eastern plains and across the Denver metro.</p>
       </div>
-      <div><h4>Explore</h4><ul><li><a href="#portfolio">Portfolio</a></li><li><a href="#sessions">Sessions</a></li><li><a href="#about">About</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Book a session</a></li></ul></div>
+      <div><h4>Explore</h4><ul><li><a href="#portfolio">Portfolio</a></li><li><a href="#sessions">Sessions</a></li><li><a href="#investment">Pricing</a></li><li><a href="#about">About</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Book a session</a></li></ul></div>
       <div><h4>Serving</h4><ul><li>Strasburg &amp; Bennett</li><li>Byers &amp; Watkins</li><li>Aurora</li><li>Denver metro</li></ul></div>
     </div>
     <div class="fb"><span>© 2026 Noel Collins Photography</span><span>Website by Coll Business Solutions LLC</span></div>
