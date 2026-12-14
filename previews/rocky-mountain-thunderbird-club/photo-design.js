@@ -19,10 +19,10 @@ function car(c,id,x,yb,width,tone){
  '<g transform="translate('+tx.toFixed(1)+','+ty.toFixed(1)+') scale('+s.toFixed(4)+')">'+
   '<mask id="m'+id+'" maskUnits="userSpaceOnUse" x="0" y="0" width="'+c.w+'" height="'+c.h+'"><polygon points="'+c.p+'" fill="#fff" filter="url(#feather)"/></mask>'+
   '<image href="'+c.u+'" width="'+c.w+'" height="'+c.h+'" mask="'+m+'" filter="url(#'+tone+')"/>'+
-  '<polygon points="'+c.win+'" fill="url(#'+(c.gl||'glass')+')" mask="'+m+'"/>'+
   '<rect width="'+c.w+'" height="'+c.h+'" fill="#3a2f66" mask="'+m+'" style="mix-blend-mode:multiply" opacity=".45"/>'+
   '<rect x="'+c.bx[0]+'" y="'+c.bx[1]+'" width="'+(c.bx[2]-c.bx[0])+'" height="'+(c.bx[3]-c.bx[1])+'" fill="url(#rim)" mask="'+m+'" style="mix-blend-mode:screen"/>'+
   '<rect x="'+c.bx[0]+'" y="'+c.bx[1]+'" width="'+(c.bx[2]-c.bx[0])+'" height="'+(c.bx[3]-c.bx[1])+'" fill="url(#ground)" mask="'+m+'"/>'+
+  '<polygon points="'+c.win+'" fill="url(#'+(c.gl||'glass')+')" mask="'+m+'"/>'+
  '</g>';
 }
 function scene(){
