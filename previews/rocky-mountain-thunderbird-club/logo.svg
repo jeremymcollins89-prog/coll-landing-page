@@ -11,29 +11,15 @@
   <circle cx="120" cy="120" r="118" fill="#0E1B24" stroke="#9ED8D4" stroke-width="2"/>
   <circle cx="120" cy="120" r="111" fill="none" stroke="#9ED8D4" stroke-width="1.4" opacity=".7"/>
   <circle cx="120" cy="120" r="76" fill="none" stroke="#9ED8D4" stroke-width="1.4" opacity=".7"/>
-  <g clip-path="url(#rmDisc)">
-   <rect x="40" y="40" width="160" height="160" fill="url(#rmSky)"/>
-   <path d="M44 112 L70 86 L82 96 L100 72 L114 88 L128 66 L146 90 L158 80 L180 104 L198 112 L198 200 L44 200Z" fill="#2B7F7C"/>
-   <path d="M100 72 L108 81 L102 80 L97 85 L94 79Z M128 66 L137 78 L130 76 L125 82 L121 75Z M70 86 L76 92 L71 91 L66 95 L64 92Z M158 80 L166 88 L160 87 L156 91 L153 85Z" fill="#fff"/>
-   <path d="M44 120 L76 100 L96 112 L122 94 L150 112 L170 102 L198 120 L198 200 L44 200Z" fill="#1F6764"/>
-   <rect x="44" y="140" width="156" height="60" fill="#163F45"/>
-  </g>
+  <g clip-path="url(#rmDisc)"><image href="https://rmtbirds.com/wp-content/uploads/RMTC_logo.png" x="-8" y="10.7" width="258.5" height="226.8" preserveAspectRatio="none"/></g>
   <g>
-   <path d="M2 111 h18 v30 h-18 l7 -15z" fill="#22706D"/>
-   <path d="M238 111 h-18 v30 h18 l-7 -15z" fill="#22706D"/>
-   <rect x="14" y="105" width="212" height="32" rx="5" fill="url(#rmRib)"/>
-   <rect x="14" y="105" width="212" height="32" rx="5" fill="none" stroke="#0E1B24" stroke-width="1.2" opacity=".35"/>
-   <text x="120" y="127.5" text-anchor="middle" font-family="'DM Serif',Georgia,serif" font-style="italic" font-size="19" fill="#FFFDF8" letter-spacing=".3">Established 1980</text>
+   <path d="M2 99 h18 v36 h-18 l7 -18z" fill="#22706D"/>
+   <path d="M238 99 h-18 v36 h18 l-7 -18z" fill="#22706D"/>
+   <rect x="14" y="93" width="212" height="44" rx="6" fill="url(#rmRib)"/>
+   <rect x="14" y="93" width="212" height="44" rx="6" fill="none" stroke="#0E1B24" stroke-width="1.2" opacity=".35"/>
+   <text x="120" y="122" text-anchor="middle" font-family="'DM Serif',Georgia,serif" font-style="italic" font-size="21" fill="#FFFDF8" letter-spacing=".3">Established 1980</text>
   </g>
-  <g transform="translate(120 166)">
-   <path d="M-4 -12 L-56 -30 L-50 -21 L-46 -21 L-40 -13 L-35 -13 L-29 -5 L-24 -5 L-4 10Z" fill="url(#rmChrome)" stroke="#0E1B24" stroke-width="1" stroke-linejoin="round"/>
-   <path d="M4 -12 L56 -30 L50 -21 L46 -21 L40 -13 L35 -13 L29 -5 L24 -5 L4 10Z" fill="url(#rmChrome)" stroke="#0E1B24" stroke-width="1" stroke-linejoin="round"/>
-   <path d="M-44 -24 L-8 -8 M-32 -16 L-8 -2 M8 -8 L44 -24 M8 -2 L32 -16" stroke="#2B7F7C" stroke-width="2" stroke-linecap="round"/>
-   <path d="M-6 -16 L6 -16 L8 12 L0 20 L-8 12Z" fill="url(#rmChrome)" stroke="#0E1B24" stroke-width="1" stroke-linejoin="round"/>
-   <path d="M-6 -16 L0 -28 L6 -16Z" fill="#FFFDF8" stroke="#0E1B24" stroke-width="1" stroke-linejoin="round"/>
-   <path d="M-2 -22 L0 -18 L2 -22Z" fill="#C8323A"/>
-   <path d="M-8 20 L8 20 L11 30 L4 27 L0 32 L-4 27 L-11 30Z" fill="url(#rmChrome)" stroke="#0E1B24" stroke-width="1" stroke-linejoin="round"/>
-  </g>
+  
   <text font-family="'DM Serif',Georgia,serif" font-size="21" fill="#FFFDF8" letter-spacing="2.2"><textPath href="#rmTop" startOffset="50%" text-anchor="middle">ROCKY MOUNTAIN</textPath></text>
   <text font-family="'DM Serif',Georgia,serif" font-size="18.5" fill="#FFFDF8" letter-spacing="1.8" dy="0"><textPath href="#rmBot" startOffset="50%" text-anchor="middle">THUNDERBIRD CLUB</textPath></text>
   <circle cx="30" cy="150" r="2.2" fill="#9ED8D4"/><circle cx="210" cy="150" r="2.2" fill="#9ED8D4"/>
