@@ -10,8 +10,8 @@ function lum(){return '<feColorMatrix type="matrix" values=".3 .55 .15 0 0 .3 .5
 function pal(){return '<feComponentTransfer><feFuncR type="discrete" tableValues="0 0 .373 .373 .945 .945"/><feFuncG type="discrete" tableValues="0 0 .718 .718 .902 .902"/><feFuncB type="discrete" tableValues="0 0 .698 .698 .812 .812"/></feComponentTransfer>';}
 function contrast(sl,ic){return '<feComponentTransfer><feFuncR type="linear" slope="'+sl+'" intercept="'+ic+'"/><feFuncG type="linear" slope="'+sl+'" intercept="'+ic+'"/><feFuncB type="linear" slope="'+sl+'" intercept="'+ic+'"/></feComponentTransfer>';}
 var DEFS='<defs>'+
- '<filter id="inkLight" color-interpolation-filters="sRGB">'+lum()+contrast(1.9,-.12)+pal()+'</filter>'+
- '<filter id="inkDark" color-interpolation-filters="sRGB">'+lum()+contrast(1.5,.02)+pal()+'</filter>'+
+ '<filter id="inkLight" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="2.2"/>'+lum()+contrast(1.9,-.12)+pal()+'</filter>'+
+ '<filter id="inkDark" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="1.8"/>'+lum()+contrast(1.5,.02)+pal()+'</filter>'+
  '<filter id="grit" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="2" seed="7"/><feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 -16 10.6"/></filter>'+
  '<mask id="distress" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="1150"><rect width="1000" height="1150" fill="#fff" filter="url(#grit)"/></mask>'+
  '<pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="2.1" fill="'+CREAM+'"/></pattern>'+
@@ -65,7 +65,7 @@ function script(txt,x,y,size,rot){
  return '<g transform="rotate('+rot+' '+x+' '+y+')"><text x="'+x+'" y="'+(y+8)+'" text-anchor="middle" font-family="Yellowtail,cursive" font-size="'+size+'" fill="'+TEAL+'">'+txt+'</text>'+
  '<text x="'+x+'" y="'+y+'" text-anchor="middle" font-family="Yellowtail,cursive" font-size="'+size+'" fill="'+RED+'" stroke="'+CREAM+'" stroke-width="7" paint-order="stroke" stroke-linejoin="round">'+txt+'</text></g>';
 }
-function wrap(inner){return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1150">'+DEFS+'<g mask="url(#distress)">'+inner+'</g></svg>';}
+function wrap(inner){return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1150">'+DEFS+'<g>'+inner+'</g></svg>';}
 function thunderRoad(){
  var id=++uid;
  return wrap(
