@@ -137,6 +137,33 @@ nav.main .btn{padding:11px 20px;font-size:15px;color:#fff}
 .gens-foot{margin-top:30px;color:#AFC0C8;font-size:16px}
 .gens-foot b{color:#fff}
 
+
+/* modern birds */
+#modern{background:var(--cream)}
+.modern{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.modern .hero-pic{position:relative}
+.modern .hero-pic img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r);box-shadow:0 30px 60px rgba(14,27,36,.18)}
+.modern .hero-pic span{position:absolute;left:16px;bottom:16px;background:rgba(14,27,36,.85);color:#fff;font-size:13px;font-weight:600;padding:7px 12px;border-radius:999px}
+.modern h2{margin:14px 0 18px}
+.modern .lead{margin-bottom:26px}
+.mcards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mcard{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.mcard img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.mcard div{padding:16px 18px 18px}
+.mcard small{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--teal-d)}
+.mcard h3{font-size:22px;margin:4px 0 6px}
+.mcard p{font-size:14px;color:var(--muted);line-height:1.5}
+.buy{margin-top:60px;background:var(--ink);color:#DCE6EA;border-radius:22px;padding:40px;display:grid;grid-template-columns:.8fr 1.6fr;gap:40px;align-items:start}
+.buy h3{color:#fff;font-size:32px;margin-bottom:10px}
+.buy > div > p{color:#AFC0C8;font-size:15px;margin-bottom:22px}
+.tips{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.tips div{border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:18px}
+.tips b{display:block;color:#fff;margin-bottom:4px}
+.tips span{font-size:14px;color:#AFC0C8;line-height:1.5;display:block}
+.tips i{font-style:normal;color:var(--teal-l);font-family:'DM Serif';font-size:22px;display:block;margin-bottom:6px}
+@media (max-width:1000px){.modern,.buy{grid-template-columns:1fr;gap:36px}}
+@media (max-width:760px){.mcards,.tips{grid-template-columns:1fr}.buy{padding:26px}}
+
 /* gallery */
 .gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;gap:12px}
 .gallery figure{position:relative;overflow:hidden;border-radius:14px;background:#ddd}
@@ -387,6 +414,46 @@ footer a:hover{color:#fff}
     </div>
     <p class="gens-foot rv"><b>No Thunderbird yet?</b> You're still welcome. Plenty of members joined first and found their Bird later.</p>
     <p class="rv" style="margin-top:12px;font-size:13px;color:#8FA3AC">Every photo above is a real member's car, including Vice President Jim Merritt's 1956 in the Classic Birds spot. At the last count, RMTC members owned 187 Thunderbirds.</p>
+  </div>
+</section>
+
+
+<section id="modern">
+  <div class="wrap modern">
+    <div class="hero-pic rv">
+      <img src="https://live.staticflickr.com/65535/54243173131_f933615036_b.jpg" alt="A red 2002 to 2005 Retro Thunderbird parked beside a red 1950s Classic Thunderbird" loading="lazy" width="1024" height="694">
+      <span>Old Bird, new Bird</span>
+    </div>
+    <div class="rv">
+      <div class="eyebrow">Modern Birds</div>
+      <h2>Your first Bird might be <em>newer</em> than you think.</h2>
+      <p class="lead">Not every Thunderbird is a museum piece. Super Coupes and Retro Birds are fun, affordable ways into the hobby, and our members love them just as much as the classics.</p>
+      <div class="mcards">
+        <div class="mcard">
+          <img src="https://live.staticflickr.com/65535/54243536392_071536b4d8_b.jpg" alt="The supercharged V6 engine of a Thunderbird Super Coupe" loading="lazy" width="850" height="1024" style="object-position:center 40%">
+          <div><small>1989–1997</small><h3>Super Coupe</h3><p>A supercharged 3.8 V6, independent rear suspension and an available 5-speed manual. A true '90s performance coupe.</p></div>
+        </div>
+        <div class="mcard">
+          <img src="https://live.staticflickr.com/65535/54242270762_dd42235002_b.jpg" alt="A yellow 2002 to 2005 Retro Thunderbird convertible" loading="lazy" width="1024" height="704">
+          <div><small>2002–2005</small><h3>Retro Bird</h3><p>A two-seat V8 convertible with a removable porthole hardtop, styled after the '55–'57 originals.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="buy rv">
+      <div>
+        <h3>Buying your first Bird?</h3>
+        <p>Talk to us first. Our members have owned, fixed and shown just about every Thunderbird ever made, and they're happy to help.</p>
+        <a class="btn btn-red" href="#join">Join &amp; get advice</a>
+      </div>
+      <div class="tips">
+        <div><i>01</i><b>Bring a member along</b><span>We're glad to give a second opinion before you buy.</span></div>
+        <div><i>02</i><b>Check for rust</b><span>Look closely at floors, the trunk and lower fenders, especially on older Birds.</span></div>
+        <div><i>03</i><b>Ask for the records</b><span>Service history and receipts show how a car has been cared for.</span></div>
+        <div><i>04</i><b>Retro Bird? Get the hardtop</b><span>Every Retro Bird came with a porthole hardtop. Make sure it comes with yours.</span></div>
+      </div>
+    </div>
   </div>
 </section>
 
