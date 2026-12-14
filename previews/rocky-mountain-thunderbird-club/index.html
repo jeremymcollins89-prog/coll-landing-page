@@ -695,7 +695,7 @@ var ART={
  tote:function(c){return '<path d="M110 90 Q110 40 150 40 Q190 40 190 90" fill="none" stroke="#C9B98F" stroke-width="10"/><path d="M70 90 H230 L240 262 H60Z" fill="'+c+'"/><path d="M70 90 H230 L240 262 H60Z" fill="url(#ts)"/><defs><linearGradient id="ts" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".08"/><stop offset=".5" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient></defs>'+logo(100,125,100);}
 };
 
-var T=[['trTee','#151719','Thunder Road Tee',32,'#22272c'],['crew','#1C2B38','Club Crewneck',42,'#EEF2F2'],['hat','#1C2B38','Patch Cap',28,'#EEF2F2'],['mug','#FFFFFF','Badge Mug',18,'#EEF2F2']];
+var T=[['trTee','#151719','Thunder Road Tee',32,'#DDE2E6'],['crew','#1C2B38','Club Crewneck',42,'#EEF2F2'],['hat','#1C2B38','Patch Cap',28,'#EEF2F2'],['mug','#FFFFFF','Badge Mug',18,'#EEF2F2']];
 var g=document.getElementById('stGrid');if(!g)return;
 g.innerHTML=T.map(function(x){return '<a class="st" href="store.html"><div class="a" style="background:'+x[4]+'"><svg viewBox="0 0 300 300" aria-hidden="true">'+ART[x[0]](x[1])+'</svg></div><div class="t">'+x[2]+'<span>$'+x[3]+'</span></div></a>'}).join('');
 })();</script>
