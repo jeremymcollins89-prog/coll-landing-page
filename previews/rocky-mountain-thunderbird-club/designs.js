@@ -26,15 +26,15 @@ var defs='<defs>'+
  '<radialGradient id="sky" cx=".5" cy=".42" r=".7"><stop offset="0" stop-color="#3B5566"/><stop offset=".5" stop-color="#1B2B36"/><stop offset="1" stop-color="#0A1218"/></radialGradient>'+
  '<linearGradient id="road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A88B66"/><stop offset="1" stop-color="#5E4A36"/></linearGradient>'+
  '<linearGradient id="grass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E4A2C"/><stop offset="1" stop-color="#15180F"/></linearGradient>'+
- '<path id="arcTop" d="M120 300 A380 380 0 0 1 880 300"/>'+
+ '<path id="arcTop" d="M170 470 A330 330 0 0 1 830 470"/>'+'<linearGradient id="mtn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5B7686"/><stop offset="1" stop-color="#2A3C48"/></linearGradient>'+
  '</defs>';
 function scene(){
  return '<rect width="1000" height="560" fill="url(#sky)"/>'+
  '<g opacity=".55" filter="url(#cloud)"><ellipse cx="200" cy="140" rx="230" ry="60" fill="#56707F"/><ellipse cx="760" cy="120" rx="260" ry="70" fill="#4A6372"/><ellipse cx="500" cy="80" rx="200" ry="50" fill="#6A8594"/></g>'+
  bolt('560,40 535,140 565,150 520,260 548,268 500,380',5)+bolt('535,140 495,180 505,200 470,230',2.4)+
  bolt('150,60 175,150 150,158 190,250',3.2)+bolt('860,50 830,130 856,138 815,230',3.2)+
- '<polygon points="0,470 90,380 140,410 230,300 300,370 360,330 430,420 500,350 560,410 640,290 720,370 790,330 870,400 940,340 1000,390 1000,560 0,560" fill="#24343F"/>'+
- '<polygon points="230,300 255,330 240,328 222,345 212,322 M640,290 668,326 650,322 636,338 625,318" fill="#EFE7D6"/>'+
+ '<polygon points="0,470 90,380 140,410 230,300 300,370 360,330 430,420 500,350 560,410 640,290 720,370 790,330 870,400 940,340 1000,390 1000,560 0,560" fill="url(#mtn)"/>'+
+ 
  '<polygon points="230,300 258,332 244,329 226,346 214,322" fill="#EFE7D6"/><polygon points="640,290 670,328 652,323 637,340 624,316" fill="#EFE7D6"/><polygon points="500,350 520,372 508,370 497,382 490,366" fill="#EFE7D6"/>'+
  '<polygon points="0,500 120,440 220,470 330,420 450,480 560,440 680,470 800,430 900,470 1000,450 1000,560 0,560" fill="#1A2731"/>'+
  '<rect y="520" width="1000" height="300" fill="url(#grass)"/>'+
@@ -47,17 +47,16 @@ function scene(){
 }
 // Design 1: both birds facing each other
 function thunderRoad(){
- var id=++uid;
+ var id=++uid; var W='M60 470 A440 440 0 0 1 940 470 L940 830 Q500 880 60 830Z';
  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">'+defs+
- '<clipPath id="win'+id+'"><path d="M60 300 A440 440 0 0 1 940 300 L940 820 Q500 870 60 820Z"/></clipPath>'+
- '<g clip-path="url(#win'+id+')"><g transform="translate(0,40)">'+scene()+'</g></g>'+
- '<path d="M60 300 A440 440 0 0 1 940 300 L940 820 Q500 870 60 820Z" fill="none" stroke="#F4EBD6" stroke-width="6"/>'+
- '<path d="M76 306 A424 424 0 0 1 924 306 L924 806 Q500 852 76 806Z" fill="none" stroke="#9ED8D4" stroke-width="2"/>'+
- car(JIM,70,790,420,'j'+id,false)+car(DON,520,786,420,'d'+id,false)+
- '<text font-family="\'DM Serif\',Georgia,serif" font-size="46" fill="#F4EBD6" letter-spacing="6"><textPath href="#arcTop" startOffset="50%" text-anchor="middle">ROCKY MOUNTAIN</textPath></text>'+
- '<text x="500" y="905" text-anchor="middle" font-family="\'DM Serif\',Georgia,serif" font-size="86" fill="#F4EBD6" letter-spacing="3">THUNDER ROAD</text>'+
- '<text x="500" y="958" text-anchor="middle" font-family="Manrope,Arial,sans-serif" font-weight="700" font-size="25" fill="#9ED8D4" letter-spacing="9">THUNDERBIRD CLUB · COLORADO · EST. 1980</text>'+
- '<text x="290" y="878" text-anchor="middle" font-family="Manrope,Arial,sans-serif" font-weight="700" font-size="0" fill="#fff"></text>'+
+ '<clipPath id="win'+id+'"><path d="'+W+'"/></clipPath>'+
+ '<g clip-path="url(#win'+id+')"><g transform="translate(0,190) scale(1,.92)">'+scene()+'</g><rect y="0" width="1000" height="200" fill="#0A1218"/><g transform="translate(0,40)"><rect width="1000" height="170" fill="url(#sky)" opacity=".9"/></g></g>'+
+ '<path d="'+W+'" fill="none" stroke="#F4EBD6" stroke-width="6"/>'+
+ '<path d="M76 474 A424 424 0 0 1 924 474 L924 816 Q500 864 76 816Z" fill="none" stroke="#9ED8D4" stroke-width="2"/>'+
+ car(JIM,40,812,455,'j'+id,false)+car(DON,505,808,455,'d'+id,false)+
+ '<text font-family="\'DM Serif\',Georgia,serif" font-size="44" fill="#F4EBD6" letter-spacing="7"><textPath href="#arcTop" startOffset="50%" text-anchor="middle">ROCKY MOUNTAIN</textPath></text>'+
+ '<text x="500" y="925" text-anchor="middle" font-family="\'DM Serif\',Georgia,serif" font-size="86" fill="#F4EBD6" letter-spacing="3">THUNDER ROAD</text>'+
+ '<text x="500" y="975" text-anchor="middle" font-family="Manrope,Arial,sans-serif" font-weight="700" font-size="25" fill="#9ED8D4" letter-spacing="9">THUNDERBIRD CLUB · COLORADO · EST. 1980</text>'+
  '</svg>';
 }
 // Design 2/3: single car roundel
