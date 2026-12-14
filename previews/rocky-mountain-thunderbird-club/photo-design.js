@@ -5,7 +5,7 @@ var CLOUDS='https://images.unsplash.com/photo-1595867005771-4d3e811d0886?w=1800&
 var BOLTS='https://images.unsplash.com/photo-1584267385289-81fdaa6efe7a?w=1800&q=85';   /* lightning */
 var JIM={u:'https://live.staticflickr.com/65535/54245599237_e3eeea6c73_b.jpg',w:960,h:960,bx:[244,422,900,615],
  p:'272,469 289,476 298,491 338,485 404,477 449,474 493,474 532,477 545,470 550,432 626,422 637,435 661,462 679,466 705,462 739,463 745,471 780,473 825,474 869,476 891,480 900,488 900,506 897,532 900,546 895,555 882,557 866,563 864,577 855,590 838,596 824,596 807,590 789,577 783,563 767,570 705,579 648,581 572,580 521,580 510,580 501,597 484,611 457,615 431,611 413,595 404,573 374,573 340,566 334,562 316,568 285,566 266,562 255,551 244,542 246,538 266,529 263,511 268,487',
- win:'545,470 550,432 626,422 637,435 659,462 640,468 560,474',wheels:[[457,615],[824,596]]};
+ win:'545,470 550,432 626,422 637,435 659,462 640,468 560,474',gl:'glassJ',wheels:[[457,615],[824,596]]};
 var DON={u:'https://live.staticflickr.com/65535/54244607583_ae56a36a19_b.jpg',w:1024,h:504,bx:[27,162,1000,428],
  p:'28,313 41,295 61,284 101,268 127,261 147,239 212,234 311,233 344,239 446,182 449,168 535,162 600,163 697,166 717,179 750,219 776,249 782,255 841,260 894,265 973,272 986,282 996,295 1000,311 999,328 989,344 973,357 960,364 927,370 841,377 789,380 786,390 776,413 743,423 717,420 700,400 697,388 598,392 410,397 291,395 265,382 259,392 239,418 203,428 166,418 143,382 140,372 127,384 81,382 58,372 44,353 31,336 27,318',
  win:'352,240 446,184 535,172 598,172 600,256 360,256',wheels:[[203,428],[743,423]]};
@@ -19,7 +19,7 @@ function car(c,id,x,yb,width,tone){
  '<g transform="translate('+tx.toFixed(1)+','+ty.toFixed(1)+') scale('+s.toFixed(4)+')">'+
   '<mask id="m'+id+'" maskUnits="userSpaceOnUse" x="0" y="0" width="'+c.w+'" height="'+c.h+'"><polygon points="'+c.p+'" fill="#fff" filter="url(#feather)"/></mask>'+
   '<image href="'+c.u+'" width="'+c.w+'" height="'+c.h+'" mask="'+m+'" filter="url(#'+tone+')"/>'+
-  '<polygon points="'+c.win+'" fill="url(#glass)" mask="'+m+'"/>'+
+  '<polygon points="'+c.win+'" fill="url(#'+(c.gl||'glass')+')" mask="'+m+'"/>'+
   '<rect width="'+c.w+'" height="'+c.h+'" fill="#3a2f66" mask="'+m+'" style="mix-blend-mode:multiply" opacity=".45"/>'+
   '<rect x="'+c.bx[0]+'" y="'+c.bx[1]+'" width="'+(c.bx[2]-c.bx[0])+'" height="'+(c.bx[3]-c.bx[1])+'" fill="url(#rim)" mask="'+m+'" style="mix-blend-mode:screen"/>'+
   '<rect x="'+c.bx[0]+'" y="'+c.bx[1]+'" width="'+(c.bx[2]-c.bx[0])+'" height="'+(c.bx[3]-c.bx[1])+'" fill="url(#ground)" mask="'+m+'"/>'+
@@ -37,6 +37,7 @@ function scene(){
   '<mask id="sky" maskUnits="userSpaceOnUse" x="0" y="0" width="'+W+'" height="'+H+'"><rect width="'+W+'" height="'+H+'" fill="url(#skyMask)"/></mask>'+
   '<linearGradient id="carShadeOld" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1a2a" stop-opacity=".15"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>'+
   '<linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fb4c4" stop-opacity=".55"/><stop offset=".35" stop-color="#1a2430" stop-opacity=".92"/><stop offset="1" stop-color="#0b1118" stop-opacity=".95"/></linearGradient>'+
+  '<linearGradient id="glassJ" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4b5472" stop-opacity=".96"/><stop offset=".28" stop-color="#7d86ad" stop-opacity=".9"/><stop offset=".34" stop-color="#262c3d" stop-opacity=".97"/><stop offset="1" stop-color="#0e121b" stop-opacity=".98"/></linearGradient>'+
   '<radialGradient id="vig" cx=".5" cy=".55" r=".8"><stop offset=".65" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".85"/></radialGradient>'+
   '<radialGradient id="glow" cx=".52" cy=".2" r=".35"><stop offset="0" stop-color="#cfd8ff" stop-opacity=".22"/><stop offset="1" stop-color="#cfd8ff" stop-opacity="0"/></radialGradient>'+
   '<radialGradient id="frameFade" cx=".5" cy=".5" r=".7"><stop offset=".78" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>'+
