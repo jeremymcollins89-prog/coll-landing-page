@@ -3,43 +3,46 @@ var RMP=(function(){
 var BG='https://images.unsplash.com/photo-1661204458427-2b131403e2bb?w=1800&q=85';      /* dirt road to the mountains (3:2) */
 var CLOUDS='https://images.unsplash.com/photo-1595867005771-4d3e811d0886?w=1800&q=85';  /* storm clouds */
 var BOLTS='https://images.unsplash.com/photo-1584267385289-81fdaa6efe7a?w=1800&q=85';   /* lightning */
-var JIM={u:'https://live.staticflickr.com/65535/54245599237_e3eeea6c73_b.jpg',w:960,h:960,bx:[234,461,900,617],
- p:'272,469 307,472 372,472 485,472 558,469 640,465 735,461 840,465 886,477 897,504 900,525 892,549 868,557 856,585 824,601 792,591 772,557 520,569 501,601 461,617 412,601 388,569 299,566 242,562 234,538 242,525 250,485 267,472',win:''};
-var DON={u:'https://live.staticflickr.com/65535/54244607583_ae56a36a19_b.jpg',w:1024,h:504,bx:[26,165,1003,430],
- p:'26,315 29,343 52,367 128,380 142,393 164,422 203,430 243,422 262,393 269,391 682,391 692,393 714,414 745,420 776,412 793,393 852,384 944,370 990,347 1003,321 996,282 977,269 918,252 839,243 787,243 773,249 734,197 682,170 603,165 452,165 439,177 433,184 343,243 302,249 197,239 105,246 52,269 33,291',
- win:'350,240 432,188 452,179 598,177 600,240'};
+var JIM={u:'https://live.staticflickr.com/65535/54245599237_e3eeea6c73_b.jpg',w:960,h:960,bx:[244,422,900,615],
+ p:'272,469 289,476 298,491 338,485 404,477 449,474 493,474 532,477 545,470 550,432 626,422 637,435 661,462 679,466 705,462 739,463 745,471 780,473 825,474 869,476 891,480 900,488 900,506 897,532 900,546 895,555 882,557 866,563 864,577 855,590 838,596 824,596 807,590 789,577 783,563 767,570 705,579 648,581 572,580 521,580 510,580 501,597 484,611 457,615 431,611 413,595 404,573 374,573 340,566 334,562 316,568 285,566 266,562 255,551 244,542 246,538 266,529 263,511 268,487',
+ win:'545,470 550,432 626,422 637,435 659,462 640,468 560,474',wheels:[[457,615],[824,596]]};
+var DON={u:'https://live.staticflickr.com/65535/54244607583_ae56a36a19_b.jpg',w:1024,h:504,bx:[27,162,1000,428],
+ p:'28,313 41,295 61,284 101,268 127,261 147,239 212,234 311,233 344,239 446,182 449,168 535,162 600,163 697,166 717,179 750,219 776,249 782,255 841,260 894,265 973,272 986,282 996,295 1000,311 999,328 989,344 973,357 960,364 927,370 841,377 789,380 786,390 776,413 743,423 717,420 700,400 697,388 598,392 410,397 291,395 265,382 259,392 239,418 203,428 166,418 143,382 140,372 127,384 81,382 58,372 44,353 31,336 27,318',
+ win:'352,240 446,184 535,172 598,172 600,256 360,256',wheels:[[203,428],[743,423]]};
 var W=1600,H=1067;
 function car(c,id,x,yb,width,tone){
  var s=width/(c.bx[2]-c.bx[0]),tx=x-c.bx[0]*s,ty=yb-c.bx[3]*s,cw=(c.bx[2]-c.bx[0])*s;
+ var tires=c.wheels.map(function(w){return '<ellipse cx="'+(tx+w[0]*s).toFixed(1)+'" cy="'+(ty+w[1]*s-2).toFixed(1)+'" rx="'+(cw*.075)+'" ry="'+(cw*.013)+'" fill="#000" opacity=".95" filter="url(#cs)"/>'}).join('');
+ var m='url(#m'+id+')';
  return ''+
- /* soft ground shadow */
- '<ellipse cx="'+(x+cw/2)+'" cy="'+(yb-4)+'" rx="'+(cw*.54)+'" ry="'+(cw*.05)+'" fill="#000" opacity=".75" filter="url(#sb)"/>'+
+ '<ellipse cx="'+(x+cw/2)+'" cy="'+(yb-6)+'" rx="'+(cw*.56)+'" ry="'+(cw*.045)+'" fill="#000" opacity=".8" filter="url(#sb)"/>'+tires+
  '<g transform="translate('+tx.toFixed(1)+','+ty.toFixed(1)+') scale('+s.toFixed(4)+')">'+
   '<mask id="m'+id+'" maskUnits="userSpaceOnUse" x="0" y="0" width="'+c.w+'" height="'+c.h+'"><polygon points="'+c.p+'" fill="#fff" filter="url(#feather)"/></mask>'+
-  '<image href="'+c.u+'" width="'+c.w+'" height="'+c.h+'" mask="url(#m'+id+')" filter="url(#'+tone+')"/>'+
-  (c.win?'<polygon points="'+c.win+'" fill="url(#glass)" mask="url(#m'+id+')"/>':'')+
-  /* storm light: cool top-down shading over the car */
-  '<rect x="0" y="0" width="'+c.w+'" height="'+c.h+'" fill="url(#carShade)" mask="url(#m'+id+')"/>'+
+  '<image href="'+c.u+'" width="'+c.w+'" height="'+c.h+'" mask="'+m+'" filter="url(#'+tone+')"/>'+
+  '<polygon points="'+c.win+'" fill="url(#glass)" mask="'+m+'"/>'+
+  '<rect width="'+c.w+'" height="'+c.h+'" fill="#3a2f66" mask="'+m+'" style="mix-blend-mode:multiply" opacity=".45"/>'+
+  '<rect x="'+c.bx[0]+'" y="'+c.bx[1]+'" width="'+(c.bx[2]-c.bx[0])+'" height="'+(c.bx[3]-c.bx[1])+'" fill="url(#rim)" mask="'+m+'" style="mix-blend-mode:screen"/>'+
+  '<rect x="'+c.bx[0]+'" y="'+c.bx[1]+'" width="'+(c.bx[2]-c.bx[0])+'" height="'+(c.bx[3]-c.bx[1])+'" fill="url(#ground)" mask="'+m+'"/>'+
  '</g>';
 }
 function scene(){
- return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' 1500">'+
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' 1360">'+
  '<defs>'+
   '<filter id="sb" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="14"/></filter>'+
-  '<filter id="feather" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="1.3"/></filter>'+
+  '<filter id="feather" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="1"/></filter>'+'<filter id="cs" x="-50%" y="-300%" width="200%" height="700%"><feGaussianBlur stdDeviation="5"/></filter>'+'<linearGradient id="rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9dcff" stop-opacity=".55"/><stop offset=".35" stop-color="#9aa4ff" stop-opacity=".12"/><stop offset=".6" stop-color="#000" stop-opacity="0"/></linearGradient>'+'<linearGradient id="ground" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#05060c" stop-opacity=".55"/></linearGradient>'+
   '<filter id="grade" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".62 .05 .02 0 .0  .03 .64 .05 0 .0  .02 .07 .74 0 .03  0 0 0 1 0"/><feComponentTransfer><feFuncR type="gamma" exponent="1.25"/><feFuncG type="gamma" exponent="1.2"/><feFuncB type="gamma" exponent="1.1"/></feComponentTransfer></filter>'+
-  '<filter id="jimTone" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".66 .03 0 0 0  .02 .68 .04 0 0  0 .05 .8 0 .02  0 0 0 1 0"/><feComponentTransfer><feFuncR type="gamma" exponent="1.45"/><feFuncG type="gamma" exponent="1.4"/><feFuncB type="gamma" exponent="1.25"/></feComponentTransfer></filter>'+
-  '<filter id="donTone" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".9 .03 0 0 0  .02 .92 .03 0 0  0 .04 1 0 .02  0 0 0 1 0"/><feComponentTransfer><feFuncR type="gamma" exponent="1.15"/><feFuncG type="gamma" exponent="1.12"/><feFuncB type="gamma" exponent="1.05"/></feComponentTransfer></filter>'+
+  '<filter id="jimTone" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".8 .04 0 0 0  .03 .8 .04 0 0  0 .05 .86 0 .02  0 0 0 1 0"/><feComponentTransfer><feFuncR type="gamma" exponent="1.5"/><feFuncG type="gamma" exponent="1.45"/><feFuncB type="gamma" exponent="1.3"/></feComponentTransfer></filter>'+
+  '<filter id="donTone" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1.05 .04 0 0 0  .03 1.05 .04 0 0  0 .05 1.12 0 .02  0 0 0 1 0"/><feComponentTransfer><feFuncR type="gamma" exponent="1.1"/><feFuncG type="gamma" exponent="1.08"/><feFuncB type="gamma" exponent="1.02"/></feComponentTransfer></filter>'+
   '<linearGradient id="skyMask" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".40" stop-color="#fff"/><stop offset=".55" stop-color="#000"/></linearGradient>'+
   '<mask id="sky" maskUnits="userSpaceOnUse" x="0" y="0" width="'+W+'" height="'+H+'"><rect width="'+W+'" height="'+H+'" fill="url(#skyMask)"/></mask>'+
-  '<linearGradient id="carShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1a2a" stop-opacity=".15"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>'+
+  '<linearGradient id="carShadeOld" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1a2a" stop-opacity=".15"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>'+
   '<linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fb4c4" stop-opacity=".55"/><stop offset=".35" stop-color="#1a2430" stop-opacity=".92"/><stop offset="1" stop-color="#0b1118" stop-opacity=".95"/></linearGradient>'+
   '<radialGradient id="vig" cx=".5" cy=".55" r=".8"><stop offset=".65" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".85"/></radialGradient>'+
   '<radialGradient id="glow" cx=".52" cy=".2" r=".35"><stop offset="0" stop-color="#cfd8ff" stop-opacity=".22"/><stop offset="1" stop-color="#cfd8ff" stop-opacity="0"/></radialGradient>'+
   '<radialGradient id="frameFade" cx=".5" cy=".5" r=".7"><stop offset=".78" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>'+
   '<mask id="frame" maskUnits="userSpaceOnUse" x="0" y="0" width="'+W+'" height="'+H+'"><rect width="'+W+'" height="'+H+'" fill="url(#frameFade)"/></mask>'+
  '</defs>'+
- '<rect width="'+W+'" height="1500" fill="#000"/>'+
+ '<rect width="'+W+'" height="1360" fill="#000"/>'+
  '<g mask="url(#frame)">'+
   '<image href="'+BG+'" width="'+W+'" height="'+H+'" preserveAspectRatio="xMidYMid slice" filter="url(#grade)"/>'+
   /* storm clouds replace the clear sky */
@@ -52,10 +55,7 @@ function scene(){
   '<rect width="'+W+'" height="'+H+'" fill="url(#vig)"/>'+
  '</g>'+
  '<text x="800" y="1205" text-anchor="middle" font-family="\'Bebas Neue\',Impact,sans-serif" font-size="190" fill="#F1E6CF" letter-spacing="22">THUNDER ROAD</text>'+
- '<path d="M300 1258 H500 M1100 1258 H1300" stroke="#5FB7B2" stroke-width="4"/>'+
- '<text x="800" y="1276" text-anchor="middle" font-family="\'Bebas Neue\',Impact,sans-serif" font-size="48" fill="#5FB7B2" letter-spacing="14">JIM\'S \'56  ·  DON\'S \'63</text>'+
- '<text x="800" y="1370" text-anchor="middle" font-family="\'Bebas Neue\',Impact,sans-serif" font-size="58" fill="#F1E6CF" letter-spacing="12">ROCKY MOUNTAIN THUNDERBIRD CLUB</text>'+
- '<text x="800" y="1440" text-anchor="middle" font-family="\'Bebas Neue\',Impact,sans-serif" font-size="40" fill="#8E9AA2" letter-spacing="16">EST. 1980  ·  COLORADO</text>'+
+ '<text x="800" y="1300" text-anchor="middle" font-family="\'Bebas Neue\',Impact,sans-serif" font-size="58" fill="#5FB7B2" letter-spacing="14">ROCKY MOUNTAIN THUNDERBIRD CLUB</text>'+
  '</svg>';
 }
 return {thunderRoad:scene};
