@@ -28,7 +28,7 @@ function scene(){
   '<filter id="sb" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="14"/></filter>'+
   '<filter id="feather" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="1.3"/></filter>'+
   '<filter id="grade" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".62 .05 .02 0 .0  .03 .64 .05 0 .0  .02 .07 .74 0 .03  0 0 0 1 0"/><feComponentTransfer><feFuncR type="gamma" exponent="1.25"/><feFuncG type="gamma" exponent="1.2"/><feFuncB type="gamma" exponent="1.1"/></feComponentTransfer></filter>'+
-  '<filter id="jimTone" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".78 .03 0 0 0  .02 .8 .03 0 0  0 .04 .88 0 .02  0 0 0 1 0"/><feComponentTransfer><feFuncR type="gamma" exponent="1.35"/><feFuncG type="gamma" exponent="1.3"/><feFuncB type="gamma" exponent="1.2"/></feComponentTransfer></filter>'+
+  '<filter id="jimTone" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".66 .03 0 0 0  .02 .68 .04 0 0  0 .05 .8 0 .02  0 0 0 1 0"/><feComponentTransfer><feFuncR type="gamma" exponent="1.45"/><feFuncG type="gamma" exponent="1.4"/><feFuncB type="gamma" exponent="1.25"/></feComponentTransfer></filter>'+
   '<filter id="donTone" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".9 .03 0 0 0  .02 .92 .03 0 0  0 .04 1 0 .02  0 0 0 1 0"/><feComponentTransfer><feFuncR type="gamma" exponent="1.15"/><feFuncG type="gamma" exponent="1.12"/><feFuncB type="gamma" exponent="1.05"/></feComponentTransfer></filter>'+
   '<linearGradient id="skyMask" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".40" stop-color="#fff"/><stop offset=".55" stop-color="#000"/></linearGradient>'+
   '<mask id="sky" maskUnits="userSpaceOnUse" x="0" y="0" width="'+W+'" height="'+H+'"><rect width="'+W+'" height="'+H+'" fill="url(#skyMask)"/></mask>'+
@@ -47,12 +47,12 @@ function scene(){
   /* real lightning, screen-blended into the sky */
   '<g mask="url(#sky)" style="mix-blend-mode:screen"><image href="'+BOLTS+'" x="0" y="-40" width="'+W+'" height="'+(H*.8)+'" preserveAspectRatio="xMidYMin slice" opacity=".95"/></g>'+
   '<rect width="'+W+'" height="'+H+'" fill="url(#glow)"/>'+
-  car(JIM,'j',95,1012,700,'jimTone')+
-  car(DON,'d',815,1008,700,'donTone')+
+  car(JIM,'j',70,985,730,'jimTone')+
+  car(DON,'d',800,980,730,'donTone')+
   '<rect width="'+W+'" height="'+H+'" fill="url(#vig)"/>'+
  '</g>'+
  '<text x="800" y="1205" text-anchor="middle" font-family="\'Bebas Neue\',Impact,sans-serif" font-size="190" fill="#F1E6CF" letter-spacing="22">THUNDER ROAD</text>'+
- '<path d="M310 1262 H560 M1040 1262 H1290" stroke="#5FB7B2" stroke-width="4"/>'+
+ '<path d="M300 1258 H500 M1100 1258 H1300" stroke="#5FB7B2" stroke-width="4"/>'+
  '<text x="800" y="1276" text-anchor="middle" font-family="\'Bebas Neue\',Impact,sans-serif" font-size="48" fill="#5FB7B2" letter-spacing="14">JIM\'S \'56  ·  DON\'S \'63</text>'+
  '<text x="800" y="1370" text-anchor="middle" font-family="\'Bebas Neue\',Impact,sans-serif" font-size="58" fill="#F1E6CF" letter-spacing="12">ROCKY MOUNTAIN THUNDERBIRD CLUB</text>'+
  '<text x="800" y="1440" text-anchor="middle" font-family="\'Bebas Neue\',Impact,sans-serif" font-size="40" fill="#8E9AA2" letter-spacing="16">EST. 1980  ·  COLORADO</text>'+
