@@ -34,9 +34,9 @@ function scene(){
   '<mask id="sky" maskUnits="userSpaceOnUse" x="0" y="0" width="'+W+'" height="'+H+'"><rect width="'+W+'" height="'+H+'" fill="url(#skyMask)"/></mask>'+
   '<linearGradient id="carShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1a2a" stop-opacity=".15"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>'+
   '<linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fb4c4" stop-opacity=".55"/><stop offset=".35" stop-color="#1a2430" stop-opacity=".92"/><stop offset="1" stop-color="#0b1118" stop-opacity=".95"/></linearGradient>'+
-  '<radialGradient id="vig" cx=".5" cy=".55" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".85"/></radialGradient>'+
+  '<radialGradient id="vig" cx=".5" cy=".55" r=".8"><stop offset=".65" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".85"/></radialGradient>'+
   '<radialGradient id="glow" cx=".52" cy=".2" r=".35"><stop offset="0" stop-color="#cfd8ff" stop-opacity=".22"/><stop offset="1" stop-color="#cfd8ff" stop-opacity="0"/></radialGradient>'+
-  '<radialGradient id="frameFade" cx=".5" cy=".46" r=".6"><stop offset=".72" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>'+
+  '<radialGradient id="frameFade" cx=".5" cy=".5" r=".7"><stop offset=".78" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>'+
   '<mask id="frame" maskUnits="userSpaceOnUse" x="0" y="0" width="'+W+'" height="'+H+'"><rect width="'+W+'" height="'+H+'" fill="url(#frameFade)"/></mask>'+
  '</defs>'+
  '<rect width="'+W+'" height="1500" fill="#000"/>'+
@@ -47,8 +47,8 @@ function scene(){
   /* real lightning, screen-blended into the sky */
   '<g mask="url(#sky)" style="mix-blend-mode:screen"><image href="'+BOLTS+'" x="0" y="-40" width="'+W+'" height="'+(H*.8)+'" preserveAspectRatio="xMidYMin slice" opacity=".95"/></g>'+
   '<rect width="'+W+'" height="'+H+'" fill="url(#glow)"/>'+
-  car(JIM,'j',70,985,730,'jimTone')+
-  car(DON,'d',800,980,730,'donTone')+
+  car(JIM,'j',95,905,700,'jimTone')+
+  car(DON,'d',805,901,700,'donTone')+
   '<rect width="'+W+'" height="'+H+'" fill="url(#vig)"/>'+
  '</g>'+
  '<text x="800" y="1205" text-anchor="middle" font-family="\'Bebas Neue\',Impact,sans-serif" font-size="190" fill="#F1E6CF" letter-spacing="22">THUNDER ROAD</text>'+
