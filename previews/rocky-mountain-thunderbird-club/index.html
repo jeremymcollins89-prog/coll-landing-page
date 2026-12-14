@@ -166,19 +166,18 @@ nav.main .btn{padding:11px 20px;font-size:15px;color:#fff}
 @media (max-width:760px){.mcards,.tips{grid-template-columns:1fr}.buy{padding:26px}}
 
 
-/* store teaser */
-#store{background:var(--ink);color:#DCE6EA}
-#store h2{color:#fff}#store h2 em{color:#9ED8D4}#store .eyebrow{color:var(--teal-l)}#store .sec-head p{color:#AFC0C8}
-.st-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.st{background:#16293A;border:1px solid rgba(255,255,255,.08);border-radius:16px;overflow:hidden;text-decoration:none;color:#fff;transition:transform .25s}
-.st:hover{transform:translateY(-4px)}
-.st .a{aspect-ratio:1/1;display:grid;place-items:center;background:#EEF2F2}
-.st .a svg{width:80%;height:80%}
-.st div.t{padding:14px 16px;display:flex;justify-content:space-between;gap:10px;font-weight:600;font-size:15px}
-.st div.t span{color:#9ED8D4}
-.st-cta{margin-top:30px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;color:#AFC0C8;font-size:15px}
-@media (max-width:900px){.st-grid{grid-template-columns:1fr 1fr}}
-
+/* store strip */
+#store{padding:0 0 70px}
+.store-strip{display:flex;align-items:center;gap:22px;border:1px solid var(--line);border-radius:18px;padding:16px 20px;background:#fff}
+.ss-art{display:flex;gap:8px;flex:none}
+.ss-art a{width:64px;height:64px;border-radius:12px;overflow:hidden;display:block}
+.ss-art a .a{width:100%;height:100%;display:grid;place-items:center}
+.ss-art svg{width:90%;height:90%}
+.ss-art .t{display:none}
+.ss-txt{flex:1}.ss-txt b{display:block;font-family:'DM Serif';font-weight:400;font-size:22px;color:var(--ink)}.ss-txt span{font-size:15px;color:var(--muted)}
+.btn-ghost-d{border:1px solid var(--ink);color:var(--ink);background:transparent;padding:11px 20px;font-size:15px}
+.btn-ghost-d:hover{background:var(--ink);color:#fff}
+@media (max-width:760px){.store-strip{flex-wrap:wrap}.ss-art a{width:52px;height:52px}}
 /* gallery */
 .gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;gap:12px}
 .gallery figure{position:relative;overflow:hidden;border-radius:14px;background:#ddd}
@@ -536,16 +535,7 @@ footer a:hover{color:#fff}
 </section>
 
 
-<section id="store">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <div><div class="eyebrow">Club Store</div><h2>Wear the <em>badge</em>.</h2></div>
-      <p>New Thunder Road collection, plus sweatshirts, hats and mugs with the RMTC badge. Made to order and shipped to your door.</p>
-    </div>
-    <div class="st-grid rv" id="stGrid"></div>
-    <div class="st-cta rv"><a class="btn btn-red" href="store.html">Visit the Club Store</a><span>Members save 10% on every order.</span></div>
-  </div>
-</section>
+
 
 <section id="join">
   <div class="wrap join">
@@ -618,6 +608,14 @@ footer a:hover{color:#fff}
       <span><b>Membership</b> Cecilia Merritt</span>
       <span><b>Mail</b> P.O. Box 620284, Littleton, CO 80162</span>
     </div>
+  </div>
+</section>
+
+<section id="store" aria-label="Club Store">
+  <div class="wrap store-strip rv">
+    <div class="ss-art" id="stGrid"></div>
+    <div class="ss-txt"><b>Club Store</b><span>Thunder Road tees, badge hats, mugs and more. Made to order.</span></div>
+    <a class="btn btn-ghost-d" href="store.html">Visit the store</a>
   </div>
 </section>
 </main>
@@ -695,7 +693,7 @@ var ART={
  tote:function(c){return '<path d="M110 90 Q110 40 150 40 Q190 40 190 90" fill="none" stroke="#C9B98F" stroke-width="10"/><path d="M70 90 H230 L240 262 H60Z" fill="'+c+'"/><path d="M70 90 H230 L240 262 H60Z" fill="url(#ts)"/><defs><linearGradient id="ts" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".08"/><stop offset=".5" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient></defs>'+logo(100,125,100);}
 };
 
-var T=[['trTee','#151719','Thunder Road Tee',32,'#DDE2E6'],['crew','#1C2B38','Club Crewneck',42,'#EEF2F2'],['hat','#1C2B38','Patch Cap',28,'#EEF2F2'],['mug','#FFFFFF','Badge Mug',18,'#EEF2F2']];
+var T=[['trTee','#151719','Thunder Road Tee',32,'#DDE2E6'],['hat','#1C2B38','Patch Cap',28,'#EEF2F2'],['mug','#FFFFFF','Badge Mug',18,'#EEF2F2']];
 var g=document.getElementById('stGrid');if(!g)return;
 g.innerHTML=T.map(function(x){return '<a class="st" href="store.html"><div class="a" style="background:'+x[4]+'"><svg viewBox="0 0 300 300" aria-hidden="true">'+ART[x[0]](x[1])+'</svg></div><div class="t">'+x[2]+'<span>$'+x[3]+'</span></div></a>'}).join('');
 })();</script>
