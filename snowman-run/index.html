@@ -356,7 +356,7 @@ function spawnRow(){
  return G.speed*(.62-.2*d)+rnd(0,G.speed*.25);
 }
 function start(){
- Object.assign(G,{state:'play',dist:0,speed:12,flakes:0,bonus:0,hp:3,time:0,curve:0,curveTarget:0,curveT:3,camX:0,mtn:0,boost:0,shake:0,nextRow:18,nextPole:0,nextSide:0,milestone:500,obs:[],dec:[],parts:[],catchT:0,shown:false,lastHp:-1});
+ Object.assign(G,{state:'play',dist:0,speed:8,flakes:0,bonus:0,hp:3,time:0,curve:0,curveTarget:0,curveT:3,camX:0,mtn:0,boost:0,shake:0,nextRow:18,nextPole:0,nextSide:0,milestone:500,obs:[],dec:[],parts:[],catchT:0,shown:false,lastHp:-1});
  G.p={lane:0,x:0,y:0,vy:0,duck:0,inv:0,lean:0,wob:0};
  for(let z=PZ;z<ZF;z+=2.4)sideDecor(z);
  for(let z=PZ;z<ZF;z+=6)for(const sd of[-1,1])G.dec.push({t:'pole',x:sd*(TH+.3),z,c:Math.round(z/6)%2});
@@ -404,7 +404,7 @@ function showOver(){
 function update(dt){
  const P=G.p;G.time+=dt;
  if(G.boost>0)G.boost-=dt;
- const target=Math.min(34,15+G.dist/120)*(G.boost>0?1.35:1);
+ const target=Math.min(34,10+G.dist/140)*(G.boost>0?1.35:1);
  G.speed+=(target-G.speed)*Math.min(1,dt*(G.speed<target?.7:2));
  const ds=G.speed*dt;G.dist+=ds;
  if(G.dist>=G.milestone){toast(G.milestone+' m!');G.milestone+=500}
