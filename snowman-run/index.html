@@ -501,7 +501,7 @@ function update(dt){
 }
 function mtn(c,col,amp,par,seed){c.beginPath();c.moveTo(0,hy+1);for(let i=0;i<=56;i++){const x=i/56*W,u=(x+G.mtn*par)/240+seed,m=.55+.25*Math.sin(u*1.3)+.14*Math.sin(u*3.1+1)+.06*Math.sin(u*7.7);c.lineTo(x,hy-m*amp)}
  c.lineTo(W,hy+1);c.closePath();const g=c.createLinearGradient(0,hy-amp,0,hy);g.addColorStop(0,'#fff');g.addColorStop(.36,col);g.addColorStop(1,col);c.fillStyle=g;c.fill()}
-function drawGround(c){
+function drawGround(c,list){let i=0,hz=false;const haze=fy=>{const g=c.createLinearGradient(0,fy-H*.02,0,fy+H*.07);g.addColorStop(0,'rgba(235,244,255,0)');g.addColorStop(.3,'rgba(235,244,255,.85)');g.addColorStop(1,'rgba(235,244,255,0)');c.fillStyle=g;c.fillRect(0,fy-H*.02,W,H*.09)};
  const fy=Math.max(hy+2,proj(0,0,ZF)[1]),vh=fy-hy;
  const vg=c.createLinearGradient(0,hy,0,fy);vg.addColorStop(0,'#6f8fbc');vg.addColorStop(1,'#b9cde6');c.fillStyle=vg;c.fillRect(0,hy,W,vh+2);
  for(let r=0;r<3;r++){const ry=hy+vh*(.3+.27*r),th=vh*(.07+.05*r),n=Math.ceil(W/(10+r*8))+4;c.fillStyle=`rgba(${26+r*6},${62+r*8},${74+r*6},${.45+.18*r})`;
@@ -509,7 +509,9 @@ function drawGround(c){
  c.fillStyle='rgba(255,214,120,.85)';for(let i=0;i<9;i++){const lx=((hash(i,40)*W*1.3+G.mtn*.5)%(W+20)+W+20)%(W+20)-10;circ(c,lx,hy+vh*(.45+hash(i,41)*.45),Math.max(1,vh*.012))}
  c.fillStyle='#dfe9f5';c.fillRect(0,fy,W,H-fy);
  const step=2.5,ph=G.dist%step,base=Math.floor(G.dist/step);let j=Math.ceil((ZF+ph)/step);
+ while(i<list.length&&list[i].z>=j*step-ph)drawObj(c,list[i++]);
  for(;j>=1;j--){const zf=j*step-ph,zn=Math.max(1.2,(j-1)*step-ph);if(zf<=1.2)continue;
+  if(!hz&&zf<ZF-7){hz=true;haze(fy)}
   const alt=(j+base)%2,[lf,yf]=proj(-TH,0,zf),[rf]=proj(TH,0,zf),[ln,yn]=proj(-TH,0,zn),[rn]=proj(TH,0,zn);if(yf>H)break;
   for(const sd of[-1,1]){const[o1x,o1y]=proj(sd*(TH+.3),0,zf),[o2x,o2y]=proj(sd*22,0,zf),[o3x,o3y]=proj(sd*22,0,zn),[o4x,o4y]=proj(sd*(TH+.3),0,zn);
    c.fillStyle=sd<0?(alt?'#dfe8f4':'#d2deee'):(alt?'#e9f0f9':'#dde7f3');c.beginPath();c.moveTo(o1x,o1y);c.lineTo(o2x,o2y);c.lineTo(sd<0?-50:W+50,o3y);c.lineTo(sd<0?-50:W+50,Math.max(o3y,H+50));c.lineTo(o4x,Math.max(o4y,H+50));c.lineTo(o4x,o4y);c.closePath();c.fill()}
@@ -517,8 +519,9 @@ function drawGround(c){
   const [lf2]=proj(-TH-.18,0,zf),[ln2]=proj(-TH-.18,0,zn),[rf2]=proj(TH+.18,0,zf),[rn2]=proj(TH+.18,0,zn);
   c.fillStyle=alt?'#ff5a36':'#ffffff';c.beginPath();c.moveTo(lf2,yf);c.lineTo(lf,yf);c.lineTo(ln,yn);c.lineTo(ln2,yn);c.closePath();c.fill();c.beginPath();c.moveTo(rf,yf);c.lineTo(rf2,yf);c.lineTo(rn2,yn);c.lineTo(rn,yn);c.closePath();c.fill();
   if(alt){c.strokeStyle='rgba(140,180,225,.45)';c.lineWidth=Math.max(1,f/zn*.04);c.beginPath();for(const lx of[-LW/2,LW/2]){const[a,b]=proj(lx,0,zf),[d,e]=proj(lx,0,zn);c.moveTo(a,b);c.lineTo(d,e)}c.stroke()}
+  while(i<list.length&&list[i].z>=zn)drawObj(c,list[i++]);
  }
- const g=c.createLinearGradient(0,fy-H*.02,0,fy+H*.07);g.addColorStop(0,'rgba(235,244,255,0)');g.addColorStop(.3,'rgba(235,244,255,.9)');g.addColorStop(1,'rgba(235,244,255,0)');c.fillStyle=g;c.fillRect(0,fy-H*.02,W,H*.09);
+ while(i<list.length)drawObj(c,list[i++]);
 }
 function drawPlayer(c){
  if(G.state==='caught'&&G.kind==='yeti'&&G.catchT>=.6)return;
@@ -557,9 +560,8 @@ function render(){
  c.fillStyle='rgba(255,255,255,.75)';for(const st of STARS)circ(c,st.x*W,st.y*hy*.55,st.r);
  c.fillStyle='#fff6dc';circ(c,W*.8-G.mtn*.05%W,hy*.28,Math.min(W,H)*.04);
  mtn(c,'#6f94c8',H*.17,.25,0);mtn(c,'#4d74ab',H*.09,.6,3);
- drawGround(c);
  const list=[{t:'player',z:PZ}];for(const d of G.dec)if(d.z<ZF)list.push(d);for(const ob of G.obs)if(ob.z<ZF&&!ob.gone)list.push(ob);
- list.sort((a,b)=>b.z-a.z);for(const it of list)drawObj(c,it);
+ list.sort((a,b)=>b.z-a.z);drawGround(c,list);
  c.fillStyle='rgba(255,255,255,.85)';for(const s of G.snow){const[x,y,k]=proj(s.x,s.y,s.z);if(y<H&&x>-5&&x<W+5)circ(c,x,y,Math.min(5,k*.035))}
  for(const q of G.parts){c.globalAlpha=clamp(q.l*2,0,1);c.fillStyle=q.c;circ(c,q.x,q.y,q.r)}c.globalAlpha=1;
  if(G.boost>0){c.strokeStyle='rgba(255,255,255,.5)';c.lineWidth=2;c.beginPath();for(let i=0;i<14;i++){const a=(i/14)*Math.PI*2+G.time,r1=Math.min(W,H)*.45,r2=r1+40;c.moveTo(W/2+Math.cos(a)*r1,hy+Math.sin(a)*r1);c.lineTo(W/2+Math.cos(a)*r2,hy+Math.sin(a)*r2)}c.stroke()}
