@@ -29,6 +29,7 @@
 - [Rift-Forged: Card Rush](https://jeremymcollins89-prog.github.io/Rift-Forged/): dark fantasy card battler, free in the browser.
 - [Dino Garden](https://collbusinesssolutions.com/dino-garden/): a calm learning and creativity game for toddlers and preschoolers. No accounts, no ads, works offline.
 - [Marble Atelier](https://collbusinesssolutions.com/marble-atelier/): a calm 3D marble-run game for grown-ups.
+- [Snowman Run](https://collbusinesssolutions.com/snowman-run/): build a snowman, then ski him downhill in an endless runner while a yeti chases you. Free in the browser, works offline.
 
 ## Cleanroom Control facts
 
