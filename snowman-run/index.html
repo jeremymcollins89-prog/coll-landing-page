@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Snowman Run</title>
 <meta name="claude:search" content="A browser game where you first build a snowman by rolling three snowballs and dressing him with a hat, scarf, eyes, nose and skis, then play as him skiing downhill. It is an endless runner in the style of Temple Run: switch between three lanes, jump rocks and logs, tuck under ice beams, hit ramps and collect snowflakes. A shaggy yeti appears at random and chases you down the mountain like the old ski games. Night-time snowy mountain look with keyboard and swipe controls.">
 <link rel="manifest" href="manifest.json">
@@ -10,6 +10,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#0d2a4a">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Snowman Run">
 <meta name="description" content="Build a snowman, then ski as him down the mountain while a yeti chases you. A free Temple Run-style browser game from Coll Business Solutions LLC. Works on phones, tablets and computers.">
@@ -22,7 +23,8 @@
 <style>
 :root{color-scheme:dark;--ice:#0d2a4a;--snow:#f4f8fd;--red:#ff4d3a;--pale:#9ec3ea}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;height:100%;background:var(--ice);color:var(--snow);font:16px/1.5 Nunito,system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none}
+html,body{margin:0;height:100%;background:var(--ice);color:var(--snow);font:16px/1.5 Nunito,system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;overscroll-behavior:none;-webkit-touch-callout:none;-webkit-text-size-adjust:100%;touch-action:manipulation}
+input{-webkit-user-select:text;user-select:text}
 h1,h2,.big{font-family:'Lilita One',Nunito,sans-serif;font-weight:400;line-height:1.05;margin:0}
 button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 button:focus-visible,input:focus-visible{outline:3px solid #ffd34d;outline-offset:2px}
@@ -34,7 +36,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffd34d;outline-offse
 
 <style>
 #game{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
-#hud{position:fixed;left:0;right:0;top:0;z-index:3;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:start;gap:8px;padding:12px 14px;pointer-events:none;text-shadow:0 2px 6px rgba(0,20,50,.6)}
+#hud{position:fixed;left:0;right:0;top:0;z-index:3;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:start;gap:8px;padding:max(12px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 12px max(14px,env(safe-area-inset-left));pointer-events:none;text-shadow:0 2px 6px rgba(0,20,50,.6)}
 #hud button{pointer-events:auto;min-width:44px;min-height:44px;border-radius:22px;border:0;background:rgba(10,30,60,.6);color:#fff;font-weight:800;padding:0 14px}
 .hl b{font:20px 'Lilita One';display:block}
 #hpips i{display:inline-block;width:18px;height:18px;border-radius:50%;background:#fff;margin:4px 5px 0 0;box-shadow:inset -3px -3px 0 #b8cde4}
@@ -46,6 +48,14 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffd34d;outline-offse
 #ym{grid-column:1/-1;justify-self:center;display:flex;align-items:center;gap:10px;font:18px 'Lilita One';color:#ffd9d4}
 #ym i{width:min(280px,52vw);height:14px;border-radius:7px;background:rgba(255,255,255,.22);overflow:hidden;display:block}
 #ymb{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffb020,#ff4d3a)}
+#pad{display:none;position:fixed;left:0;right:0;bottom:0;z-index:3;justify-content:space-between;align-items:flex-end;padding:0 max(18px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));pointer-events:none}
+.playing #pad{display:flex}
+@media (hover:hover) and (pointer:fine){.playing #pad{display:none}}
+#pad div{display:flex;gap:14px;pointer-events:auto}
+#pad div.v{flex-direction:column}
+#pad button{width:clamp(64px,9vmin,92px);height:clamp(64px,9vmin,92px);border-radius:50%;border:3px solid rgba(255,255,255,.75);background:rgba(13,42,74,.42);color:#fff;display:grid;place-items:center;touch-action:none;-webkit-tap-highlight-color:transparent;backdrop-filter:blur(2px)}
+#pad button.on{background:rgba(255,77,58,.75);transform:scale(.94)}
+#pad svg{width:46%;height:46%}
 #toast{position:fixed;left:50%;top:32%;z-index:3;width:max-content;max-width:90vw;transform:translate(-50%,-50%);font:clamp(26px,6vw,46px)/1.1 'Lilita One';color:#fff;text-align:center;text-shadow:0 3px 0 #0d2a4a,0 8px 18px rgba(0,0,0,.45);opacity:0;pointer-events:none}
 #toast.on{animation:tst 1.7s ease-out}
 @keyframes tst{0%{opacity:0;transform:translate(-50%,-30%) scale(.8)}12%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-75%)}}
@@ -56,6 +66,10 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffd34d;outline-offse
   <div class="hc"><span class="big" id="hd">0 m</span><span id="hf">0 flakes</span></div>
   <div class="hr"><button id="mute" type="button">Sound on</button><button id="pause" type="button" aria-label="Pause">II</button></div>
   <div id="ym" hidden><span>Yeti</span><i><b id="ymb"></b></i></div>
+</div>
+<div id="pad" aria-label="Touch controls">
+  <div><button type="button" data-a="L" aria-label="Move left"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 4 6 12l10 8z"/></svg></button><button type="button" data-a="R" aria-label="Move right"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 4l10 8-10 8z"/></svg></button></div>
+  <div class="v"><button type="button" data-a="U" aria-label="Jump"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 16 12 6l8 10z"/></svg></button><button type="button" data-a="D" aria-label="Duck"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 8h16l-8 10z"/></svg></button></div>
 </div>
 <div id="toast" role="status"></div>
 
@@ -89,7 +103,10 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffd34d;outline-offse
 #dl ol{margin:12px 0 0;padding-left:20px;color:#e2eefa}
 #dl li{margin:6px 0}
 #dl .note{font-size:14px;color:var(--pale)}
-@media(max-width:760px){#build{grid-template-columns:1fr;grid-template-rows:40vh minmax(0,1fr)}#panel{padding-top:18px}}
+#panel{padding-bottom:max(36px,env(safe-area-inset-bottom));padding-right:max(16px,env(safe-area-inset-right))}
+@media(max-width:760px),(orientation:portrait) and (max-width:1100px){#build{grid-template-columns:1fr;grid-template-rows:42vh minmax(0,1fr)}#panel{padding-top:18px;padding-left:max(16px,env(safe-area-inset-left))}}
+@media(orientation:portrait) and (min-width:700px) and (max-width:1100px){#panel{padding-inline:48px}#panel h1{font-size:48px}.chip{min-height:52px;font-size:18px;padding:0 20px}.sw{width:52px;height:52px}.lede,.keys{max-width:none}}
+@media(orientation:landscape) and (pointer:coarse) and (min-width:900px){.chip{min-height:50px;font-size:17px}.sw{width:50px;height:50px}}
 </style>
 <section id="build">
   <canvas id="pv" aria-label="Your snowman"></canvas>
@@ -103,7 +120,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffd34d;outline-offse
       <div class="grp"><h3>Name</h3><input id="nm" maxlength="14" autocomplete="off" spellcheck="false"></div>
     </div>
     <button id="go" class="go" type="button" disabled>Hit the slopes</button>
-    <p class="keys">Arrows or A/D to switch lanes, Up or Space to jump, Down to tuck under ice beams. On a phone, swipe (or tap left/right). Hot cocoa gives a speed boost; snowballs fix a wipeout.</p>
+    <p class="keys">Arrows or A/D to switch lanes, Up or Space to jump, Down to tuck under ice beams. On a tablet or phone, use the big buttons, swipe, or tap the left or right side. Hot cocoa gives a speed boost; snowballs fix a wipeout.</p>
     <div id="dl">
       <h2>Play on a tablet or phone</h2>
       <p>Open this link on the device:</p>
@@ -119,7 +136,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffd34d;outline-offse
 </section>
 
 <style>
-.ov{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:16px;background:rgba(6,20,40,.62);backdrop-filter:blur(3px)}
+.ov{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));background:rgba(6,20,40,.62);backdrop-filter:blur(3px)}
 .card{background:var(--snow);color:var(--ice);border-radius:26px;padding:28px 24px;max-width:430px;width:100%;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.45)}
 .card h2{font-size:clamp(30px,7vw,44px)}
 .card p{margin:8px 0 0;color:#3d5a7a}
@@ -324,7 +341,7 @@ let W=0,H=0,DPR=1,f=1,hy=1,CAMH=4,cxs=0;
 const G={state:'build',obs:[],dec:[],parts:[],snow:[],p:{},time:0,dist:0,speed:0,curve:0,camX:0,mtn:0};
 const Y={on:false,gap:100,next:1000,spr:0,full:0};
 function proj(wx,wy,z){const k=f/z,d=Math.max(0,z-PZ);return[cxs+(wx+G.curve*d*d-G.camX)*k,hy+(CAMH-wy)*k,k]}
-function resize(){DPR=Math.min(2,window.devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);f=Math.min(W*.3*PZ/LW,H*.66);hy=H*.33;CAMH=(H*.86-hy)*PZ/f;cxs=W/2}
+function resize(){W=innerWidth;H=innerHeight;DPR=Math.min(2,window.devicePixelRatio||1,Math.sqrt(3.2e6/(W*H)));cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);f=Math.min(W*.3*PZ/LW,H*.66);hy=H*.33;CAMH=(H*.86-hy)*PZ/f;cxs=W/2}
 const add=(t,x,z,y)=>G.obs.push({t,x,z,y:y||0});
 function sideDecor(z){for(const sd of[-1,1]){const n=Math.random()<.6?1:2;for(let i=0;i<n;i++)G.dec.push({t:'stree',x:sd*rnd(TH+1,13),z:z+rnd(0,2),sc:rnd(.8,1.4)})}}
 function coinLine(l,z,n,y){for(let i=0;i<n;i++)add('flake',l*LW,z+i*1.6,y)}
@@ -345,7 +362,7 @@ function start(){
  for(let z=PZ;z<ZF;z+=6)for(const sd of[-1,1])G.dec.push({t:'pole',x:sd*(TH+.3),z,c:Math.round(z/6)%2});
  G.snow=Array.from({length:110},()=>({x:rnd(-10,10),y:rnd(0,7),z:rnd(2,ZF)}));
  Object.assign(Y,{on:false,gap:100,next:rnd(800,1300),spr:0,full:0});
- $('#build').hidden=true;$('#over').hidden=true;$('#paused').hidden=true;$('#hud').hidden=false;$('#ym').hidden=true;$('#hname').textContent=o.name;
+ document.body.classList.add('playing');$('#build').hidden=true;$('#over').hidden=true;$('#paused').hidden=true;$('#hud').hidden=false;$('#ym').hidden=true;$('#hname').textContent=o.name;
  sfx.wind(.07);toast(`Go, ${o.name}!`);
 }
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.remove('on');void t.offsetWidth;t.classList.add('on')}
@@ -382,7 +399,7 @@ function showOver(){
  $('#ot').textContent=G.kind==='yeti'?`The yeti got ${o.name}!`:`${o.name} wiped out!`;
  $('#os').textContent=G.kind==='yeti'?'Snowman: the yeti’s favorite slushie. Ski faster and dodge cleaner next time.':'Three crashes and he’s a pile of snow. Shake it off and try again.';
  $('#sd').textContent=Math.floor(G.dist);$('#sf').textContent=G.flakes;$('#ss').textContent=sc;$('#sb').textContent=best;
- $('#over').hidden=false;$('#hud').hidden=true;$('#again').focus();
+ document.body.classList.remove('playing');$('#over').hidden=false;$('#hud').hidden=true;$('#again').focus();
 }
 function update(dt){
  const P=G.p;G.time+=dt;
@@ -502,6 +519,14 @@ cv.addEventListener('pointerup',e=>{if(!ptr||e.pointerId!==ptr.id)return;if(!ptr
 cv.addEventListener('pointercancel',()=>{ptr=null});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause(true)});
 addEventListener('pointerdown',()=>sfx.init(),{capture:true});
+addEventListener('touchend',()=>sfx.init(),{capture:true,passive:true});
+document.addEventListener('gesturestart',e=>e.preventDefault());
+document.addEventListener('dblclick',e=>e.preventDefault());
+document.querySelectorAll('#pad button').forEach(b=>{
+ b.addEventListener('pointerdown',e=>{e.preventDefault();sfx.init();act(b.dataset.a);b.classList.add('on')});
+ const off=()=>b.classList.remove('on');b.addEventListener('pointerup',off);b.addEventListener('pointercancel',off);b.addEventListener('pointerleave',off);
+ b.addEventListener('contextmenu',e=>e.preventDefault())});
+addEventListener('contextmenu',e=>{if(e.target===cv)e.preventDefault()});
 
 $('#opts').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;let v=b.dataset.v;if(b.dataset.k==='buttons')v=+v;o[b.dataset.k]=v;store.set('sm-look',o);renderOpts();sfx.tick()});
 $('#nm').value=o.name;$('#nm').addEventListener('input',e=>{o.name=e.target.value.trim()||'Flurry';store.set('sm-look',o)});
@@ -509,7 +534,7 @@ $('#roll').addEventListener('click',()=>{if(bld.anim||bld.n>=3)return;bld.anim={
 $('#go').addEventListener('click',start);
 $('#cp').addEventListener('click',async()=>{const i=$('#lnk');try{await navigator.clipboard.writeText(i.value);$('#cp').textContent='Copied!'}catch(e){i.focus();i.select();$('#cp').textContent='Press Ctrl+C'}setTimeout(()=>{$('#cp').textContent='Copy link'},2000)});
 $('#again').addEventListener('click',start);
-const toBuild=()=>{G.state='build';$('#over').hidden=true;$('#paused').hidden=true;$('#hud').hidden=true;$('#build').hidden=false;sfx.wind(0)};
+const toBuild=()=>{document.body.classList.remove('playing');G.state='build';$('#over').hidden=true;$('#paused').hidden=true;$('#hud').hidden=true;$('#build').hidden=false;sfx.wind(0)};
 $('#rebuild').addEventListener('click',toBuild);$('#quit').addEventListener('click',toBuild);
 $('#resume').addEventListener('click',()=>pause(false));
 $('#pause').addEventListener('click',()=>pause(true));
