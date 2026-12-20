@@ -280,6 +280,7 @@ body:has(#songBtn) .room-star{left:calc(50% + 150px)}
   background:var(--glass);border:2px solid var(--glass-edge);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .voicebtn svg{width:26px;height:26px}
 .voice-ov{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:rgba(30,12,50,.55);padding:20px}
+.voice-panel>*{flex-shrink:0}
 .voice-panel{width:min(460px,100%);max-height:86vh;display:flex;flex-direction:column;gap:12px;padding:22px;background:rgba(58,35,99,.92)}
 .vp-title{font-size:26px;font-weight:700}
 .su-panel{gap:12px}
@@ -1717,8 +1718,10 @@ async function plusProducts() {
   const out = {};
   (r && r.products || []).forEach(p => {
     const plan = p.identifier; if (!PLUS.plans.includes(plan)) return;
-    const trial = !!(p.introductoryPrice && Number(p.introductoryPrice.price) === 0);
-    if (!out[plan] || (trial && !out[plan].trial)) out[plan] = { p, trial, days: trial ? trialDays(p.introductoryPrice) : 0 };
+    /* On Google Play each offer (our 7-day free trials) comes back as its own entry with an offerId, and only to people who can still get it. */
+    const intro = !!(p.introductoryPrice && Number(p.introductoryPrice.price) === 0);
+    const trial = intro || !!p.offerId;
+    if (!out[plan] || (trial && !out[plan].trial)) out[plan] = { p, trial, days: intro ? trialDays(p.introductoryPrice) : trial ? 7 : 0 };
   });
   return out;
 }
