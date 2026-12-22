@@ -1,5 +1,5 @@
 /* Snowman Run offline cache. */
-const CACHE = 'snowman-run-v7';
+const CACHE = 'snowman-run-v8';
 const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable.png', './apple-touch-icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {
