@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Snowman Run</title>
-<meta name="claude:search" content="A browser game where you first build a snowman by rolling three snowballs and dressing him with a hat, scarf, eyes, nose and skis, then play as him skiing downhill. It is a downhill slalom endless runner in the style of Temple Run: weave through red and blue slalom gates, switch between three lanes, jump rocks and logs, tuck under ice beams, hit ramps and collect snowflakes. Play Endless Run, Slalom Race or Yeti Chase, spend snowflakes on hats, skis and ski trails, take on daily challenges, ski through eight zones from Pine Forest to Crystal Caverns, Candy Cane Lane and Volcano Pass to festive music, and get a second chance when caught. A shaggy yeti appears and chases you down the mountain like the old ski games; crashes slow you down and let him catch up, run beside you and eat your snowman, while clean skiing lets you escape. Night-time snowy mountain look with keyboard and swipe controls.">
+<meta name="claude:search" content="A browser game where you first build a snowman by rolling three snowballs and dressing him with a hat, scarf, eyes, nose and skis, then play as him skiing downhill. It is a downhill slalom endless runner in the style of Temple Run: weave through red and blue slalom gates, switch between three lanes, jump rocks and logs, tuck under ice beams, hit ramps and collect snowflakes. Play Endless Run, Slalom Race or Yeti Chase, grab magnets, shields and rocket boards, earn 16 awards, collect daily gifts, spend snowflakes on hats, skis and ski trails, take on daily challenges, ski through eight zones from Pine Forest to Crystal Caverns, Candy Cane Lane and Volcano Pass to festive music, and get a second chance when caught. A shaggy yeti appears and chases you down the mountain like the old ski games; crashes slow you down and let him catch up, run beside you and eat your snowman, while clean skiing lets you escape. Night-time snowy mountain look with keyboard and swipe controls.">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -65,6 +65,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffd34d;outline-offse
   <div class="hl"><b id="hname">Flurry</b><span id="hpips"></span></div>
   <div class="hc"><span class="big" id="hd">0 m</span><span id="hf">0 flakes</span></div>
   <div class="hr"><button id="mute" type="button">Sound on</button><button id="pause" type="button" aria-label="Pause">II</button></div>
+  <div id="pw"></div>
   <div id="ym" hidden><span>Yeti</span><i><b id="ymb"></b></i></div>
 </div>
 <div id="pad" aria-label="Touch controls">
@@ -72,6 +73,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffd34d;outline-offse
   <div class="v"><button type="button" data-a="U" aria-label="Jump"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 16 12 6l8 10z"/></svg></button><button type="button" data-a="D" aria-label="Duck"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 8h16l-8 10z"/></svg></button></div>
 </div>
 <div id="toast" role="status"></div>
+<div id="achT" role="status"></div>
 
 <style>
 #build{position:fixed;inset:0;z-index:4;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);background:var(--ice);height:100vh;height:100dvh;overflow:hidden}
@@ -115,7 +117,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffd34d;outline-offse
 @media(max-height:560px){.hint{display:none}.chip,.sw{min-height:40px;height:40px}.sw{width:40px}.go{min-height:48px}}
 </style>
 <section id="build">
-  <div id="pvw"><canvas id="pv" aria-label="Your snowman"></canvas><button id="getbtn" class="mini" type="button">Get the app</button><div class="pills"><span class="pill" title="Snowflakes to spend on gear">&#10052; <b id="wv">0</b></span><button id="dailyb" class="pill" type="button">Daily <b id="dv">0/3</b></button><button id="recb" class="pill" type="button">Records</button></div></div>
+  <div id="pvw"><canvas id="pv" aria-label="Your snowman"></canvas><button id="getbtn" class="mini" type="button">Get the app</button><div class="pills"><span class="pill" title="Snowflakes to spend on gear">&#10052; <b id="wv">0</b></span><button id="dailyb" class="pill" type="button">Daily <b id="dv">0/3</b></button><button id="recb" class="pill" type="button">Records</button><button id="awb" class="pill" type="button">Awards <b id="awv">0</b></button><button id="noadb" class="pill" type="button" hidden>No ads</button></div></div>
   <div id="panel">
     <h1>Build your snowman</h1>
     <p class="lede">Roll three snowballs, dress him up, then ski for your life. A yeti lives up here.</p>
@@ -181,6 +183,22 @@ button.pill{border:2px solid rgba(255,255,255,.18)}
 .revt{font-weight:800;color:var(--ice)!important;margin:0 0 4px!important}
 .go.sm{min-height:46px;font-size:18px;padding:0 18px;margin-top:6px}
 .go.alt{background:#2f7de1;box-shadow:0 5px 0 #1f5aa8}
+#pw{grid-column:1/-1;justify-self:center;display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+#pw span{font:800 13px Nunito;color:#fff;background:rgba(10,30,60,.6);border-radius:12px;padding:3px 10px}
+#pw span.mg{color:#ffd0f0}#pw span.sh{color:#a8ecff}#pw span.bd{color:#ffd27a}
+#achT{position:fixed;left:50%;top:max(84px,calc(env(safe-area-inset-top) + 72px));z-index:6;transform:translate(-50%,-30px);opacity:0;pointer-events:none;background:#0d2a4a;color:#fff;border:2px solid #ffd34d;border-radius:20px;padding:8px 16px;font:800 15px Nunito;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis;transition:transform .35s,opacity .35s}
+#achT.on{opacity:1;transform:translate(-50%,0)}
+#achT b{color:#ffd34d}
+.gdays{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:14px 0 6px}
+.gdays div{border-radius:12px;background:#e2edf9;padding:8px 2px;font:800 12px Nunito;color:#3d5a7a}
+.gdays div b{display:block;font:18px 'Lilita One';font-weight:400;color:#2f7de1}
+.gdays div.on{background:#ffd34d;color:#0d2a4a}.gdays div.on b{color:#e2402e}
+.alist{display:grid;gap:8px;margin:14px 0 6px;text-align:left;max-height:min(52vh,460px);overflow:auto}
+.alist div{display:flex;gap:10px;align-items:center;background:#e2edf9;border-radius:14px;padding:8px 12px;opacity:.55}
+.alist div.ok{opacity:1;background:#fff3d6}
+.alist i{flex:none;width:34px;height:34px;border-radius:50%;background:#9fb3cc;display:grid;place-items:center;color:#fff;font:18px 'Lilita One';font-style:normal}
+.alist .ok i{background:#ffb020}
+.alist b{display:block;font-weight:800;color:#0d2a4a}.alist span{font-size:13px;color:#3d5a7a;font-weight:700}
 .mlist{display:grid;gap:10px;margin:16px 0 4px;text-align:left}
 .mlist button{display:block;width:100%;text-align:left;border:0;border-radius:18px;padding:12px 14px;background:#e2edf9;color:var(--ice);font:inherit;box-shadow:0 4px 0 #c4d6ea}
 .mlist button:active{transform:translateY(2px);box-shadow:0 2px 0 #c4d6ea}
@@ -233,6 +251,24 @@ button.pill{border:2px solid rgba(255,255,255,.18)}
     <div class="btns"><button id="mclose" class="ghost" type="button">Back</button></div>
   </div>
 </div>
+<div id="gift" class="ov" hidden>
+  <div class="card"><h2 id="gt">Welcome back!</h2><p id="gs"></p>
+    <div id="gdays" class="gdays"></div>
+    <p id="gx" class="earn"></p>
+    <div class="btns"><button id="gclose" class="go" type="button">Collect</button></div>
+  </div>
+</div>
+<div id="awards" class="ov" hidden>
+  <div class="card"><h2>Awards</h2><p id="aws">Each award gives 25 snowflakes.</p>
+    <div id="alist" class="alist"></div>
+    <div class="btns"><button id="pga" class="ghost" type="button" hidden>Google Play achievements</button><button id="aclose" class="go" type="button">Close</button></div>
+  </div>
+</div>
+<div id="noads" class="ov" hidden>
+  <div class="card"><h2>Remove ads</h2><p>One purchase turns off the ads between runs for good, and your second chance after a wipeout becomes free, with no video.</p>
+    <div class="btns" style="flex-direction:column"><button id="nbuy" class="go" type="button">Remove ads</button><button id="nrest" class="ghost" type="button">Restore purchase</button><button id="nclose" class="ghost" type="button">Not now</button></div>
+  </div>
+</div>
 <div id="daily" class="ov" hidden>
   <div class="card"><h2>Daily challenges</h2><p id="dreset">New challenges every day.</p>
     <div id="dlist" class="dlist"></div>
@@ -259,7 +295,7 @@ const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),
 const BODY={classic:[1,.72,.5],chunky:[1.15,.84,.54],tall:[.88,.7,.52],mega:[1.24,.9,.6]};
 const OPTS=[
  {key:'body',label:'Shape',items:[['classic','Classic'],['chunky','Chunky'],['tall','Tall'],['mega','Mega']]},
- {key:'hat',label:'Hat',items:[['top','Top hat'],['beanie','Beanie'],['cowboy','Cowboy'],['crown','Crown'],['none','None'],['party','Party'],['santa','Santa'],['pirate','Pirate'],['viking','Viking'],['propeller','Propeller'],['wizard','Wizard']]},
+ {key:'hat',label:'Hat',items:[['top','Top hat'],['beanie','Beanie'],['cowboy','Cowboy'],['crown','Crown'],['none','None'],['party','Party'],['santa','Santa'],['pirate','Pirate'],['viking','Viking'],['propeller','Propeller'],['wizard','Wizard'],['antlers','Antlers']]},
  {key:'eyes',label:'Eyes',items:[['coal','Coal'],['shades','Shades'],['goggles','Goggles'],['stars','Star eyes']]},
  {key:'nose',label:'Nose',items:[['carrot','Carrot'],['button','Button'],['gold','Gold carrot']]},
  {key:'arms',label:'Arms',items:[['sticks','Sticks'],['mittens','Mittens']]},
@@ -267,7 +303,7 @@ const OPTS=[
  {key:'trail',label:'Ski trail',items:[['none','None'],['sparkle','Sparkle'],['stars','Stars'],['rainbow','Rainbow'],['fire','Fire']]}
 ];
 const COLORS={scarf:['#ff4d3a','#ffb020','#2fbf71','#3a86ff','#b14cff','#ff5fa2','#ffffff','#1b1d24','#00c2a8','#ffd700'],ski:['#ff7a1a','#ffd23f','#22c3e6','#ff3b6b','#2a3550','#ffffff','#7ee787','flame','rainbow','gold']};
-const PRICE={'body:mega':300,'hat:party':80,'hat:santa':120,'hat:pirate':180,'hat:viking':220,'hat:propeller':260,'hat:wizard':320,'eyes:goggles':150,'eyes:stars':200,'nose:gold':250,
+const PRICE={'body:mega':300,'hat:party':80,'hat:santa':120,'hat:pirate':180,'hat:viking':220,'hat:propeller':260,'hat:wizard':320,'hat:antlers':99999,'eyes:goggles':150,'eyes:stars':200,'nose:gold':250,
  'trail:sparkle':120,'trail:stars':180,'trail:rainbow':300,'trail:fire':350,'scarf:#ffffff':40,'scarf:#1b1d24':40,'scarf:#00c2a8':60,'scarf:#ffd700':150,'ski:#ffffff':40,'ski:#7ee787':60,'ski:flame':220,'ski:rainbow':300,'ski:gold':400};
 const NAMES={'#ffffff':'White','#1b1d24':'Black','#00c2a8':'Teal','#ffd700':'Gold','#7ee787':'Mint',flame:'Flame',rainbow:'Rainbow',gold:'Gold'};
 const SKICSS={flame:'linear-gradient(135deg,#ffd23f,#ff3b1a)',rainbow:'linear-gradient(135deg,#ff4d3a,#ffd23f,#2fbf71,#3a86ff,#b14cff)',gold:'linear-gradient(135deg,#fff3a0,#d4a017)'};
@@ -279,6 +315,20 @@ function saveLook(){const v=Object.assign({},o);if(trial)v[trial.k]=trial.prev;s
 function addFlakes(n){wallet+=n;store.set('sm-wallet',wallet);const e=$('#wv');if(e)e.textContent=wallet.toLocaleString()}
 function endTrial(){if(trial){o[trial.k]=trial.prev;trial=null}}
 const vib=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
+function evt(){const d=new Date(),m=d.getMonth()+1,day=d.getDate();if((m===12&&day>=31)||(m===1&&day<=2))return'ny';if(m===12&&day>=15)return'xmas';return''}
+const EVT=evt();
+const noAds=()=>!!store.get('sm-noads',false);
+const ACH=[['first_run','First Tracks','Finish your first run'],['m1000','Downhill Rookie','Ski 1,000 m in one run'],['m3000','Mountain Master','Ski 3,000 m in one run'],
+ ['caverns','Crystal Clear','Reach the Crystal Caverns'],['volcano','Hot Stuff','Reach Volcano Pass'],['escape','Yeti Dodger','Escape the yeti'],['escape10','Yeti Whisperer','Escape the yeti 10 times'],
+ ['gold','Golden Skis','Win a gold medal in Slalom Race'],['chase2000',"Can't Catch Me",'Last 2,000 m in Yeti Chase'],['perfect','Gate Keeper','Finish a perfect slalom'],
+ ['streak20','Slalom Star','Pass 20 gates in a row'],['shop','Snow Style','Buy your first item'],['allhats','Hat Collector','Own every hat in the shop'],
+ ['daily','Daily Grinder','Finish all 3 daily challenges in one day'],['powerup','Powered Up','Grab a magnet, a shield and a rocket board'],['xmas','Holiday Spirit','Ski during a holiday event']];
+let achs=store.get('sm-ach',[]),stats=store.get('sm-stats',{esc:0,pu:[]});
+const achQ=[];let achBusy=false;
+function showAch(){if(achBusy||!achQ.length)return;achBusy=true;const n=achQ.shift(),e=document.getElementById('achT');e.innerHTML=`<b>Award:</b> ${n} · +25 &#10052;`;e.classList.add('on');try{sfxRef&&sfxRef.done()}catch(x){}setTimeout(()=>{e.classList.remove('on');setTimeout(()=>{achBusy=false;showAch()},400)},2600)}
+function award(id){if(achs.includes(id))return;const a=ACH.find(x=>x[0]===id);if(!a)return;achs.push(id);store.set('sm-ach',achs);addFlakes(25);achQ.push(a[1]);showAch();
+ try{window.SR_GAMES&&SR_GAMES.unlock&&SR_GAMES.unlock(id)}catch(e){}const v=document.getElementById('awv');if(v)v.textContent=achs.length+'/'+ACH.length}
+function saveStats(){store.set('sm-stats',stats)}
 
 /* ---------- sound ---------- */
 let sfxRef=null;
@@ -344,6 +394,7 @@ function hat(c,x,y2,r2,s){const ht=y2-r2*.8;
  else if(o.hat==='viking'){c.fillStyle='#f2e6c9';for(const d of[-1,1]){c.beginPath();c.moveTo(x+d*r2*.62,ht-r2*.12);c.quadraticCurveTo(x+d*r2*1.35,ht-r2*.25,x+d*r2*1.25,ht-r2*1.05);c.quadraticCurveTo(x+d*r2*1.05,ht-r2*.45,x+d*r2*.55,ht-r2*.45);c.closePath();c.fill()}c.fillStyle='#8a94a6';c.beginPath();c.arc(x,ht+r2*.18,r2*.78,Math.PI,0);c.fill();c.fillStyle='#6a7486';c.fillRect(x-r2*.82,ht+r2*.02,r2*1.64,r2*.2);c.fillStyle='#b8c1d1';circ(c,x-r2*.3,ht-r2*.3,r2*.08)}
  else if(o.hat==='propeller'){const cols=['#ff4d3a','#ffd23f','#3a86ff','#2fbf71'];for(let i=0;i<4;i++){c.fillStyle=cols[i];c.beginPath();c.moveTo(x,ht+r2*.2);c.arc(x,ht+r2*.2,r2*.82,Math.PI+i*Math.PI/4,Math.PI+(i+1)*Math.PI/4);c.closePath();c.fill()}c.fillStyle='#2a3550';c.fillRect(x-r2*.04,ht-r2*.82,r2*.08,r2*.24);const sp=Math.cos(performance.now()/60);c.fillStyle='#ff4d3a';ell(c,x,ht-r2*.84,r2*.9*Math.abs(sp)+r2*.05,r2*.09);c.fillStyle='#ffd23f';circ(c,x,ht-r2*.84,r2*.08)}
  else if(o.hat==='wizard'){c.fillStyle='#4b2a8f';c.beginPath();c.moveTo(x-r2*.62,ht+r2*.05);c.quadraticCurveTo(x+r2*.1,ht-r2*1.2,x+r2*.45,ht-r2*2.05);c.quadraticCurveTo(x+r2*.35,ht-r2*1.1,x+r2*.62,ht+r2*.05);c.closePath();c.fill();ell(c,x,ht+r2*.06,r2*1.25,r2*.18);c.fillStyle='#ffd23f';for(const[a1,b1]of[[-.15,-.5],[.2,-1.1],[.1,-.15]]){c.save();c.translate(x+a1*r2,ht+b1*r2);star(c,r2*.13);c.restore()}}
+ else if(o.hat==='antlers'){c.strokeStyle='#8a5a2b';c.lineWidth=Math.max(2,r2*.13);c.lineCap='round';for(const d of[-1,1]){c.beginPath();c.moveTo(x+d*r2*.38,ht+r2*.3);c.quadraticCurveTo(x+d*r2*.8,ht-r2*.35,x+d*r2*.6,ht-r2*1.15);c.moveTo(x+d*r2*.66,ht-r2*.42);c.lineTo(x+d*r2*1.1,ht-r2*.72);c.moveTo(x+d*r2*.66,ht-r2*.82);c.lineTo(x+d*r2*.98,ht-r2*1.12);c.stroke()}c.fillStyle='#2fbf71';ell(c,x-r2*.25,ht+r2*.32,r2*.16,r2*.08);ell(c,x+r2*.25,ht+r2*.32,r2*.16,r2*.08);c.fillStyle='#e0263a';circ(c,x,ht+r2*.3,r2*.11)}
  else if(o.hat==='crown'){const b=ht+r2*.1,w=r2*.68;c.fillStyle='#ffc83d';c.beginPath();c.moveTo(x-w,b);c.lineTo(x-w,b-r2*.6);c.lineTo(x-w*.5,b-r2*.3);c.lineTo(x,b-r2*.82);c.lineTo(x+w*.5,b-r2*.3);c.lineTo(x+w,b-r2*.6);c.lineTo(x+w,b);c.closePath();c.fill();c.strokeStyle='#d99a12';c.lineWidth=Math.max(1,s*.025);c.stroke();c.fillStyle=o.scarf;circ(c,x,b-r2*.18,r2*.1);circ(c,x-w*.6,b-r2*.15,r2*.07);circ(c,x+w*.6,b-r2*.15,r2*.07)}
 }
 
@@ -447,6 +498,14 @@ function finishLine(c,xl,xr,y,k,t){const pw=Math.max(2,.12*k),top=y-2.3*k,bh=.42
  for(const px of[xl,xr]){c.fillStyle='#e2402e';c.fillRect(px-pw/2,top,pw,y-top)}
  const n=16,cw=(xr-xl)/n;for(let i=0;i<n;i++)for(let j=0;j<2;j++){c.fillStyle=(i+j)%2?'#111':'#fff';c.fillRect(xl+i*cw,top+j*bh/2+Math.sin(t*3+i*.5)*k*.03,cw+.5,bh/2+.5)}
  c.fillStyle='#ffd23f';c.font=`${Math.max(10,Math.round(.36*k))}px 'Lilita One'`;c.textAlign='center';c.fillText('FINISH',(xl+xr)/2,top-.12*k);c.textAlign='left'}
+function puOrb(c,x,y,k,t,type){const r=.34*k,bob=Math.sin(t*4+x)*.06*k,cy=y-.55*k+bob,col={magnet:'#ff5fa2',shield:'#3ec8ff',board:'#ffb020'}[type];
+ c.fillStyle='rgba(30,60,110,.18)';ell(c,x,y,r*.9,r*.25);const g=c.createRadialGradient(x,cy,r*.2,x,cy,r*1.6);g.addColorStop(0,col+'aa');g.addColorStop(1,col+'00');c.fillStyle=g;circ(c,x,cy,r*1.6);
+ c.fillStyle='#fff';circ(c,x,cy,r);c.lineWidth=Math.max(1.5,r*.14);c.strokeStyle=col;c.beginPath();c.arc(x,cy,r,0,Math.PI*2);c.stroke();
+ c.save();c.translate(x,cy);c.rotate(Math.sin(t*2)*.2);c.lineCap='round';
+ if(type==='magnet'){c.lineWidth=r*.32;c.strokeStyle='#e0263a';c.beginPath();c.arc(0,-r*.05,r*.42,Math.PI,0);c.stroke();c.beginPath();c.moveTo(-r*.42,-r*.05);c.lineTo(-r*.42,r*.35);c.moveTo(r*.42,-r*.05);c.lineTo(r*.42,r*.35);c.stroke();c.strokeStyle='#cfd8e3';c.beginPath();c.moveTo(-r*.42,r*.22);c.lineTo(-r*.42,r*.38);c.moveTo(r*.42,r*.22);c.lineTo(r*.42,r*.38);c.stroke()}
+ else if(type==='shield'){c.fillStyle='#3ec8ff';c.beginPath();c.moveTo(0,-r*.55);c.lineTo(r*.45,-r*.35);c.quadraticCurveTo(r*.42,r*.3,0,r*.55);c.quadraticCurveTo(-r*.42,r*.3,-r*.45,-r*.35);c.closePath();c.fill();c.fillStyle='rgba(255,255,255,.6)';c.fillRect(-r*.08,-r*.4,r*.16,r*.7)}
+ else{c.rotate(-.5);c.fillStyle='#ffb020';rr(c,-r*.62,-r*.16,r*1.24,r*.32,r*.16);c.fill();c.fillStyle='#e0263a';c.fillRect(-r*.2,-r*.16,r*.12,r*.32);c.fillRect(r*.08,-r*.16,r*.12,r*.32);c.fillStyle='#ff6a1a';tri(c,-r*.62,-r*.1,-r*.95,0,-r*.62,r*.1)}
+ c.restore()}
 function rock(c,x,y,k){const w=.58*k,h=.62*k;c.fillStyle='rgba(30,60,110,.18)';ell(c,x,y,w*1.1,w*.25);
  c.fillStyle='#6f7d96';c.beginPath();c.moveTo(x-w,y);c.quadraticCurveTo(x-w*1.05,y-h*.8,x-w*.3,y-h);c.quadraticCurveTo(x+w*.4,y-h*1.15,x+w*.9,y-h*.5);c.quadraticCurveTo(x+w*1.1,y-h*.1,x+w,y);c.closePath();c.fill();
  c.fillStyle='#55627a';ell(c,x+w*.3,y-h*.25,w*.55,h*.22);c.fillStyle='#f4f8fd';ell(c,x-w*.1,y-h*.9,w*.55,h*.2)}
@@ -537,7 +596,7 @@ const bld={n:store.get('sm-built',0)>=3?3:0,anim:null};
 const STARS=Array.from({length:60},()=>({x:Math.random(),y:Math.random(),r:rnd(.5,1.6)}));
 const PS=Array.from({length:50},()=>({x:Math.random(),y:Math.random(),r:rnd(1,3),v:rnd(.03,.08)}));
 const TABS=[['body','Body'],['hat','Hat'],['face','Face'],['scarf','Scarf'],['skis','Skis'],['name','Name']];let tab='body';
-const chips=g=>`<div class="grp"><h3>${g.label}</h3><div class="row">${g.items.map(([v,l])=>{const pr=isOwned(g.key,v)?0:PRICE[g.key+':'+v];return`<button type="button" class="chip${pr?' lock':''}" data-k="${g.key}" data-v="${v}" aria-pressed="${o[g.key]==v}">${l}${pr?`<small>\u2744${pr}</small>`:''}</button>`}).join('')}</div></div>`;
+const chips=g=>`<div class="grp"><h3>${g.label}</h3><div class="row">${g.items.filter(([v])=>!(g.key==='hat'&&v==='antlers'&&!owned.includes('hat:antlers'))).map(([v,l])=>{const pr=isOwned(g.key,v)?0:PRICE[g.key+':'+v];return`<button type="button" class="chip${pr?' lock':''}" data-k="${g.key}" data-v="${v}" aria-pressed="${o[g.key]==v}">${l}${pr?`<small>\u2744${pr}</small>`:''}</button>`}).join('')}</div></div>`;
 const swatches=(k,l)=>`<div class="grp"><h3>${l}</h3><div class="row">${COLORS[k].map(col=>`<button type="button" class="sw${isOwned(k,col)?'':' lock'}" data-k="${k}" data-v="${col}" style="background:${SKICSS[col]||col}" aria-label="${l} ${NAMES[col]||'color'}" aria-pressed="${o[k]===col}"></button>`).join('')}</div></div>`;
 const G1=k=>OPTS.find(g=>g.key===k);
 function renderOpts(){
@@ -587,12 +646,13 @@ const ZONES=[
  {n:'Blizzard Peak',sky:['#4a5568','#7f8ea3','#c8d3df'],mt:['#a2afc0','#808ea4'],va:['#a8b4c4','#d6dee8'],moon:0,aur:0,lights:0,snow:2.4,fog:1,sun:0,cave:0,lava:0,candy:0,cl:.8,tint:'#dfe6ee',tA:.05,deco:'peak'},
  {n:'Volcano Pass',sky:['#140404','#5a1410','#ff6a3d'],mt:['#4a3a3a','#2e2424'],va:['#3a2a28','#8a6a60'],moon:0,aur:0,lights:0,snow:.3,fog:0,sun:0,cave:0,lava:1,candy:0,cl:.6,tint:'#6a5a54',tA:.42,deco:'lava'}];
 const ZLEN=800;
-const zoneAt=d=>Math.floor(Math.max(0,d)/ZLEN)%ZONES.length;
+let ZOFF=0;
+const zoneAt=d=>(Math.floor(Math.max(0,d)/ZLEN)+ZOFF)%ZONES.length;
 function pcol(c){if(Array.isArray(c))return c;if(c[0]==='#')return hexRgb(c);return c.match(/\d+/g).map(Number)}
 function hexRgb(h){const n=parseInt(h.slice(1),16);return[n>>16,n>>8&255,n&255]}
 function mixc(a,b,t){const A=pcol(a),B=pcol(b);return`rgb(${A.map((v,i)=>Math.round(v+(B[i]-v)*t)).join(',')})`}
 const lerp=(a,b,t)=>a+(b-a)*t;
-function zoneNow(){const d=G.dist,i=Math.floor(d/ZLEN),cur=ZONES[i%ZONES.length],prev=i?ZONES[(i-1)%ZONES.length]:cur,t=clamp((d-i*ZLEN)/160,0,1);
+function zoneNow(){const d=G.dist,i=Math.floor(d/ZLEN),cur=ZONES[(i+ZOFF)%ZONES.length],prev=i?ZONES[(i-1+ZOFF)%ZONES.length]:cur,t=clamp((d-i*ZLEN)/160,0,1);
  const col=(k,j)=>mixc(prev[k][j],cur[k][j],t),num=k=>lerp(prev[k],cur[k],t);
  const Z={sky:[0,1,2].map(j=>col('sky',j)),mt:[0,1].map(j=>col('mt',j)),va:[0,1].map(j=>col('va',j)),tint:mixc(prev.tint,cur.tint,t)};
  for(const k of['moon','aur','lights','snow','fog','sun','cave','lava','candy','cl','tA'])Z[k]=num(k);
@@ -631,13 +691,13 @@ function spawnRow(){
  else if(r<.29){add('ramp',lanes[0]*LW,Z);coinLine(lanes[0],Z+6,5,2.3)}
  else{const n=Math.random()<.25+.45*d?2:1;for(let i=0;i<n;i++){add(Math.random()<.55?'tree':'rock',lanes[i]*LW,Z);const ob=G.obs[G.obs.length-1],dz=ZONES[zoneAt(G.dist+ZF-PZ)].deco;if(ob.t==='tree')ob.sk=dz==='lake'?'birch':dz==='peak'||dz==='cave'?'crystal':dz==='candy'?'cane':dz==='lava'?'lrock':'pine'}
   const free=lanes[2],q=Math.random();
-  if(q<.045)add('cocoa',free*LW,Z,.55);else if(q<.1&&G.hp<3)add('ball',free*LW,Z,.4);else if(q<.6)coinLine(free,Z-2,4,.7)}
+  if(q<.045)add('cocoa',free*LW,Z,.55);else if(q<.08&&G.dist>150)add(['magnet','shield','board'][Math.floor(Math.random()*3)],free*LW,Z,.6);else if(q<.12&&G.hp<3)add('ball',free*LW,Z,.4);else if(q<.6)coinLine(free,Z-2,4,.7)}
  return G.speed*(.62-.2*d)+rnd(0,G.speed*.25);
 }
 let mode=store.get('sm-mode','endless');const RACE=1500,MEDAL=[75,84,95];
-function start(m){if(m)mode=m;store.set('sm-mode',mode);
- Object.assign(G,{mode,state:'play',dist:0,speed:mode==='race'?10:8,pen:0,trk:[],glints:Array.from({length:22},()=>({x:(Math.random()<.5?-1:1)*rnd(TH+.6,9),z:rnd(3,ZF*.8),p:rnd(0,6)})),banner:{n:ZONES[0].n,sub:mode==='race'?'Slalom Race':mode==='chase'?'Yeti Chase':'Zone 1 of '+ZONES.length,t:0},finSpawned:false,flakes:0,bonus:0,hp:3,time:0,curve:0,curveTarget:0,curveT:3,camX:0,mtn:0,boost:0,shake:0,nextRow:18,nextPole:0,nextSide:0,milestone:500,obs:[],dec:[],parts:[],catchT:0,shown:false,lastHp:-1,hill:.007,hillTarget:.007,gates:0,streak:0,sl:0,slLane:1,slMiss:0,nextSlalom:45,zone:0,lastChk:0,revived:false,adRevived:false,banked:0,runId:Date.now(),zp:null});
- endTrial();saveLook();renderOpts();
+function start(m){if(m)mode=m;store.set('sm-mode',mode);ZOFF=EVT==='xmas'&&mode!=='race'?5:0;
+ Object.assign(G,{mode,state:'play',dist:0,speed:mode==='race'?10:8,pen:0,trk:[],glints:Array.from({length:22},()=>({x:(Math.random()<.5?-1:1)*rnd(TH+.6,9),z:rnd(3,ZF*.8),p:rnd(0,6)})),banner:{n:ZONES[ZOFF].n,sub:EVT==='xmas'?'Christmas event!':EVT==='ny'?'New Year: double snowflakes!':mode==='race'?'Slalom Race':mode==='chase'?'Yeti Chase':'Zone 1',t:0},mag:0,shield:0,board:0,finSpawned:false,flakes:0,bonus:0,hp:3,time:0,curve:0,curveTarget:0,curveT:3,camX:0,mtn:0,boost:0,shake:0,nextRow:18,nextPole:0,nextSide:0,milestone:500,obs:[],dec:[],parts:[],catchT:0,shown:false,lastHp:-1,hill:.007,hillTarget:.007,gates:0,streak:0,sl:0,slLane:1,slMiss:0,nextSlalom:45,zone:ZOFF,lastChk:0,revived:false,adRevived:false,banked:0,runId:Date.now(),zp:null});
+ endTrial();saveLook();renderOpts();if(EVT)award('xmas');
  G.p={lane:0,x:0,y:0,vy:0,duck:0,inv:0,lean:0,wob:0};
  for(let z=PZ;z<ZF;z+=2.4)sideDecor(z);
  for(let z=PZ;z<ZF;z+=6)for(const sd of[-1,1])G.dec.push({t:'pole',x:sd*(TH+.3),z,c:Math.round(z/6)%2});
@@ -655,7 +715,8 @@ function score(){return Math.floor(G.dist)+G.flakes*10+G.bonus}
 function burst(x,y,n,col){for(let i=0;i<n;i++)G.parts.push({x,y,vx:rnd(-260,260),vy:rnd(-320,-40),l:rnd(.4,.8),r:rnd(2,5),c:col||'#fff'})}
 function crash(ob){const P=G.p;ob.hit=1;ob.hitT=G.time;ob.dir=ob.x>=P.x?1:-1;
  const [sx,sy]=proj(P.x,.8,PZ);
- if(P.inv>0){if(G.boost>0){G.bonus+=25;burst(sx,sy,14,'#cfe9ff');sfx.land()}return}
+ if(P.inv>0){if(G.boost>0||G.board>0){G.bonus+=25;burst(sx,sy,14,'#cfe9ff');sfx.land()}return}
+ if(G.shield>0){G.shield=0;P.inv=1.2;burst(sx,sy,26,'#a8ecff');sfx.land();vib(40);toast('Shield saved you!');return}
  if(G.mode==='race'){P.inv=1.4;P.wob=.6;G.speed*=.55;G.shake=.35;burst(sx,sy,22);sfx.crash();vib(70);G.pen+=3;toast('Crash! +3 s');return}
  G.hp--;P.inv=1.4;P.wob=.6;G.speed*=.55;G.shake=.35;burst(sx,sy,22);sfx.crash();
  if(Y.on&&Y.phase!=='lunge'){G.speed*=.85;Y.gap=Math.max(0,Y.gap-7)}
@@ -668,12 +729,15 @@ function collide(ob){
   case 'gate':{
    if(Math.abs(ob.x-P.x)<.95){G.gates++;G.streak++;chal('gates',1);if(Y.on&&Y.phase!=='lunge')Y.gap=Math.min(YMAX,Y.gap+1.5);const add=20+10*Math.min(G.streak,10);G.bonus+=add;sfx.coin();
     const [gx,gy]=proj(ob.x,1,PZ);burst(gx,gy,10,ob.c?'#ff8a7a':'#8ec2ff');
-    if(G.streak%5===0)toast(`Slalom streak x${G.streak}!`)}
+    if(G.streak%5===0)toast(`Slalom streak x${G.streak}!`);if(G.streak>=20)award('streak20')}
    else{G.streak=0;G.slMiss++;sfx.move();if(G.mode==='race'){G.pen+=2;toast('Missed a gate! +2 s')}else toast('Missed a gate')}
-   if(ob.last&&!G.slMiss){G.bonus+=100;chal('perfect',1);setTimeout(()=>toast('Perfect slalom! +100'),500)}
+   if(ob.last&&!G.slMiss){G.bonus+=100;chal('perfect',1);award('perfect');setTimeout(()=>toast('Perfect slalom! +100'),500)}
    ob.gone=1;break}
-  case 'flake':if(same&&Math.abs(P.y+.7-ob.y)<1.1){ob.gone=1;const fv=G.mode==='chase'?2:1;G.flakes+=fv;chal('flakes',fv);sfx.coin()}break;
+  case 'flake':if(same&&Math.abs(P.y+.7-ob.y)<1.1){ob.gone=1;const fv=(G.mode==='chase'?2:1)*(EVT==='ny'?2:1);G.flakes+=fv;chal('flakes',fv);sfx.coin()}break;
   case 'cocoa':if(same&&P.y<1.6){ob.gone=1;G.boost=4;P.inv=Math.max(P.inv,4);if(Y.on)Y.gap=Math.min(YMAX,Y.gap+8);toast('Hot cocoa! Speed boost');sfx.power();chal('cocoa',1)}break;
+  case 'magnet':case 'shield':case 'board':if(same&&P.y<1.6){ob.gone=1;sfx.power();vib(30);
+   if(ob.t==='magnet'){G.mag=8;toast('Snowflake magnet!')}else if(ob.t==='shield'){G.shield=1;toast('Shield up!')}else{G.board=5;P.inv=Math.max(P.inv,5);toast('Rocket board!');if(Y.on)Y.gap=Math.min(YMAX,Y.gap+6)}
+   if(!stats.pu.includes(ob.t)){stats.pu.push(ob.t);saveStats();if(stats.pu.length>=3)award('powerup')}}break;
   case 'ball':if(same&&P.y<1.6){ob.gone=1;G.hp=Math.min(3,G.hp+1);toast('Extra snow!');sfx.power()}break;
   case 'ramp':if(same&&P.y<.3){P.vy=11;P.duck=0;G.bonus+=50;toast('Big air! +50');sfx.jump();chal('ramps',1)}break;
   case 'tree':if(same)crash(ob);break;
@@ -693,21 +757,21 @@ function end(kind){
 function showOver(){
  const L=(a,b,c2,d2)=>{$('#ld').textContent=a;$('#lf').textContent=b;$('#ls').textContent=c2;$('#lb').textContent=d2};
  if(G.mode==='race'){const t=G.final,pb=store.get('sm-race-best',0),nb=!pb||t<pb;if(nb)store.set('sm-race-best',t);const m=t<=MEDAL[0]?0:t<=MEDAL[1]?1:t<=MEDAL[2]?2:-1,bonus=[60,35,20][m]||0;
-  const got=G.flakes-G.banked+bonus;G.banked=G.flakes;addFlakes(got);if(m===0)chal('perfect',0);
+  const got=G.flakes-G.banked+bonus;G.banked=G.flakes;addFlakes(got);award('first_run');if(m===0)award('gold');
   $('#ot').textContent=m>=0?`${['Gold','Silver','Bronze'][m]} medal!`:'Race finished!';
   $('#os').textContent=`${o.name} finished in ${t.toFixed(1)} seconds`+(G.pen?` (including ${G.pen} s of penalties)`:'')+'. '+(m===0?'Amazing skiing!':m>0?`Beat ${MEDAL[m-1]} s for ${['gold','silver'][m-1]}.`:`Beat ${MEDAL[2]} s for bronze.`);
   L('seconds','gates','penalty','best time');$('#sd').textContent=t.toFixed(1);$('#sf').textContent=G.gates;$('#ss').textContent='+'+G.pen+' s';$('#sb').textContent=(nb?t:pb).toFixed(1);
   $('#earn').textContent=`+${got} snowflakes`+(bonus?` (medal bonus ${bonus})`:'')+(nb&&pb?' · New best time!':'');$('#rev').hidden=true;
   const D=daily();$('#odaily').textContent=`Daily challenges: ${D.list.filter(x=>x.done).length} of 3 done`;
   document.body.classList.remove('playing');$('#over').hidden=false;$('#hud').hidden=true;$('#again').focus();return}
- L('meters','gates','score','best');
+ L('meters','gates','score','best');award('first_run');
  const sc=score(),bk=G.mode==='chase'?'sm-chase-best':'sm-best',best=G.mode==='chase'?Math.max(Math.floor(G.dist),store.get(bk,0)):Math.max(sc,store.get(bk,0));store.set(bk,best);
  const got=G.flakes-G.banked;G.banked=G.flakes;addFlakes(got);
  const top=store.get('sm-top',[]).filter(r=>r.id!==G.runId);if(G.mode==='endless')top.push({id:G.runId,s:sc,d:Math.floor(G.dist),n:o.name,t:new Date().toLocaleDateString()});top.sort((a,b)=>b.s-a.s);const rank=top.findIndex(r=>r.id===G.runId)+1;store.set('sm-top',top.slice(0,10));
  if(G.mode==='endless')try{window.SR_GAMES&&SR_GAMES.submit(sc)}catch(e){}
  $('#earn').textContent=`+${got} snowflakes to spend on gear (you have ${wallet.toLocaleString()})`+(rank===1&&top.length>1?' · New record!':rank&&rank<=10?` · #${rank} on your records`:'');
  const D=daily();$('#odaily').textContent=`Daily challenges: ${D.list.filter(x=>x.done).length} of 3 done`;
- const ad=!!(window.SR_ADS&&SR_ADS.ready()),cost=revCost();$('#revc').textContent=cost;
+ const ad=noAds()||!!(window.SR_ADS&&SR_ADS.ready()),cost=revCost();$('#revc').textContent=cost;$('#revad').innerHTML=noAds()?'Free second chance':'&#9654; Watch a video';
  $('#rev').hidden=G.revived||(!ad&&wallet<cost);$('#revad').hidden=!ad;$('#revfl').hidden=wallet<cost;
  $('#ot').textContent=G.kind==='yeti'?`The yeti got ${o.name}!`:`${o.name} wiped out!`;
  $('#os').textContent=G.mode==='chase'?`He lasted ${Math.floor(G.dist).toLocaleString()} m with the yeti on his tail.`+(Math.floor(G.dist)>=best&&best>0?' New Yeti Chase record!':` Your best is ${best.toLocaleString()} m.`):G.kind==='yeti'?'Three bites and he was gone. Ski faster and dodge cleaner next time.':'Three crashes and he’s a pile of snow. Shake it off and try again.';
@@ -730,15 +794,15 @@ const CH={dist:{v:[800,1200,1600,2200],r:[50,75,100,150],t:n=>`Ski ${n.toLocaleS
  ramps:{v:[3,5,8],r:[50,75,100],t:n=>`Hit ${n} ramps`},
  cocoa:{v:[1,2,3],r:[50,75,100],t:n=>n>1?`Drink ${n} hot cocoas`:'Drink a hot cocoa'},
  perfect:{v:[1,2],r:[75,120],t:n=>n>1?`Finish ${n} perfect slaloms`:'Finish a perfect slalom'},
- zone:{v:[1,2,3,4],r:[60,90,120,160],t:n=>`Reach ${ZONES[n].n}`}};
+ zone:{v:[1,2,3,4],r:[60,90,120,160],t:n=>`Ski into zone ${n+1} in one run`}};
 function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function daily(){let D=store.get('sm-daily',null);const day=today();if(D&&D.d===day)return D;
  let seed=0;for(const ch of day)seed=(seed*31+ch.charCodeAt(0))>>>0;const rng=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
  const keys=Object.keys(CH),list=[];while(list.length<3){const k=keys[Math.floor(rng()*keys.length)];if(list.some(x=>x.k===k))continue;const i=Math.floor(rng()*CH[k].v.length);list.push({k,n:CH[k].v[i],r:CH[k].r[i],p:0,done:false})}
  D={d:day,list,bonus:false};store.set('sm-daily',D);return D}
 function finishCh(D,x){x.done=true;addFlakes(x.r);setTimeout(()=>{toast(`Challenge done! +${x.r} snowflakes`);sfx.done()},700);
- if(!D.bonus&&D.list.every(y=>y.done)){D.bonus=true;addFlakes(150);setTimeout(()=>toast('All 3 daily challenges! +150 bonus'),2600)}}
-function chal(k,n){const D=daily();let ch=false;for(const x of D.list)if(x.k===k&&!x.done){x.p+=n;ch=true;if(x.k==='zone'?G.zone>=x.n:x.p>=x.n){x.p=x.n;finishCh(D,x)}}if(ch){store.set('sm-daily',D);updPills()}}
+ if(!D.bonus&&D.list.every(y=>y.done)){D.bonus=true;addFlakes(150);award('daily');setTimeout(()=>toast('All 3 daily challenges! +150 bonus'),2600)}}
+function chal(k,n){const D=daily();let ch=false;for(const x of D.list)if(x.k===k&&!x.done){x.p+=n;ch=true;if(x.k==='zone'?Math.floor(G.dist/ZLEN)>=x.n:x.p>=x.n){x.p=x.n;finishCh(D,x)}}if(ch){store.set('sm-daily',D);updPills()}}
 function chalMax(k,v){const D=daily();let ch=false;for(const x of D.list)if(x.k===k&&!x.done&&v>x.p){x.p=Math.floor(v);ch=true;if(x.p>=x.n){x.p=x.n;finishCh(D,x)}}if(ch)store.set('sm-daily',D)}
 function updPills(){const D=daily();$('#dv').textContent=D.list.filter(x=>x.done).length+'/3';$('#wv').textContent=wallet.toLocaleString()}
 function showDaily(){const D=daily();$('#dlist').innerHTML=D.list.map(x=>{const pr=x.k==='zone'?(x.done?1:0):x.p/x.n;return`<div class="${x.done?'ok':''}">${CH[x.k].t(x.n)}<small>${x.done?'Done!':'+'+x.r+' \u2744'}</small><i><u style="width:${Math.round(pr*100)}%"></u></i></div>`}).join('');
@@ -747,8 +811,8 @@ function showRecords(){const top=store.get('sm-top',[]),rb=store.get('sm-race-be
  $('#pgb').hidden=!window.SR_GAMES;$('#records').hidden=false;$('#rclose').focus()}
 function update(dt){
  const P=G.p;G.time+=dt;
- if(G.boost>0)G.boost-=dt;
- const target=(G.mode==='race'?Math.min(30,13+G.dist/70):Math.min(34,10+G.dist/140))*(G.boost>0?1.35:1);
+ if(G.boost>0)G.boost-=dt;if(G.mag>0)G.mag-=dt;if(G.board>0)G.board-=dt;
+ const target=(G.mode==='race'?Math.min(30,13+G.dist/70):Math.min(34,10+G.dist/140))*(G.boost>0?1.35:1)*(G.board>0?1.5:1);
  if(G.mode==='race'&&G.dist>=RACE){finishRace();return}
  G.speed+=(target-G.speed)*Math.min(1,dt*(G.speed<target?.7:2));
  const ds=G.speed*dt;G.dist+=ds;
@@ -764,6 +828,7 @@ function update(dt){
  G.nextSide-=ds;if(G.nextSide<=0){sideDecor(ZF+1);G.nextSide=rnd(1.6,3.4)}
  G.nextPole-=ds;if(G.nextPole<=0){for(const sd of[-1,1])G.dec.push({t:'pole',x:sd*(TH+.3),z:ZF+1,c:Math.floor(G.dist/6)%2});G.nextPole=6}
  for(const ob of G.obs){const pz=ob.z;ob.z-=ds;if(!ob.hit&&!ob.gone&&pz>PZ&&ob.z<=PZ){collide(ob);if(G.state!=='play')return}}
+ if(G.mag>0)for(const ob of G.obs)if(ob.t==='flake'&&!ob.gone&&ob.z<PZ+16&&ob.z>PZ-.5){const u=Math.min(1,dt*7);ob.x+=(P.x-ob.x)*u;ob.y+=(P.y+.7-ob.y)*u}
  G.obs=G.obs.filter(ob=>ob.z>2&&!ob.gone);
  for(const d of G.dec)d.z-=ds;G.dec=G.dec.filter(d=>d.z>2);
  const wind=G.zp?G.zp.fog*7:0;for(const s of G.snow){s.z-=ds;s.y-=dt*1.2;s.x-=wind*dt;if(s.x<-12)s.x+=22;if(s.z<1.5||s.y<0){s.z=rnd(ZF*.5,ZF);s.x=rnd(-10,10);s.y=rnd(1,7)}}
@@ -777,15 +842,15 @@ function update(dt){
  if(G.zp&&G.zp.candy>.5&&Math.random()<dt*4){const[sx,sy]=proj(rnd(-6,6),rnd(3,6),rnd(10,30));G.parts.push({x:sx,y:sy,vx:rnd(-30,30),vy:rnd(20,60),l:1.2,r:rnd(1.5,3),c:`hsl(${Math.floor(rnd(0,6))*60},90%,65%)`,g:10})}
  for(const q of G.parts){q.x+=q.vx*dt;q.y+=q.vy*dt;q.vy+=(q.g!=null?q.g:600)*dt;q.l-=dt}G.parts=G.parts.filter(q=>q.l>0);
  if(G.banner)G.banner.t+=dt;
- const zi=zoneAt(G.dist);if(zi!==G.zone){G.zone=zi;if(G.dist>50){G.banner={n:ZONES[zi].n,sub:`Zone ${zi+1} of ${ZONES.length}`,t:0};sfx.power();chal('zone',1)}}
+ const zi=zoneAt(G.dist);if(zi!==G.zone){G.zone=zi;if(G.dist>50){G.banner={n:ZONES[zi].n,sub:`Zone ${Math.floor(G.dist/ZLEN)+1}`,t:0};sfx.power();chal('zone',1);if(ZONES[zi].deco==='cave')award('caverns');if(ZONES[zi].deco==='lava')award('volcano')}}
  sfx.music.mode(Y.on?'tense':'calm');
- if(G.dist-G.lastChk>20){G.lastChk=G.dist;chalMax('dist',G.dist)}
+ if(G.dist-G.lastChk>20){G.lastChk=G.dist;chalMax('dist',G.dist);if(G.dist>=1000)award('m1000');if(G.dist>=3000)award('m3000');if(G.mode==='chase'&&G.dist>=2000)award('chase2000')}
  if(!Y.on){if(G.dist>=Y.next){Object.assign(Y,{on:true,gap:22,full:0,phase:'chase',t:0});sfx.roar();toast('YETI! Ski clean to escape!');$('#ym').hidden=false}}
  else{
   const ys=Math.min(34,10+G.dist/140)*(G.mode==='chase'?.9+Math.min(.07,G.dist/50000):.9);
   const YM=G.mode==='chase'?30:YMAX; // a little slower than you at full speed: clean skiing pulls away, crashes let him catch up
   if(Y.phase!=='lunge')Y.gap=clamp(Y.gap+(G.speed-ys)*dt,0,YM);
-  if(G.mode!=='chase'&&Y.gap>=YMAX){Y.full+=dt;if(Y.full>2.5){Y.on=false;Y.phase='';Y.next=G.dist+rnd(700,1400);G.bonus+=200;toast('You escaped the yeti! +200');$('#ym').hidden=true;chal('escape',1)}}else Y.full=0;
+  if(G.mode!=='chase'&&Y.gap>=YMAX){Y.full+=dt;if(Y.full>2.5){Y.on=false;Y.phase='';Y.next=G.dist+rnd(700,1400);G.bonus+=200;toast('You escaped the yeti! +200');$('#ym').hidden=true;chal('escape',1);award('escape');stats.esc=(stats.esc||0)+1;saveStats();if(stats.esc>=10)award('escape10')}}else Y.full=0;
   if(Y.phase==='chase'&&Y.gap<6){Y.phase='beside';Y.t=0;Y.side=G.p.x>.1?-1:G.p.x<-.1?1:(Math.random()<.5?-1:1);sfx.roar();toast("He's right beside you! Don't crash!")}
   else if(Y.phase==='beside'){Y.t+=dt;if(Math.abs(G.p.x+Y.side*LW*1.1)>TH+.3)Y.side*=-1;if(Math.random()<dt*1.2)sfx.growl();
    if(Y.gap>9.5){Y.phase='chase';toast('Phew! You pulled away')}
@@ -801,6 +866,8 @@ const CLOUDS=Array.from({length:9},(_,i)=>({x:Math.random(),y:Math.random()*.55+
 function clouds(c,Zp){if(Zp.cl<.02)return;const col=pcol(Zp.lava>.3?'#2a1a1a':Zp.sun>.3?'#ffd2b0':'#ffffff');
  for(const cl of CLOUDS){cl.x-=cl.v*.016*(G.state==='play'?1.6:1);if(cl.x<-.3)cl.x=1.3;const x=cl.x*W,y=cl.y*hy*.75,r=Math.min(W,H)*.07*cl.s;
   c.fillStyle=`rgba(${col.join(',')},${.22*Zp.cl})`;for(let i=0;i<5;i++)ell(c,x+(i-2)*r*.6,y+Math.abs(i-2)*r*.12,r*(1-Math.abs(i-2)*.18),r*.42*(1-Math.abs(i-2)*.12))}}
+function fireworks(c){c.save();c.globalCompositeOperation='lighter';for(let i=0;i<6;i++){const u=G.time*.5+i*.17,ph=u%1,id=Math.floor(u)*7+i,x=W*(.12+.76*hash(id,81)),y=hy*(.12+.38*hash(id,82)),R2=Math.min(W,H)*(.13+.1*hash(id,83)),hue=Math.floor(hash(id,84)*360);
+ if(ph<.15){c.fillStyle=`hsla(${hue},90%,70%,.9)`;circ(c,x,y+(1-ph/.15)*hy*.5,2);continue}const q=(ph-.15)/.85,a=1-q;for(let j=0;j<22;j++){const an=j/22*Math.PI*2;for(const f2 of[1,.7]){const rr2=R2*Math.sqrt(q)*f2;c.fillStyle=`hsla(${hue+j*4},95%,${f2<1?80:62}%,${a})`;circ(c,x+Math.cos(an)*rr2,y+Math.sin(an)*rr2+q*q*R2*.4,Math.max(1.2,3.6*a*f2))}}}c.restore()}
 function sunGlow(c,a){const x=W*.3-G.mtn*.04%W,y=hy*.6,r=Math.min(W,H)*.09,g=c.createRadialGradient(x,y,r*.4,x,y,r*5);g.addColorStop(0,`rgba(255,225,150,${.65*a})`);g.addColorStop(1,'rgba(255,150,90,0)');c.fillStyle=g;c.fillRect(0,0,W,hy+2);
  c.globalAlpha=a;const sg=c.createLinearGradient(0,y-r,0,y+r);sg.addColorStop(0,'#fff3c4');sg.addColorStop(1,'#ff9a52');c.fillStyle=sg;circ(c,x,y,r);c.globalAlpha=1}
 function caveTop(c,a){c.save();c.globalAlpha=a;const band=hy*.1,g=c.createLinearGradient(0,0,0,hy*.6);g.addColorStop(0,'#04050d');g.addColorStop(1,'#1a2550');c.fillStyle=g;c.fillRect(0,0,W,band);
@@ -846,9 +913,10 @@ function drawPlayer(c){
  const P=G.p,[sx,sy,k]=proj(P.x,0,PZ),[,py]=proj(P.x,P.y,PZ),s=k*.42;
  c.fillStyle='rgba(30,60,110,.25)';ell(c,sx,sy,k*.55/(1+P.y*.4),k*.13/(1+P.y*.4));
  if(G.boost>0){c.fillStyle='rgba(255,170,60,.25)';ell(c,sx,py-s*2,s*2.2,s*2.6)}
- if(P.inv>0&&G.boost<=0&&Math.floor(G.time*14)%2)return;
+ if(P.inv>0&&G.boost<=0&&!(G.board>0)&&Math.floor(G.time*14)%2)return;
  c.save();c.translate(sx,py);c.rotate(P.lean+(P.wob>0?Math.sin(G.time*40)*.25:0)+(P.y>0?Math.sin(G.time*6)*.08:0));c.scale(1,P.duck>0?.6:1);
- skis(c,0,0,s);snowman(c,0,0,s,true,G.time,false);c.restore();
+ if(G.board>0){c.fillStyle='#ffb020';rr(c,-s*.75,-s*.05,s*1.5,s*.3,s*.15);c.fill();c.fillStyle='#e0263a';c.fillRect(-s*.2,-s*.05,s*.12,s*.3);c.fillRect(s*.08,-s*.05,s*.12,s*.3);if(Math.random()<.8)G.parts.push({x:sx+rnd(-s*.6,s*.6),y:py+s*.2,vx:rnd(-40,40),vy:rnd(80,200),l:.35,r:rnd(2,5),c:Math.random()<.5?'#ff7a1a':'#ffd23f',g:-50})}else skis(c,0,0,s);snowman(c,0,0,s,true,G.time,false);c.restore();
+ if(G.shield>0){const r=s*2.6,g2=c.createRadialGradient(sx,py-s*1.6,r*.6,sx,py-s*1.6,r);g2.addColorStop(0,'rgba(120,220,255,0)');g2.addColorStop(.85,`rgba(120,220,255,${.18+.08*Math.sin(G.time*6)})`);g2.addColorStop(1,'rgba(200,245,255,.55)');c.fillStyle=g2;circ(c,sx,py-s*1.6,r)}
 }
 function drawObj(c,it){
  if(it.t==='player')return drawPlayer(c);
@@ -881,6 +949,7 @@ function drawObj(c,it){
   case 'yeti':{c.fillStyle='rgba(30,60,110,.25)';ell(c,x,y,k*.8,k*.16);yeti(c,x,y,k*.62,G.time,false,Y.phase==='lunge'?1:.45+.35*Math.abs(Math.sin(G.time*5)));if(Math.random()<.5)G.parts.push({x:x+rnd(-k*.5,k*.5),y,vx:rnd(-80,80),vy:rnd(-160,-40),l:.4,r:rnd(2,4),c:'#fff'});break}
   case 'flake':flake(c,x,y,k,G.time);break;
   case 'cocoa':cocoa(c,x,y,k,G.time);break;
+  case 'magnet':case 'shield':case 'board':puOrb(c,x,y,k,G.time,it.t);break;
   case 'ball':ball(c,x,y-.05*k,.32*k);c.fillStyle='#ffe14d';circ(c,x+.2*k,y-.3*k,.05*k+Math.abs(Math.sin(G.time*6))*.04*k);break;
   case 'log':case 'arch':{const[xl]=proj(-TH,oy,it.z),[xr]=proj(TH,oy,it.z);it.t==='log'?log(c,xl,xr,y,k):arch(c,xl,xr,y,k);break}
  }
@@ -892,6 +961,7 @@ function render(){
  const Zp=G.zp=zoneNow();
  const g=c.createLinearGradient(0,0,0,hy);g.addColorStop(0,Zp.sky[0]);g.addColorStop(.6,Zp.sky[1]);g.addColorStop(1,Zp.sky[2]);c.fillStyle=g;c.fillRect(-20,-20,W+40,hy+22);
  c.fillStyle=`rgba(255,255,255,${.75*(1-Zp.fog)*(1-Zp.sun*.8)*(1-Zp.lava*.6)})`;for(const st of STARS)circ(c,st.x*W,st.y*hy*.55,st.r);
+ if(EVT==='ny')fireworks(c);
  if(Zp.sun>.01)sunGlow(c,Zp.sun);
  clouds(c,Zp);
  if(Zp.aur>.01)aurora(c,Zp.aur);
@@ -907,7 +977,7 @@ function render(){
  if(G.state==='play'){const sp=clamp((G.speed-17)/15,0,1)+(G.boost>0?.5:0);if(sp>.02){c.strokeStyle=`rgba(255,255,255,${.22*sp})`;c.lineWidth=1.5;c.beginPath();for(let i=0;i<10;i++){const a=Math.random()*Math.PI*2,r1=Math.min(W,H)*rnd(.42,.6),r2=r1+rnd(30,90)*sp;const vx=W/2,vy=hy*1.15;c.moveTo(vx+Math.cos(a)*r1,vy+Math.sin(a)*r1*.8);c.lineTo(vx+Math.cos(a)*r2,vy+Math.sin(a)*r2*.8)}c.stroke()}}
  for(const gl of G.glints||[]){const[x,y,k]=proj(gl.x,.02,gl.z);if(y>H||gl.z<2)continue;const a=Math.max(0,Math.sin(G.time*4+gl.p))**6;if(a<.05)continue;const r=Math.max(1.5,k*.06)*a;c.fillStyle=`rgba(255,255,255,${a})`;c.beginPath();c.moveTo(x,y-r*2);c.lineTo(x+r*.4,y);c.lineTo(x,y+r*2);c.lineTo(x-r*.4,y);c.closePath();c.fill();c.beginPath();c.moveTo(x-r*2,y);c.lineTo(x,y+r*.4);c.lineTo(x+r*2,y);c.lineTo(x,y-r*.4);c.closePath();c.fill()}
  const vgn=c.createRadialGradient(W/2,H*.55,Math.min(W,H)*.35,W/2,H*.55,Math.max(W,H)*.8);vgn.addColorStop(0,'rgba(5,15,35,0)');vgn.addColorStop(1,`rgba(5,15,35,${.32+Zp.cave*.25})`);c.fillStyle=vgn;c.fillRect(0,0,W,H);
- if(G.banner&&G.banner.t<2.6){const t=G.banner.t,a=t<.35?t/.35:t>2.1?(2.6-t)/.5:1,sc=1+.15*(1-Math.min(1,t/.35));c.save();c.globalAlpha=a;c.translate(W/2,H*.2);c.scale(sc,sc);c.textAlign='center';
+ if(G.banner&&G.banner.t<2.6){const t=G.banner.t,a=t<.35?t/.35:t>2.1?(2.6-t)/.5:1,sc=1+.15*(1-Math.min(1,t/.35));c.save();c.globalAlpha=a;c.translate(W/2,H*.25);c.scale(sc,sc);c.textAlign='center';
   const fs=Math.min(W*.09,H*.075);c.font=`${Math.round(fs*.38)}px Nunito`;c.fillStyle='rgba(255,255,255,.85)';c.fillText(G.banner.sub,0,-fs*.75);
   c.font=`${Math.round(fs)}px 'Lilita One'`;c.lineWidth=fs*.14;c.strokeStyle='rgba(13,42,74,.85)';c.strokeText(G.banner.n,0,fs*.3);c.fillStyle='#fff';c.fillText(G.banner.n,0,fs*.3);c.restore()}
  if(G.boost>0){c.strokeStyle='rgba(255,255,255,.5)';c.lineWidth=2;c.beginPath();for(let i=0;i<14;i++){const a=(i/14)*Math.PI*2+G.time,r1=Math.min(W,H)*.45,r2=r1+40;c.moveTo(W/2+Math.cos(a)*r1,hy+Math.sin(a)*r1);c.lineTo(W/2+Math.cos(a)*r2,hy+Math.sin(a)*r2)}c.stroke()}
@@ -925,6 +995,7 @@ function render(){
    yeti(c,x,b,s,G.time,false,.45+.35*Math.abs(Math.sin(G.time*5)))}
 }
 function hud(){
+ const pw=(G.mag>0?`<span class="mg">Magnet ${Math.ceil(G.mag)}s</span>`:'')+(G.shield>0?'<span class="sh">Shield</span>':'')+(G.board>0?`<span class="bd">Rocket ${Math.ceil(G.board)}s</span>`:'');if(pw!==G.pwh){G.pwh=pw;$('#pw').innerHTML=pw}
  if(G.mode==='race'){$('#hd').textContent=(G.time+G.pen).toFixed(1)+' s';$('#hf').textContent=`${Math.max(0,Math.ceil(RACE-G.dist))} m to go · ${G.gates} gates`+(G.pen?` · +${G.pen} s`:'')}
  else{$('#hd').textContent=Math.floor(G.dist)+' m';$('#hf').textContent=G.mode==='chase'?`${G.flakes} flakes (2x) · ${score()} pts`:`${G.gates} gates · ${G.flakes} flakes · ${score()} pts`}
  if(G.mode==='race'){if(G.lastHp!==-9){G.lastHp=-9;$('#hpips').innerHTML=''}}else if(G.lastHp!==G.hp){G.lastHp=G.hp;$('#hpips').innerHTML=[0,1,2].map(i=>`<i class="${i<G.hp?'':'off'}"></i>`).join('')}
@@ -961,15 +1032,32 @@ addEventListener('contextmenu',e=>{if(e.target===cv)e.preventDefault()});
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;endTrial();renderOpts();sfx.tick();if(tab==='name')$('#nm').focus()});
 $('#opts').addEventListener('input',e=>{if(e.target.id==='nm'){o.name=e.target.value.trim()||'Flurry';saveLook()}});
 $('#opts').addEventListener('click',e=>{
- if(e.target.id==='buyb'&&trial){const key=trial.k+':'+o[trial.k],pr=PRICE[key];if(wallet<pr)return;addFlakes(-pr);owned.push(key);store.set('sm-owned',owned);trial=null;saveLook();sfx.done();renderOpts();return}
+ if(e.target.id==='buyb'&&trial){const key=trial.k+':'+o[trial.k],pr=PRICE[key];if(wallet<pr)return;addFlakes(-pr);owned.push(key);store.set('sm-owned',owned);trial=null;saveLook();sfx.done();award('shop');if(OPTS.find(g=>g.key==='hat').items.every(([v])=>isOwned('hat',v)||v==='antlers'))award('allhats');renderOpts();return}
  const b=e.target.closest('[data-k]');if(!b)return;let v=b.dataset.v;const k=b.dataset.k;if(k==='buttons')v=+v;
  if(isOwned(k,v)){endTrial();o[k]=v;saveLook()}else{if(trial&&trial.k!==k)endTrial();if(!trial)trial={k,prev:o[k]};o[k]=v}
  renderOpts();sfx.tick()});
+function showAwards(){$('#alist').innerHTML=ACH.map(([id,n,d])=>{const ok=achs.includes(id);return`<div class="${ok?'ok':''}"><i>${ok?'&#9733;':'?'}</i><p style="margin:0"><b>${n}</b><span>${d}</span></p></div>`}).join('');
+ $('#aws').textContent=`${achs.length} of ${ACH.length} earned. Each award gives 25 snowflakes.`;$('#pga').hidden=!(window.SR_GAMES&&SR_GAMES.showAch);$('#awards').hidden=false;$('#aclose').focus()}
+$('#awb').addEventListener('click',showAwards);$('#aclose').addEventListener('click',()=>{$('#awards').hidden=true});$('#pga').addEventListener('click',()=>{try{SR_GAMES.showAch()}catch(e){}});
+function updNoAd(){$('#noadb').hidden=!(window.SR_IAP&&!noAds());if(window.SR_IAP&&SR_IAP.price)$('#nbuy').textContent=`Remove ads · ${SR_IAP.price}`}
+$('#noadb').addEventListener('click',()=>{updNoAd();$('#noads').hidden=false;$('#nbuy').focus()});$('#nclose').addEventListener('click',()=>{$('#noads').hidden=true});
+$('#nbuy').addEventListener('click',async()=>{const b=$('#nbuy');b.disabled=true;let ok=false;try{ok=await SR_IAP.buy()}catch(e){}b.disabled=false;if(ok){store.set('sm-noads',true);$('#noads').hidden=true;toast('Ads removed. Thank you!');sfx.done()}else toast('Purchase not completed');updNoAd()});
+$('#nrest').addEventListener('click',async()=>{let ok=false;try{ok=await SR_IAP.restore()}catch(e){}if(ok){store.set('sm-noads',true);$('#noads').hidden=true;toast('Purchase restored!')}else toast('No purchase found');updNoAd()});
+addEventListener('sr-iap',updNoAd);
+function loginGift(){const day=today(),L2=store.get('sm-login',{last:'',streak:0});if(L2.last===day)return false;
+ const y=new Date();y.setDate(y.getDate()-1);const yd=y.getFullYear()+'-'+String(y.getMonth()+1).padStart(2,'0')+'-'+String(y.getDate()).padStart(2,'0');
+ const st=L2.last===yd?L2.streak%7+1:1,REW=[20,30,40,50,60,80,200],r=REW[st-1];store.set('sm-login',{last:day,streak:st});addFlakes(r);
+ $('#gt').textContent=st>1?`Day ${st} in a row!`:'Daily gift!';$('#gs').textContent=`Here are ${r} snowflakes. Come back tomorrow for more. Day 7 gives 200!`;
+ $('#gdays').innerHTML=REW.map((v,i)=>`<div class="${i<st?'on':''}"><b>${v}</b>Day ${i+1}</div>`).join('');
+ let x='';if(EVT==='xmas'&&!owned.includes('hat:antlers')){owned.push('hat:antlers');store.set('sm-owned',owned);x='Christmas gift: reindeer antlers! Find them in the Hat tab. Your runs start in Candy Cane Lane this week.'}
+ else if(EVT==='ny')x='Happy New Year! Snowflakes count double today, and there are fireworks on the slopes.';
+ $('#gx').textContent=x;$('#gift').hidden=false;$('#gclose').focus();return true}
+$('#gclose').addEventListener('click',()=>{$('#gift').hidden=true;renderOpts()});
 $('#dailyb').addEventListener('click',showDaily);$('#dclose').addEventListener('click',()=>{$('#daily').hidden=true});
 $('#recb').addEventListener('click',showRecords);$('#rclose').addEventListener('click',()=>{$('#records').hidden=true});
 $('#pgb').addEventListener('click',()=>{try{SR_GAMES.show()}catch(e){}});
 $('#revfl').addEventListener('click',()=>{const c=revCost();if(wallet<c||G.revived)return;addFlakes(-c);revive()});
-$('#revad').addEventListener('click',async()=>{const b=$('#revad');b.disabled=true;sfx.music.stop();let ok=false;try{ok=await SR_ADS.show()}catch(e){}b.disabled=false;if(ok){G.adRevived=true;revive()}else toast('The video did not finish')});
+$('#revad').addEventListener('click',async()=>{if(noAds()){if(!G.revived)revive();return}const b=$('#revad');b.disabled=true;sfx.music.stop();let ok=false;try{ok=await SR_ADS.show()}catch(e){}b.disabled=false;if(ok){G.adRevived=true;revive()}else toast('The video did not finish')});
 const setMus=()=>{$('#mus').textContent='Music: '+(sfx.music.on?'on':'off')};$('#mus').addEventListener('click',()=>{sfx.music.toggle();setMus()});setMus();
 $('#roll').addEventListener('click',()=>{if(bld.anim||bld.n>=3)return;bld.anim={i:bld.n,t:0};updBuild();sfx.roll()});
 function showModes(){const rb=store.get('sm-race-best',0),cb=store.get('sm-chase-best',0),eb=store.get('sm-best',0);
@@ -981,7 +1069,7 @@ document.querySelectorAll('.mlist button').forEach(b=>b.addEventListener('click'
 $('#mclose').addEventListener('click',()=>{$('#modes').hidden=true});
 $('#getbtn').addEventListener('click',()=>{$('#getapp').hidden=false});$('#getclose').addEventListener('click',()=>{$('#getapp').hidden=true});
 let runsSince=0;
-async function betweenAd(){runsSince++;if(G.adRevived)runsSince=0;if(runsSince>=4&&window.SR_ADS&&SR_ADS.between&&SR_ADS.betweenReady()){runsSince=0;sfx.music.stop();try{await SR_ADS.between()}catch(e){}}}
+async function betweenAd(){if(noAds())return;runsSince++;if(G.adRevived)runsSince=0;if(runsSince>=4&&window.SR_ADS&&SR_ADS.between&&SR_ADS.betweenReady()){runsSince=0;sfx.music.stop();try{await SR_ADS.between()}catch(e){}}}
 $('#again').addEventListener('click',async()=>{const b=$('#again');if(b.disabled)return;b.disabled=true;await betweenAd();b.disabled=false;start()});
 const toBuild=()=>{document.body.classList.remove('playing');G.state='build';sfx.music.start('calm');updPills();renderOpts();$('#over').hidden=true;$('#paused').hidden=true;$('#hud').hidden=true;$('#build').hidden=false;sfx.wind(0)};
 $('#rebuild').addEventListener('click',async()=>{await betweenAd();toBuild()});$('#quit').addEventListener('click',toBuild);
@@ -990,7 +1078,7 @@ $('#pause').addEventListener('click',()=>pause(true));
 const setMute=()=>{$('#mute').textContent=sfx.muted?'Muted':'Sound on'};
 $('#mute').addEventListener('click',()=>{sfx.toggle();setMute()});setMute();
 
-addEventListener('resize',()=>{resize();fitOpts()});resize();renderOpts();updBuild();updPills();
+addEventListener('resize',()=>{resize();fitOpts()});resize();renderOpts();updBuild();updPills();$('#awv').textContent=achs.length+'/'+ACH.length;updNoAd();setTimeout(loginGift,600);
 let last=performance.now();
 function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;
  if(G.state==='build')drawPreview(now/1000,dt);
