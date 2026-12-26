@@ -39,8 +39,10 @@ const clock=s=>new Date(Date.now()+s*1000).toLocaleTimeString([],{hour:'numeric'
 
 /* ---------- map ---------- */
 const last=store.get('view',{c:[-104.99,39.74],z:10});
+try{if(!document.createElement('canvas').getContext('webgl2'))throw 0}catch{$('toast').textContent='This browser can’t draw the map. Turn on hardware acceleration, or open it in Chrome.';$('toast').hidden=false}
 const map=new maplibregl.Map({container:'map',style:STYLES[S.night?'night':'day'],center:last.c,zoom:last.z,attributionControl:false,maxPitch:70});
 map.addControl(new maplibregl.AttributionControl({compact:true}),'bottom-left');
+setTimeout(()=>document.querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show'),6000); // the (i) button keeps the credits one tap away
 map.touchZoomRotate.enableRotation();
 map.on('moveend',()=>{if(S.mode!=='nav'){const c=map.getCenter();store.set('view',{c:[c.lng,c.lat],z:map.getZoom()})}});
 const paint0=new Map();
@@ -53,7 +55,7 @@ function brighten(){ // The stock night style is nearly black; lift roads and la
   }
 }
 function setupLayers(){
-  const layers=map.getStyle().layers,first=layers.find(l=>l.type==='line'||l.type==='symbol')?.id,sym=layers.find(l=>l.type==='symbol')?.id;
+  const layers=map.getStyle().layers,first=layers.find(l=>l.type==='line'||l.type==='symbol')?.id,road=layers.findLastIndex(l=>l.type==='line'&&l['source-layer']==='transportation'),sym=layers.find((l,i)=>i>road&&l.type==='symbol')?.id; // above every road, under the names
   if(!map.getSource('sat'))map.addSource('sat',{type:'raster',tiles:[SAT],tileSize:256,maxzoom:19,attribution:'Imagery &copy; Esri, Maxar, Earthstar Geographics'});
   map.addLayer({id:'wp-sat',type:'raster',source:'sat',layout:{visibility:'none'}},first);
   map.addSource('route',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
@@ -87,7 +89,7 @@ let toastT;function toast(t){const e=$('toast');e.textContent=t;e.hidden=false;c
 function sheet(html){const e=$('sheet');e.innerHTML=html;e.scrollTop=0}
 new ResizeObserver(()=>{const wide=innerWidth>=760;document.documentElement.style.setProperty('--sheet',wide?'0px':$('sheet').offsetHeight+'px')}).observe($('sheet'));
 function setMode(m){S.mode=m;document.body.dataset.mode=m;$('top').classList.remove('pick')}
-function pad(){return innerWidth>=760?{top:60,bottom:60,left:430,right:90}:{top:60,bottom:$('sheet').offsetHeight+30,left:40,right:70}}
+function pad(){return innerWidth>=760?{top:60,bottom:60,left:430,right:90}:{top:60,bottom:$('sheet').offsetHeight+55,left:40,right:70}}
 
 /* ---------- location ---------- */
 const meEl=document.createElement('div');meEl.className='me';meEl.innerHTML='<i></i>';
@@ -343,4 +345,4 @@ function endNav(){
 }
 
 applyNight();startWatch();
-if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js');
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
