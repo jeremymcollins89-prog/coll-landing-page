@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Waypoint</title>
+<meta name="description" content="Map with satellite view, directions and turn-by-turn navigation.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#00583f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-mode="explore">
+<div id="map"></div>
+
+<header id="top">
+  <form id="searchForm" role="search" autocomplete="off">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+    <input id="q" type="search" enterkeyhint="search" placeholder="Search a place or address" aria-label="Search a place or address">
+    <button type="button" id="clearQ" aria-label="Clear search" hidden>&times;</button>
+  </form>
+  <nav id="chips" aria-label="Find nearby"></nav>
+  <ul id="results" hidden></ul>
+</header>
+
+<section id="sign" aria-live="polite" hidden>
+  <div id="signIcon"></div>
+  <div><b id="signDist"></b><span id="signText"></span></div>
+  <p id="signThen" hidden></p>
+</section>
+
+<div id="tools">
+  <button id="layerBtn" aria-label="Switch to satellite view" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5zM3 12.5l9 5 9-5M3 17l9 5 9-5"/></svg><span>Satellite</span></button>
+  <button id="nightBtn" aria-label="Night map" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg></button>
+  <button id="voiceBtn" aria-label="Voice directions" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h4l5 4v-13l-5 4zM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></svg></button>
+  <button id="locBtn" aria-label="Go to my location"><svg viewBox="0 0 24 24"><path d="m20.5 3.5-7 17-2.5-7.500-7.500-2.500z"/></svg></button>
+</div>
+
+<section id="sheet" aria-label="Details"></section>
+<div id="toast" role="status" hidden></div>
+<script src="vendor/maplibre-gl.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
