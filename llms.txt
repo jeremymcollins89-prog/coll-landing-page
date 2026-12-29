@@ -23,6 +23,7 @@
 - [Confetti Cats](https://play.google.com/store/apps/details?id=com.collbusinesssolutions.confetticats): cat sort puzzle on Google Play (Android).
 - [Golden Gobblers](https://play.google.com/store/apps/details?id=com.collbusinesssolutions.goldengobblers): keep the trash away from two hungry golden retrievers, on Google Play (Android).
 - [Drop Zone Tree Co.](https://play.google.com/store/apps/details?id=com.collbusinesssolutions.dropzone): idle tycoon about running a Colorado tree service, on Google Play (Android).
+- [Idle Dev Office](https://play.google.com/store/apps/details?id=com.collbusinesssolutions.idledevoffice): idle game about running an office full of robots that build silly games and apps, on Google Play (Android). No ads, plays offline.
 - [Silkbound](https://claude.ai/artifact/Xt7QAsFydnLBgRobgGLDMx): raise, breed and battle pet spiders, free in the browser.
 - [Flutterby Garden](https://claude.ai/artifact/UMowVgsNW3qa7B4xTLDg6P): raise caterpillars into 100 real butterfly species, free in the browser.
 - [Regatta Rush](https://claude.ai/artifact/Khrt3NRYFk9qSmD1mK7uxU): sailboat racing with boat upgrades, free in the browser.
