@@ -1,10 +1,12 @@
-/* Orbi, the Coll Business Solutions website guide (Lux look). Runs entirely in the page: no AI service, no running cost.
-   She has no connection to Jeremy's own Orbi assistant: she only knows what is written in this file.
-   To change what she says, edit KB below. Every answer should match what the website itself says. No website prices here.
+/* Orbi, the Coll Business Solutions website guide (Lux look).
+   Typed questions go to an AI on the company's Cloudflare free plan (leads-worker/src/orbi.js; what it knows is in knowledge.js).
+   Buttons, requests and sizing are answered by the written answers here, which also take over whenever the AI is busy, off or
+   past its free daily allowance. When a fact changes, change it in BOTH places. No website prices in either.
+   She has no connection to Jeremy's own Orbi assistant.
    Mockup requests and questions go to the same handler as the form on websites.html (leads-worker/), and only when the visitor taps Send. */
 (function(){'use strict';
 if(window.__orbi)return;window.__orbi=1;
-const LEADS='https://coll-leads.jeremymcollins89.workers.dev/api/lead',MAIL='collbusinesssolutions@gmail.com',IMG='/img/orbi/';
+const API='https://coll-leads.jeremymcollins89.workers.dev/api/',LEADS=API+'lead',MAIL='collbusinesssolutions@gmail.com',IMG='/img/orbi/';
 // ---- links she can offer: name:[label,address]. Names starting with ! start something in the chat instead.
 const PLAY='https://play.google.com/store/apps/details?id=com.collbusinesssolutions.',ART='https://claude.ai/artifact/',SC='https://site-clock-frontend-production.up.railway.app/';
 const LINKS={
@@ -28,7 +30,7 @@ const KB=[
 {id:'seo',g:'web',q:'google seo rank ranking search show up found first page visibility maps local',a:'<p>Every site is built to be found: service and city pages, search-ready setup, fast loading on phones, and your Google Business Profile set up from day one.</p><p>No one can honestly promise a #1 spot, and we won’t.</p>',l:['!check','web'],c:['Check my website','What’s included?']},
 {id:'own',g:'web',q:'two options own my website ownership hosted cared for built handed over difference plans package',a:'<ul><li><b>Hosted &amp; cared for:</b> we build it, host it and keep it running for one monthly fee. Updates, security, backups and your domain are handled.</li><li><b>Built &amp; handed over:</b> one price, no monthly bill. It launches on hosting in your name and it’s yours.</li></ul><p>We quote both after your mockup.</p>',l:['!mock'],c:['Who makes changes later?','How much is a website?']},
 {id:'incl',g:'web',q:'whats included include features what do i get pages comes with',a:'<ul><li>A custom design, made for phones first</li><li>Service and city pages, ready for search</li><li>Tap-to-call buttons and a quote form that lands in your inbox</li><li>Your Google Business Profile set up</li><li>Hosting and care, or a full hand-off</li></ul>',l:['!mock','web'],c:['Will I show up on Google?','What are the two options?']},
-{id:'redo',g:'web',q:'redo redesign existing current old outdated website already have replace update refresh',a:'<p>Yes. We’ll mock up a new homepage so you can compare it with the one you have now.</p><p>Want a quick read on your current site first? I can run a six-question checkup.</p>',l:['!check','!mock'],c:['How much is a website?']},
+{id:'redo',g:'web',q:'redo redesign existing current old outdated website already have replace update refresh',a:'<p>Yes. We’ll mock up a new homepage so you can compare it with the one you have now.</p><p>Want a quick read on your current site first? Give me the address and I’ll look at it myself.</p>',l:['!check','!mock'],c:['How much is a website?']},
 {id:'need',g:'web',q:'what do you need from me provide photos logo content information to start',a:'<p>Just a short request. Photos of your work and your logo help if you have them, and phone or email is fine for everything after that.</p>',l:['!mock'],c:['How long does it take?']},
 {id:'area',g:'web',q:'where located location area serve denver aurora colorado springs boulder fort collins strasburg state city nationwide remote local',a:'<p>We’re in Colorado and work with businesses across the state, including Denver and Aurora.</p>',l:['denver','aurora'],c:['Get my free mockup','What work have you done?']},
 {id:'changes',g:'web',q:'changes updates edit website later maintenance care support security backup who updates',a:'<p>With <b>Hosted &amp; cared for</b>, just ask and we make the change. Security, backups and speed are looked after too. If you choose <b>Built &amp; handed over</b>, help is still a call away.</p>',l:['web'],c:['What are the two options?']},
@@ -95,7 +97,7 @@ const KB=[
 {id:'contact',g:'co',q:'contact email phone number call talk to a person human someone reach speak representative address',a:'<p>Email is the best way to reach us: <b>'+MAIL+'</b>. You’ll be talking to the person who builds it, not a call center.</p><p>Or tell me your question and I’ll send it for you.</p>',l:['!ask','mail'],c:['What are your hours?','Get my free mockup']},
 {id:'hours',g:'co',q:'hours open closed weekend saturday sunday holiday business hours respond reply response how soon hear back',a:'<p>We’re open Monday to Saturday, 8 AM to 6 PM, and closed Sundays and major holidays. Requests get an answer within 1 business day.</p>',l:['!ask','mail']},
 {id:'about',g:'co',q:'about company who is coll business solutions owner llc who runs',a:'<p>Coll Business Solutions LLC is a Colorado company. Websites are our main work, and we also make Coll Timeclock, Cleanroom Control, and a bunch of games and free apps.</p>',l:['web','tc','cc'],c:['How much is a website?','What work have you done?','What games do you make?']},
-{id:'priv',g:'co',q:'privacy data cookies my information store safe sell chat recorded',a:'<p>Our chat stays in your browser and clears when you close the tab. I only send something to the team when you tap <b>Send it</b>.</p>',l:['priv']},
+{id:'priv',g:'co',q:'privacy data cookies my information store safe sell chat recorded',a:'<p>Questions you type go to an AI service (Cloudflare) to write my answer. We don’t keep them, and emails and phone numbers are taken out first. Our chat clears when you close the tab.</p><p>I only send something to the team when you tap <b>Send it</b>.</p>',l:['priv']},
 {id:'who',g:'co',q:'who are you what are you robot real ai bot your name orbi what can you do help',a:'<p>I’m <b>Orbi</b>, the automated guide for this website. I can answer questions, check how your current website is doing, size a Cleanroom Control system, pick you a game, or send a request to the team.</p>',c:['Check my website','Get my free mockup','What games do you make?','Talk to a person']},
 {id:'hi',g:'co',q:'hi hello hey howdy yo good morning afternoon evening greetings',a:'<p>Hi there! What can I help you with?</p>',c:['Get my free mockup','Check my website','What is Coll Timeclock?','What games do you make?']},
 {id:'thanks',g:'co',q:'thanks thank you thx appreciate great awesome perfect cool bye goodbye',a:'<p>Happy to help! I’ll be right here if you need me.</p>',c:['Get my free mockup','What else can you do?']},
@@ -172,10 +174,11 @@ const leadStep=(pre)=>{while(LEAD[flow.i]&&(flow.d[LEAD[flow.i][0]]||!wants(LEAD
  if(flow.i>=LEAD.length)return review(pre);const s=LEAD[flow.i];
  return{flow:1,a:(pre||'')+`<p><b>${s[1]}</b></p>`+(flow.said?'':'<small>Say “stop” any time. Nothing is sent until you say so.</small>'),c:s[2]}};
 const startLead=(d,pre,kind)=>{flow={t:'lead',kind:kind||'lead',i:0,d:d||{},at:Date.now()};const r=leadStep(pre);flow&&(flow.said=1);return r};
-const mockup=()=>startLead(mem.chk?{needs:'Redo my website',note:mem.chk}:{},'<p>Let’s get your free mockup started. A few quick questions, about a minute.</p>');
+const mockup=()=>startLead(mem.chk?{needs:'Redo my website',note:mem.chk,...(mem.url?{website:mem.url}:{})}:{},'<p>Let’s get your free mockup started. A few quick questions, about a minute.</p>');
 const review=pre=>{flow.review=1;const d=flow.d,rows=[['Wants',d.needs],['Name',d.name],['Business',d.business],['Phone',d.phone],['Email',d.email],['City',d.city],['Website',d.website],['Message',d.message]].filter(x=>x[1]&&x[1]!=='-');
- return{flow:1,a:(pre||'')+`<p>Here’s what I’ll send:</p><ul class="rv">${rows.map(x=>`<li><b>${x[0]}:</b> ${esc(x[1])}</li>`).join('')}</ul>${d.note?'<small>I’ll include your notes from our chat too.</small>':''}`,c:['Send it','Start over','Cancel']}};
-const payload=()=>{const d=flow.d,v=x=>x&&x!=='-'?x:'';return{name:v(d.name),business:v(d.business)||'Not given',phone:v(d.phone),email:v(d.email),city:v(d.city),website:v(d.website),needs:d.needs&&d.needs!=='A question'?[d.needs]:[],message:[v(d.message),d.note||'','(Sent through Orbi on '+(location.pathname||'/')+')'].filter(Boolean).join('\n\n').slice(0,2000),hp:'',t:Date.now()-flow.at}};
+ return{flow:1,a:(pre||'')+`<p>Here’s what I’ll send:</p><ul class="rv">${rows.map(x=>`<li><b>${x[0]}:</b> ${esc(x[1])}</li>`).join('')}</ul>${d.note||asked()?'<small>I’ll include what we talked about too.</small>':''}`,c:['Send it','Start over','Cancel']}};
+const asked=()=>{const q=hist.filter(x=>x.u&&!x.f&&x.k).map(x=>'- '+x.u.slice(0,140)).slice(-5);return q.length?'Asked Orbi:\n'+q.join('\n'):''};
+const payload=()=>{const d=flow.d,v=x=>x&&x!=='-'?x:'';return{name:v(d.name),business:v(d.business)||'Not given',phone:v(d.phone),email:v(d.email),city:v(d.city),website:v(d.website)||(d.needs==='Redo my website'&&mem.url||''),needs:d.needs&&d.needs!=='A question'?[d.needs]:[],message:[v(d.message),d.note||'',asked(),'(Sent through Orbi on '+(location.pathname||'/')+')'].filter(Boolean).join('\n\n').slice(0,2000),hp:'',t:Date.now()-flow.at}};
 const send=async()=>{const p=payload(),name=p.name.split(' ')[0];
  const mail=()=>{const b=['Name: '+p.name,'Business: '+p.business,'Phone: '+p.phone,'Email: '+p.email,'City: '+p.city,'Current website: '+p.website,'Wants: '+p.needs.join(', '),'',p.message].join('\n');
   LINKS.mailreq=['Open it in my email','mailto:'+MAIL+'?subject='+encodeURIComponent('Request from '+p.name)+'&body='+encodeURIComponent(b)];
@@ -186,33 +189,50 @@ const send=async()=>{const p=payload(),name=p.name.split(' ')[0];
  }catch(e){}
  return mail()};
 const EM=/[^\s@<>()",;]+@[^\s@<>()",;]+\.[a-z0-9-]{2,}/i;
-const inLead=t=>{const d=flow.d;
+const inLead=async t=>{const d=flow.d;
  if(flow.review){if(/^\W*(send( it)?|yes|yep|yeah|ok|okay|sure|looks good|go ahead)\W*$/i.test(t))return send();if(/over|change|edit|wrong|fix/i.test(t)){const n=d.note,k=flow.kind,m=k==='ask'?d.message:'',q=k==='ask'?d.needs:'';return startLead(Object.assign({note:n},q?{needs:q}:{},m?{message:m}:{}),'<p>No problem, let’s go again.</p>',k)}return{flow:1,a:'<p>Ready when you are. Send it, start over, or cancel?</p>',c:['Send it','Start over','Cancel']}}
  const s=LEAD[flow.i],k=s[0];
- if(/\?\s*$/.test(t)&&k!=='message'){const keep=flow,a=answer(t);flow=keep;const n=leadStep();return{flow:1,a:(a&&!a.flow?a.a:'<p>I’m not sure about that one. You can add it to your message and the team will answer.</p>')+'<hr>'+n.a,c:n.c}}
+ if(/\?\s*$/.test(t)&&k!=='message'){const keep=flow;let a=await think(t)||answer(t);flow=keep;const n=leadStep();return{flow:1,a:(a&&!a.flow?a.a:'<p>I’m not sure about that one. You can add it to your message and the team will answer.</p>')+'<hr>'+n.a,c:n.c}}
  if(k==='needs'){d.needs=NEEDS.find(x=>x.toLowerCase()===t.toLowerCase())||(/redo|redesign|existing|current|old/i.test(t)?'Redo my website':/bid|estimate/i.test(t)?'Bid app':/clock/i.test(t)?'Coll Timeclock':/clean ?room/i.test(t)?'Cleanroom Control':/website|site|new/i.test(t)?'New website':'Not sure yet');if(!NEEDS.some(x=>x.toLowerCase()===t.toLowerCase())&&t.length>14)d.note=(d.note?d.note+'\n\n':'')+t.slice(0,300)}
  else if(k==='name'){t=t.replace(/^\W*(my name is|my names|i am|i.?m|this is|it.?s|its)\s+/i,'').trim();if(t.length<2||EM.test(t))return leadStep('<p>I just need a name to go with your request.</p>');d.name=t.slice(0,80);return flow.i++,leadStep(`<p>Nice to meet you, ${esc(d.name.split(' ')[0])}!</p>`)}
  else if(k==='business')d.business=/^no business yet$/i.test(t)||SKIP.test(t)?'No business yet':t.replace(/^\W*(it.?s called|we are|we.?re|it.?s)\s+/i,'').slice(0,120);
  else if(k==='reach'){const m=t.match(EM),rest=m?t.replace(m[0],''):t,ph=rest.match(/\+?[\d(][\d\s().\-]{5,}\d/);if(m)d.email=m[0].replace(/\.$/,'').toLowerCase();if(ph&&ph[0].replace(/\D/g,'').length>=7)d.phone=ph[0].trim();if(!d.email&&!d.phone)return leadStep('<p>That doesn’t look like a full email or phone number. One of them is enough.</p>');d.reach=1}
  else d[k]=SKIP.test(t)?'-':t.slice(0,k==='message'?1400:k==='website'?300:80);
  flow.i++;return leadStep()};
-const startCheck=()=>{flow={t:'check',i:-1,y:[],n:[]};return{flow:1,a:'<p>Happy to! It’s six quick yes-or-no questions, and I’ll tell you what to fix first.</p><p><b>Do you have a website now?</b></p>',c:['Yes, I do','Not yet']}};
+const FIND={hidden:['','It’s telling Google <b>not to show it</b>. Fix this one first.'],secure:['Secure connection','Turn on a secure connection (https). Browsers warn people away without it.'],phone:['Set up for phones','It isn’t set up for phones, where most customers will see it.'],call:['Tap-to-call link','Add a tap-to-call button. I didn’t find one.'],form:['A way to ask for a quote','Add a short quote form, for the people who won’t call.'],
+ title:['Clear title for Google','Give Google a title that says what you do and where.'],desc:['Description for Google','Add a description for Google, so your listing says more than your name.'],pages:['Enough pages to be found','Give each service and city its own page. I only saw a few.'],speed:['Quick to respond','It was slow to answer me. Slow pages lose people.'],words:['Enough to read','Say more about what you do. There’s very little text for Google to go on.'],local:['Business details Google can read','Add your business details in the format Google reads.'],fresh:['Up-to-date footer','Update the year in the footer. It makes the site look forgotten.']};
+const URLRE=/\b(?:https?:\/\/)?(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+(?:com|net|org|biz|info|us|co|io|site|online|pro|shop|store|services?|company|construction|builders|life|app|dev|me|tv|ca)\b(?:\/[^\s]*)?/i;
+const startCheck=t=>{const u=t&&!EM.test(t)&&t.match(URLRE);if(u)return look(u[0]);flow={t:'site'};return{flow:1,a:'<p>I’d love to! What’s your website address? I’ll open the home page and look for the things that bring in calls.</p>',c:['I don’t have a website','Ask me questions instead']}};
+const inSite=t=>{if(/questions instead/i.test(t))return startQuiz();const u=!EM.test(t)&&t.match(URLRE);if(u)return look(u[0]);if(/don.?t have|no website|not yet|^\W*(no|nope|none)\W*$/i.test(t)){flow=null;return NOSITE}return{flow:1,a:'<p>I need the address, like <b>yourbusiness.com</b>.</p>',c:['I don’t have a website','Ask me questions instead']}};
+const look=async u=>{flow=null;let j={};try{const c=new AbortController(),k=setTimeout(()=>c.abort(),22000),r=await fetch(API+'check',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({url:u}),signal:c.signal});j=await r.json();clearTimeout(k)}catch(e){}
+ const nm=esc(u.replace(/^https?:\/\//i,'').replace(/\/$/,''));
+ if(!j.ok){track('orbi_check',{result:'failed'});flow={t:'site'};return{flow:1,a:`<p>${{blocked:`${nm} wouldn’t let me in. Some sites block automatic visitors, so that isn’t a problem by itself.`,missing:`I couldn’t find a page at ${nm}. Is that the right address?`,badurl:'That doesn’t look like a website address I can open. Try it like <b>yourbusiness.com</b>.',busy:'I’ve looked at a lot of sites in the last minute. Give me a moment and try again.'}[j.error]||`I couldn’t open ${nm}. Check the spelling, or it may be down right now.`}</p><p>Try another address, or I can ask you six quick questions instead.</p>`,c:['Ask me questions instead','I don’t have a website']}}
+ const ord=Object.keys(FIND),bad=j.findings.filter(x=>!x.ok&&FIND[x.id]).sort((a,b)=>ord.indexOf(a.id)-ord.indexOf(b.id)),good=j.findings.filter(x=>x.ok&&FIND[x.id]&&FIND[x.id][0]);
+ const pct=Math.round(j.score/j.of*100),first=x=>FIND[x.id][1].replace(/<[^>]+>/g,'');mem.url=j.host;mem.site=`${j.host}: ${j.score} of ${j.of} checks passed. Missing: ${bad.map(first).join(' ')||'nothing'} Has: ${good.map(x=>FIND[x.id][0]).join(', ')}.`;mem.chk=`Orbi checked ${j.host}: ${j.score} of ${j.of}.`+(bad.length?' To fix: '+bad.map(first).join(' '):'');track('orbi_check',{result:'ok',score:pct});
+ return{g:'web',a:`<p><b>${esc(j.host)}</b> passed <b>${j.score} of ${j.of}</b> checks.</p><div class="bar"><i style="width:${Math.max(4,pct)}%"></i></div>`+(bad.length?`<p>${pct>=75?'Good base. Worth fixing':'What I’d fix first'}:</p><ul>${bad.slice(0,4).map(x=>`<li>${FIND[x.id][1]}</li>`).join('')}</ul>`:'<p>That’s a solid home page! Nothing big to fix.</p>')+(good.length?`<p><b>Already good:</b> ${good.slice(0,5).map(x=>FIND[x.id][0].toLowerCase()).join(', ')}.</p>`:'')+(j.thin?'<p>Your page builds itself after it loads, so I couldn’t check for a call button or a form.</p>':'')+'<small>I read the home page’s code, not how it looks. A free mockup lets you compare.</small>',l:['!mock'],c:bad.length?['How do I fix these?','How much is a website?','Check another site']:['How much is a website?','Check another site'],joy:pct>=80}};
+const NOSITE={g:'web',a:'<p>Then you get to skip the fixing part. We can design your homepage for free, so you can see what a good one looks like for your business.</p>',l:['!mock'],c:['How much is a website?','How long does it take?']};
+const startQuiz=()=>{flow={t:'check',i:-1,y:[],n:[]};return{flow:1,a:'<p>It’s six quick yes-or-no questions, and I’ll tell you what to fix first.</p><p><b>Do you have a website now?</b></p>',c:['Yes, I do','Not yet']}};
 const chkQ=()=>({flow:1,a:`<p>${CHK[flow.i][1]}</p><small>Question ${flow.i+1} of ${CHK.length}</small>`,c:['Yes','No','Not sure']});
-const inCheck=t=>{const no=/^\W*(no\b|nope|nah|not yet|not really|don.?t|never)/i.test(t),un=/not sure|don.?t know|maybe|unsure|idk|sort of|kind of/i.test(t),yes=/^\W*(yes|yeah|yep|yup|sure|i do|it does|of course)/i.test(t);
- if(flow.i<0){if(no){flow=null;return{g:'web',a:'<p>Then you get to skip the fixing part. We can design your homepage for free so you can see what a good one looks like for your business.</p>',l:['!mock'],c:['How much is a website?','How long does it take?']}}if(yes||un){flow.i=0;return chkQ()}return{flow:1,a:'<p>Just a yes or no: do you have a website now?</p>',c:['Yes, I do','Not yet']}}
- if(!yes&&!no&&!un){if(/\?\s*$/.test(t)){const keep=flow,a=answer(t);flow=keep;const q=chkQ();return{flow:1,a:(a&&!a.flow?a.a:'<p>I’m not sure about that one.</p>')+'<hr>'+q.a,c:q.c}}const q=chkQ();q.a='<p>A yes, no or not sure works best here.</p>'+q.a;return q}
+const inCheck=async t=>{const no=/^\W*(no\b|nope|nah|not yet|not really|don.?t|never)/i.test(t),un=/not sure|don.?t know|maybe|unsure|idk|sort of|kind of/i.test(t),yes=/^\W*(yes|yeah|yep|yup|sure|i do|it does|of course)/i.test(t);
+ if(flow.i<0){if(no){flow=null;return NOSITE}if(yes||un){flow.i=0;return chkQ()}return{flow:1,a:'<p>Just a yes or no: do you have a website now?</p>',c:['Yes, I do','Not yet']}}
+ if(!yes&&!no&&!un){if(/\?\s*$/.test(t)){const keep=flow;let a=await think(t)||answer(t);flow=keep;const q=chkQ();return{flow:1,a:(a&&!a.flow?a.a:'<p>I’m not sure about that one.</p>')+'<hr>'+q.a,c:q.c}}const q=chkQ();q.a='<p>A yes, no or not sure works best here.</p>'+q.a;return q}
  (yes&&!un?flow.y:flow.n).push(flow.i);flow.i++;if(flow.i<CHK.length)return chkQ();
  const y=flow.y.length,n=flow.n;flow=null;mem.chk=`Website checkup with Orbi: ${y} of ${CHK.length} yes.`+(n.length?' To fix: '+n.map(i=>CHK[i][2].split('.')[0]).join('; ')+'.':'');
  return{g:'web',a:`<p>Your site scored <b>${y} out of ${CHK.length}</b>.</p><div class="bar"><i style="width:${Math.max(4,Math.round(y/CHK.length*100))}%"></i></div>`+(n.length?`<p>${y>3?'Good base. Worth fixing':'Here’s what I’d fix first'}:</p><ul>${n.slice(0,4).map(i=>`<li>${CHK[i][2]}</li>`).join('')}</ul><p>We can mock up a homepage that covers ${n.length>1?'all of these':'this'}, free.</p>`:'<p>That’s a solid site! If you ever want a fresh look, we can mock one up for free so you can compare.</p>'),l:['!mock'],c:['How much is a website?','Do it again'],joy:y>4}};
 
 // ---- choosing an answer
 const PRICE={web:'price',tc:'tcprice',cc:'ccprice',game:'games',app:'apps',co:'price'};
-const one=t=>{const w=norm(t),tp=topic(w),g=ctx(w);
- if(/^\W*something else\W*$/i.test(t))return ELSE;if(/^\W*do it again\W*$/i.test(t))return startCheck();
- if(/(check|grade|review|audit|score|test|rate|look at|whats wrong with) (my|our) (\w+ )?website|website (check ?up|review|audit|check)/.test(w))return startCheck();
+const intent=t=>{const w=norm(t),g=ctx(w);
+ if(/^\W*something else\W*$/i.test(t))return ELSE;if(/^\W*do it again\W*$/i.test(t))return startQuiz();if(EM.test(t)||/(?:\(\d{3}\)\s*|\b\d{3}[\s.-])\d{3}[\s.-]?\d{4}\b/.test(t)){const e=t.match(EM),p=t.replace(EM,'').match(/\+?[\d(][\d\s().\-]{8,}\d/);return startLead({reach:1,email:e?e[0].toLowerCase():'',phone:p?p[0].trim():''},'<p>Got it. I’ll put that on a request for the team.</p>')}
+ if(/(check|grade|review|audit|score|test|rate|look at|whats wrong with) (my|our) (\w+ )?website|website (check ?up|review|audit|check)|check another website/.test(w))return startCheck(t);
+ if(URLRE.test(t)&&!EM.test(t)&&t.trim().split(/\s+/).length<7&&!/devoratree|collbusiness/i.test(t))return startCheck(t);
  if(/^\W*(what happens next)\W*$/i.test(t))return{g:'web',a:'<p>We look over your business and get back to you within 1 business day, by the phone or email you gave me.</p>',c:['How long does it take?','What work have you done?']};
  if(/cleanroom control quote|quote .*(cleanroom|controller|pyr)/.test(w))return startLead({needs:'Cleanroom Control',note:mem.cc||''},'<p>Sure, let’s get your room quoted. A few quick questions.</p>','ask');
- if(/\b(get|start|request|want|need|send|order|book|like)\b.*\bmockup\b|^\W*(free )?mockup\W*$|^\W*(get|start|request|i want|i need|id like|can i get)?\W*(a |my |an )?(quote|estimate|bid)\W*$/.test(w))return g==='cc'&&!/mockup/.test(w)?startLead({needs:'Cleanroom Control',note:mem.cc||''},'<p>Sure, let’s get your room quoted. A few quick questions.</p>','ask'):mockup();
+ if(!/\?\s*$/.test(t)&&/\b(get|start|request|want|need|send|order|book|like)\b.*\bmockup\b|^\W*(free )?mockup\W*$|^\W*(get|start|request|i want|i need|id like|can i get)?\W*(a |my |an )?(quote|estimate|bid)\W*$/.test(w))return g==='cc'&&!/mockup/.test(w)?startLead({needs:'Cleanroom Control',note:mem.cc||''},'<p>Sure, let’s get your room quoted. A few quick questions.</p>','ask'):mockup();
+ {const s=size(t);if(s)return s}
+ return null};
+const one=t=>{const w=norm(t),tp=topic(w),g=ctx(w),x=intent(t);if(x)return x;
+ if(/how do i fix (these|this|it|them)/.test(w)&&mem.chk)return{id:'fix',g:'web',a:'<p>Most of these are quick jobs for whoever runs your site. Or we can cover them all in a free mockup of a new homepage, so you can compare the two.</p>',l:['!mock','!ask'],c:['How much is a website?','What are the two options?']};
  if(/who are you|your name|are you (a|an|real|ai|human|there)\b|what are you\b|what (else )?can you do/.test(w))return byId('who');
  if(/talk to|speak (to|with)|real person|\bhuman\b|call you|phone number|email address/.test(w))return byId('contact');
  if(/how long.*(reply|respond|hear|get back)/.test(w)||/\b(your|you|office|business)\b.*\b(hours|open)\b/.test(w)&&!/hourly/.test(w))return byId('hours');
@@ -225,7 +245,7 @@ const one=t=>{const w=norm(t),tp=topic(w),g=ctx(w);
  if(/\bgoogle\b/.test(w)&&!/google (tv|play)|analytics|\bads?\b/.test(w)&&g!=='app'&&g!=='game')return byId('seo');
  if(/spider/.test(w)&&!/brood|silkbound/.test(w))return{id:'brood',g:'game',a:'<p>Two! <b>Brood</b> is a survival game where you are the spider, for Windows and Android. <b>Silkbound</b> is a pet spider game that plays in your browser.</p>',l:['brood','silk']};
  if(/how much space|how many (games|apps)/.test(w))return byId(/apps/.test(w)?'apps':'games');
- {const s=size(t);if(s)return s;const b=brand(w);if(b)return b}
+ {const b=brand(w);if(b)return b}
  if((/\bprice\b/.test(w)||/\bfree\b/.test(w)&&toks(t).length<3&&!/mockup|app/.test(w))&&!/what do you|profit/.test(w)){if(/bid app|estimate app|phone assistant/.test(w))return{id:'price',g:'web',a:'<p>We quote that for each business. Tell us how you work now and we’ll come back with a price.</p>',l:['!mock']};if(g==='game'||g==='app')return{id:g==='game'?'games':'apps',g,a:g==='game'?'<p>All of our games are free to start.</p>':'<p>Those are free to use.</p>',l:[g==='game'?'games':'apps'],c:HELLO[g][1]};return byId(PRICE[g]||'price')}
  if(/\blogin\b/.test(w))return tp==='cc'||g==='cc'?{id:'ccrem',g:'cc',a:'<p>You can sign in from the Cleanroom Control page, in any browser.</p>',l:['cc','ccdl']}:byId('tclog');
  if(/how does (it|this|that) work|how do i (get )?start/.test(w))return byId({tc:'tcdev',cc:'ccset'}[g]||'how');
@@ -242,9 +262,21 @@ const answer=t=>{const parts=t.split(/[?!]+\s+|[?]?[,;]?\s+(?:and|also|plus)\s+(
  if(parts.length>1){const got=[],miss=[];for(const p of parts){if(/^(hi|hello|hey|thanks|thank you)\W*$/i.test(p))continue;const a=pick(p);if(flow)return a;if(a){if(!got.includes(a))got.push(a);if(a.g)mem.g=a.g}else miss.push(p)}
   if(got.length===1&&!miss.length)return got[0];if(got.length)return{g:got[0].g,a:got.map(x=>x.a).join('<hr>')+(miss.length?`<hr><p>I’m not sure about “${esc(miss[0])}”. The team can answer that one.</p>`:''),l:[...new Set(got.flatMap(x=>(x.l||[]).slice(0,2)).concat(miss.length?['!ask']:[]))].slice(0,4),c:[...new Set(got.flatMap(x=>x.c||[]))].slice(0,4)}}
  return pick(t)};
-const reply=t=>{
- if(flow){if(/^\W*(stop|cancel|quit|exit|never ?mind)\W*$/i.test(t)){flow=null;return{a:'<p>No problem, I’ve stopped. Nothing was sent.</p>',c:HELLO[PG][1]}}return flow.t==='check'?inCheck(t):inLead(t)}
- const r=answer(t);if(r)return r;mem.miss=t;
+// ---- the AI. Returns null whenever it can't answer, and the written answers take over
+let rest=0;const AIB={mock:'!mock',check:'!check',ask:'!ask',ccq:'!cc'};
+const md=t=>{const out=[];let li=0;const inl=x=>esc(x).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*(\S.*?)\*/g,'$1');for(const ln of t.split('\n')){const m=ln.match(/^\s*(?:[-*•]|\d+[.)])\s+(.*)/);if(m){if(!li){out.push('<ul>');li=1}out.push('<li>'+inl(m[1])+'</li>')}else{if(li){out.push('</ul>');li=0}if(ln.trim())out.push('<p>'+inl(ln.trim())+'</p>')}}if(li)out.push('</ul>');return out.join('')};
+const bare=h=>h.replace(/<\/(p|li|div)>/g,' ').replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&[a-z#0-9]+;/g,' ').replace(/\s+/g,' ').trim();
+const think=async t=>{if(rest>Date.now()||!window.fetch)return null;
+ const past=hist.filter(x=>!x.f).slice(-8).map(x=>x.u?{role:'user',text:x.u}:{role:'assistant',text:bare(x.r.a).slice(0,480)});if(!past.length||past[past.length-1].text!==t)past.push({role:'user',text:t});
+ try{const c=new AbortController(),k=setTimeout(()=>c.abort(),16000),r=await fetch(API+'chat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({messages:past,page:PG,site:mem.site||''}),signal:c.signal}),j=await r.json();clearTimeout(k);
+  if(r.ok&&j.ok&&j.text){const l=(j.buttons||[]).map(b=>AIB[b]||b).filter(b=>LINKS[b]);if(l.includes('!ask'))mem.miss=t;return{id:'ai',a:md(j.text),l:l.length?l:undefined,c:[],ai:1}}
+  if(r.status===503||r.status===429)rest=Date.now()+45000}catch(e){rest=Date.now()+30000}
+ return null};
+const reply=async(t,typed)=>{
+ if(flow){if(/^\W*(stop|cancel|quit|exit|never ?mind)\W*$/i.test(t)){flow=null;return{a:'<p>No problem, I’ve stopped. Nothing was sent.</p>',c:HELLO[PG][1]}}return flow.t==='check'?inCheck(t):flow.t==='site'?inSite(t):inLead(t)}
+ if(typed){const x=intent(t);if(x)return x;if(/^\W*(yes|yeah|yep|sure|ok|okay|sounds good|do it|yes please|let.?s do it)\W*$/i.test(t)&&mem.last==='!mock')return mockup();
+  if(!/^\W*(hi|hello|hey|thanks|thank you|thx|bye)\W*$/i.test(t)){const a=await think(t);if(a)return a}}
+ const r=answer(t);if(r)return r;if(!typed){const a=await think(t);if(a)return a}mem.miss=t;
  const g=rank(t).filter(x=>x[0]>.9&&x[1].c&&x[1].g!=='co').slice(0,1);
  return{a:'<p>I don’t have a good answer for that, and I’d rather not guess. Want me to send your question to the team? They’ll reply within 1 business day.</p>',l:['!ask','mail'],c:g.length&&g[0][1].c||HELLO[PG][1],miss:1}};
 
@@ -294,7 +326,7 @@ root.innerHTML=`<div class="hi"><button type="button" class="yes"></button><butt
 <button type="button" class="bot" aria-label="Ask Orbi a question" aria-expanded="false" aria-controls="orbi-pan"><span class="lag">${art()}</span></button>
 <div class="pan" id="orbi-pan" role="dialog" aria-label="Chat with Orbi"><div class="hd"><div class="av">${art()}</div><div><b>Orbi</b><span>Coll Business Solutions guide</span></div><button type="button" class="x" aria-label="Close chat">×</button></div>
 <div class="log" role="log" aria-live="polite" tabindex="0" aria-label="Conversation"></div><div class="chips"></div>
-<form><input type="text" aria-label="Your message" placeholder="Ask me anything" autocomplete="off" maxlength="600" enterkeyhint="send"><button aria-label="Send message"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.500 11.500L12 5l6.500 6.500"/></svg></button></form><p class="ft">Automated answers from this website</p></div>`;
+<form><input type="text" aria-label="Your message" placeholder="Ask me anything" autocomplete="off" maxlength="600" enterkeyhint="send"><button aria-label="Send message"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.500 11.500L12 5l6.500 6.500"/></svg></button></form><p class="ft">AI answers can be wrong. Please don’t share private info.</p></div>`;
 document.body.append(root);
 const $=s=>root.querySelector(s),bot=$('.bot'),hi=$('.hi'),log=$('.log'),chips=$('.chips'),inp=$('input'),O=[...root.querySelectorAll('.orb')];
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,small=matchMedia('(max-width:600px)');
@@ -307,18 +339,18 @@ if(!calm){
  addEventListener('scroll',()=>{const d=scrollY-y;y=scrollY;if(Math.abs(d)>600)return;p=Math.max(-40,Math.min(18,p-d*.14));if(!on){on=1;requestAnimationFrame(step)}},{passive:true})}
 // ---- conversation
 const go=(k,q)=>{const L=LINKS[k];if(!L)return null;const main=k[0]==='!'||k==='tcsign';
- if(k[0]==='!'){const b=el('button',main?'p':'');b.type='button';b.textContent=L[0];b.onclick=()=>k==='!ask'?ask('Send a question',()=>startLead(mem.miss?{needs:'A question',message:mem.miss}:{needs:'A question'},mem.miss?'<p>I’ve got your question. I just need to know who to answer.</p>':'<p>Sure. I’ll take your question and pass it on.</p>','ask')):ask(L[1]);return b}
+ if(k[0]==='!'){const b=el('button',main?'p':'');b.type='button';b.textContent=L[0];b.onclick=()=>k==='!ask'?ask('Send a question',()=>startLead(mem.miss?{needs:'A question',message:mem.miss}:{needs:'A question'},mem.miss?'<p>I’ve got your question. I just need to know who to answer.</p>':'<p>Sure. I’ll take your question and pass it on.</p>','ask')):ask(L[1],null,1);return b}
  const a=el('a',main?'p':'');a.textContent=L[0];a.href=L[1];if(/^https?:/.test(L[1])){a.target='_blank';a.rel='noopener'}else if(L[1][0]==='/')a.addEventListener('click',()=>{if(small.matches)show(false,1)});return a};
-const setChips=c=>{chips.replaceChildren(...(c||[]).map(x=>{const b=el('button');b.type='button';b.textContent=x;b.onclick=()=>ask(x);return b}));chips.scrollTop=0};
+const setChips=c=>{chips.replaceChildren(...(c||[]).map(x=>{const b=el('button');b.type='button';b.textContent=x;b.onclick=()=>ask(x,null,1);return b}));chips.scrollTop=0};
 const keep=x=>{hist.push(x);hist=hist.slice(-30);save()};
-const say=(r,re)=>{if(!re)keep({r:{a:r.a,l:r.l,c:r.c}});const m=el('div','m',r.a);if(r.l){const g=el('div','go');g.append(...r.l.map(k=>go(k)).filter(Boolean));if(g.childNodes.length)m.append(g)}log.append(m);setChips(r.c);return m};
+const say=(r,re)=>{if(!re)keep({r:{a:r.a,l:r.l,c:r.c},f:r.flow?1:0});const m=el('div','m',r.a);if(r.l){const g=el('div','go');g.append(...r.l.map(k=>go(k)).filter(Boolean));if(g.childNodes.length)m.append(g)}log.append(m);setChips(r.c);return m};
 const usay=t=>{const u=el('div','m u');u.textContent=t;log.append(u);return u};
 let busy=0;
-const ask=async(t,fn)=>{t=t.trim();if(!t||busy)return;busy=1;keep({u:t});const u=usay(t),d=el('div','m dots','<i></i><i></i><i></i>');log.append(d);setChips([]);log.scrollTop=1e6;cls('think');
+const ask=async(t,fn,chip)=>{t=t.trim();if(!t||busy)return;busy=1;const me={u:t,f:flow||fn?1:0,k:chip||fn?0:1};keep(me);const u=usay(t),d=el('div','m dots','<i></i><i></i><i></i>');log.append(d);setChips([]);log.scrollTop=1e6;cls('think');const slow=setTimeout(()=>{d.setAttribute('aria-label','Orbi is thinking')},900);
  await new Promise(r=>setTimeout(r,calm?60:480));let r;const was=flow;
- try{r=await(fn?fn():reply(t))}catch(e){r=null}
+ try{r=await(fn?fn():reply(t,!chip))}catch(e){r=null}if(flow||was)me.f=1;
  if(!r)r={a:'<p>Sorry, I tripped over that one. Could you say it another way?</p>',c:HELLO[PG][1]};
- d.remove();off('think');if(!flow&&!was){mem.q=t;if(r.g&&r.g!=='co')mem.g=r.g}
+ clearTimeout(slow);d.remove();off('think');mem.last=(r.l||[])[0]||'';if(!flow&&!was){mem.q=t;if(r.g&&r.g!=='co')mem.g=r.g}
  say(r);save();log.scrollTop=Math.max(0,u.offsetTop-12);if(r.joy)cls('joy',1300);busy=0;
  track('orbi_message',{topic:r.miss?'unanswered':r.id||(flow?flow.t:'other')});
  if(matchMedia('(hover:hover)').matches)inp.focus({preventScroll:true})};
@@ -337,7 +369,7 @@ const bar=document.querySelector('.mbar'),lift=()=>root.style.setProperty('--lif
 document.addEventListener('focusin',e=>root.classList.toggle('away',small.matches&&!root.contains(e.target)&&/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)));document.addEventListener('focusout',()=>root.classList.remove('away'));
 };
 let hist=[];
-if(typeof window.__orbiTest==='function'){window.__orbiTest({reply,KB,LINKS,HELLO,reset:()=>{flow=null;mem={}},get flow(){return flow},get mem(){return mem},payload})}
+if(typeof window.__orbiTest==='function'){window.__orbiTest({reply,intent,md,think,KB,LINKS,HELLO,reset:()=>{flow=null;mem={}},get flow(){return flow},get mem(){return mem},payload})}
 const start=()=>window.requestIdleCallback?requestIdleCallback(boot,{timeout:2500}):setTimeout(boot,300);
 if(document.readyState==='complete')start();else addEventListener('load',start);
 })();

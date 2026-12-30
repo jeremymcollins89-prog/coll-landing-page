@@ -4,13 +4,18 @@
 // emailed to the company inbox through Resend (free plan). Nothing is stored.
 //
 //   POST /api/lead    {name, business, phone, email, city, website, needs[], message, hp, t}
-//   GET  /api/health  {ok:true, email:true|false}   email:false = RESEND_API_KEY isn't set yet
+//   GET  /api/health  {ok:true, email:true|false, ai:true|false}   email:false = RESEND_API_KEY isn't set yet
+//   POST /api/chat    {messages:[{role,text}], page, site}   Orbi's answers (src/orbi.js)
+//   POST /api/check   {url}   Orbi's website checkup (src/check.js)
 //
 // Settings (wrangler.toml [vars]): LEAD_TO (who gets the emails), LEAD_FROM (the sender).
 // Secret (set by .github/workflows/leads-worker.yml): RESEND_API_KEY.
 //
 // If email isn't set up, or Resend refuses, the API answers 503 and the page falls back to opening
 // the visitor's email app with the request filled in, so no request is lost.
+
+import { chat } from './orbi.js';
+import { check } from './check.js';
 
 const SITE_ORIGINS = ['https://collbusinesssolutions.com', 'https://www.collbusinesssolutions.com'];
 const NEEDS = ['New website', 'Redo my website', 'Bid app', 'AI phone assistant', 'Coll Timeclock', 'Cleanroom Control', 'Not sure yet'];
@@ -83,7 +88,20 @@ export default {
     }
 
     if (url.pathname === '/api/health' && request.method === 'GET') {
-      return json(200, { ok: true, email: !!env.RESEND_API_KEY }, origin);
+      return json(200, { ok: true, email: !!env.RESEND_API_KEY, ai: !!env.AI }, origin);
+    }
+
+    if ((url.pathname === '/api/chat' || url.pathname === '/api/check') && request.method === 'POST') {
+      if (!origin) return json(403, { ok: false, error: 'Not allowed.' }, '');
+      if (Number(request.headers.get('content-length') || 0) > 12000) return json(413, { ok: false, error: 'long' }, origin);
+      const isChat = url.pathname === '/api/chat', limiter = isChat ? env.CHAT_LIMIT : env.CHECK_LIMIT;
+      if (limiter) {
+        try { if (!(await limiter.limit({ key: request.headers.get('cf-connecting-ip') || 'x' })).success) return json(429, { ok: false, error: 'busy' }, origin); } catch { /* never block a visitor over this */ }
+      }
+      let b;
+      try { b = await request.json(); } catch { return json(400, { ok: false, error: 'bad' }, origin); }
+      const r = isChat ? await chat(b, env) : await check(b);
+      return json(r.status, r.body, origin);
     }
 
     if (url.pathname === '/api/lead' && request.method === 'POST') {
