@@ -1,9 +1,9 @@
 {
-    "version":  "0.9.37",
+    "version":  "0.9.38",
     "win_url":  "https://github.com/jeremymcollins89-prog/coll-landing-page/releases/download/brood-latest/Brood-Setup.exe",
-    "win_size":  494546450,
+    "win_size":  494563572,
     "apk_url":  "https://github.com/jeremymcollins89-prog/coll-landing-page/releases/download/brood-latest/Brood.apk",
-    "apk_size":  293907627,
+    "apk_size":  293925751,
     "win":  "downloads/brood/setup/0.9.28/manifest.json",
     "apk":  "downloads/brood/android/0.9.28/manifest.json"
 }
