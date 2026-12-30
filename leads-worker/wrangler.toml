@@ -15,19 +15,10 @@ LEAD_FROM = "Coll Website <onboarding@resend.dev>"
 # Extra browser origins allowed to post the form, comma-separated (the website and localhost are always allowed).
 ALLOWED_ORIGINS = ""
 
-# Orbi's AI (src/orbi.js). Workers AI on the free plan stops with an error at its daily allowance; it never bills.
-[ai]
-binding = "AI"
-
-# Per visitor, per minute.
-[[ratelimits]]
-name = "CHAT_LIMIT"
-namespace_id = "4101"
-simple = { limit = 12, period = 60 }
-
+# Orbi's website checkup (src/check.js): per visitor, per minute.
 [[ratelimits]]
 name = "CHECK_LIMIT"
-namespace_id = "4102"
+namespace_id = "4101"
 simple = { limit = 5, period = 60 }
 
 # Secret (set by the workflow with `wrangler secret put`, never stored here):

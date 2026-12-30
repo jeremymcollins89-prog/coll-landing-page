@@ -82,5 +82,5 @@ test('spam looks accepted', async () => {
 
 test('health', async () => {
   const r = await worker.fetch(new Request('https://w.dev/api/health'), { RESEND_API_KEY: 'k' });
-  assert.deepEqual(await r.json(), { ok: true, email: true, ai: false });
+  assert.deepEqual(await r.json(), { ok: true, email: true });
 });
