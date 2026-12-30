@@ -1,0 +1,16 @@
+{
+  // collbusinesssolutions.com on Cloudflare (free plan). Cloudflare builds this itself on every push to main:
+  //   Build command:  node cloudflare/build.mjs      Deploy command:  npx wrangler deploy -c cloudflare/wrangler.jsonc
+  "name": "coll-website",
+  "main": "worker.js",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": true,
+  "assets": {
+    "directory": "../_site",
+    "binding": "ASSETS",
+    // Serve files at their exact address (/games.html stays /games.html). The default would redirect every page
+    // to a new address without .html, which Google would have to relearn. worker.js handles folders and the rest.
+    "html_handling": "none",
+    "not_found_handling": "none"
+  }
+}
