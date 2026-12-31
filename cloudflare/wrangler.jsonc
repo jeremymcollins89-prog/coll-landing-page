@@ -5,11 +5,13 @@
   "main": "worker.js",
   "compatibility_date": "2026-10-01",
   "workers_dev": true,
+  "routes": [{ "pattern": "collbusinesssolutions.com/*", "zone_name": "collbusinesssolutions.com" }],
   "assets": {
     "directory": "../_site",
     "binding": "ASSETS",
     // Serve files at their exact address (/games.html stays /games.html). The default would redirect every page
     // to a new address without .html, which Google would have to relearn. worker.js handles folders and the rest.
+    "run_worker_first": ["/*.mp4", "/*.webm", "/*.mp3", "/*.m4a", "/*.ogg", "/*.wav"], // see media() in worker.js
     "html_handling": "none",
     "not_found_handling": "none"
   }
