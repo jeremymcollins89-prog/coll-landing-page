@@ -306,6 +306,7 @@ header nav a:hover,header nav a[aria-current]{color:#fff}
 .showcase .cap a{color:var(--amber);font-weight:600;white-space:nowrap}
 @media(max-width:860px){.showcase .inner{padding:0 20px}.showcase .cap{flex-direction:column;align-items:flex-start}}
 .webhero .req{background:#fff;border-color:transparent;box-shadow:0 40px 80px -30px rgba(0,0,0,.7)}
+.webhero .thanks h2{color:#111417;font-size:28px;margin:0 0 8px}.webhero .thanks p{color:#4B5250}
 .webhero .ticks svg{stroke:#F2B33D}
 .webhero .work{color:#C3C9C6}
 header .cta.amber,.webhero button[type=submit]{background:linear-gradient(180deg,#F8CD6E 0%,#F2B33D 55%,#D38F12 100%);color:#1B1406}
@@ -357,7 +358,7 @@ header .cta.amber,.webhero button[type=submit]{background:linear-gradient(180deg
             <label><input type="checkbox" name="needs" value="Not sure yet">Not sure yet</label>
           </div>
         </fieldset>
-        <label class="f full">Anything else we should know? <span class="opt">(optional)</span><textarea name="message" rows="3" maxlength="2000"></textarea></label>
+        <label class="f full"><span>Anything else we should know? <span class="opt">(optional)</span></span><textarea name="message" rows="3" maxlength="2000"></textarea></label>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="hp" tabindex="-1" autocomplete="off"></label></div>
         <div class="err" id="leadErr" role="alert"></div>
         <button type="submit" id="leadBtn">Send my request</button>
