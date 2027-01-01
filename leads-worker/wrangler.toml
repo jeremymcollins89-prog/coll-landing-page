@@ -6,6 +6,9 @@ compatibility_date = "2026-10-01"
 workers_dev = true
 
 [vars]
+# Our own Google script (google-script/), project "Coll website requests" in the collbusinesssolutions@gmail.com account.
+# It sends every request email. The Resend settings below are only the backup.
+GOOGLE_FORM_URL = "https://script.google.com/macros/s/AKfycbzn9Xzz5F8Y6Zo-JtYh9rbqP14J2mENb5SIbM4X_lcJaoZhmq-qzFm8QgjCOMTA3hMO/exec"
 # Who gets the request emails.
 LEAD_TO = "collbusinesssolutions@gmail.com"
 # The sender. onboarding@resend.dev works right away, but Resend only delivers it to the email address
