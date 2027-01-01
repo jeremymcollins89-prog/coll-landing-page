@@ -1,19 +1,23 @@
 // Coll Business Solutions LLC: website request form handler (Cloudflare Worker, free plan).
 //
 // The "Request a free mockup" form on websites.html posts here. Each request is checked and then
-// emailed to the company inbox through Resend (free plan). Nothing is stored.
+// emailed to the company inbox by our own Google script (google-script/, in the company's Google account),
+// with Resend (free plan) as the backup if Google doesn't answer. Nothing is stored here.
 //
 //   POST /api/lead    {name, business, phone, email, city, website, needs[], message, hp, t}
-//   GET  /api/health  {ok:true, email:true|false}   email:false = RESEND_API_KEY isn't set yet
+//   GET  /api/health  {ok:true, email:true|false}   email:false = no way to send is set up
 //   POST /api/check   {url}   Orbi's website checkup (src/check.js)
 //
-// Settings (wrangler.toml [vars]): LEAD_TO (who gets the emails), LEAD_FROM (the sender).
+// Settings (wrangler.toml [vars]): GOOGLE_FORM_URL (the Google script), LEAD_TO and LEAD_FROM (the Resend backup).
 // Secret (set by .github/workflows/leads-worker.yml): RESEND_API_KEY.
 //
-// If email isn't set up, or Resend refuses, the API answers 503 and the page falls back to opening
+// If neither can send, the API answers 503 and the page falls back to opening
 // the visitor's email app with the request filled in, so no request is lost.
 
 import { check } from './check.js';
+import { leadEmail } from './mail.js';
+
+export { leadEmail };
 
 const SITE_ORIGINS = ['https://collbusinesssolutions.com', 'https://www.collbusinesssolutions.com'];
 const NEEDS = ['New website', 'Redo my website', 'Bid app', 'AI phone assistant', 'Coll Timeclock', 'Cleanroom Control', 'Not sure yet'];
@@ -53,24 +57,24 @@ export function checkLead(body) {
   return { lead };
 }
 
-const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-
-export function leadEmail(lead) {
-  const rows = [
-    ['Name', lead.name], ['Business', lead.business], ['Phone', lead.phone], ['Email', lead.email],
-    ['City', lead.city], ['Current website', lead.website], ['Wants', lead.needs.join(', ')], ['Message', lead.message]
-  ].filter(([, v]) => v);
-  const text = rows.map(([k, v]) => `${k}: ${v}`).join('\n') + '\n\nSent from the request form on collbusinesssolutions.com/websites.html';
-  const html = '<h2 style="font-family:Arial,sans-serif">New website request</h2><table style="font-family:Arial,sans-serif;font-size:15px;border-collapse:collapse">' +
-    rows.map(([k, v]) => `<tr><td style="padding:6px 14px 6px 0;color:#555;vertical-align:top"><b>${esc(k)}</b></td><td style="padding:6px 0;white-space:pre-wrap">${esc(v)}</td></tr>`).join('') +
-    '</table><p style="font-family:Arial,sans-serif;color:#777;font-size:13px">Sent from the request form on collbusinesssolutions.com/websites.html. Reply to this email to answer them directly.</p>';
-  return { subject: `New website request: ${lead.business}`, text, html };
-}
-
 function json(status, body, origin) {
   const h = { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' };
   if (origin) Object.assign(h, { 'access-control-allow-origin': origin, vary: 'Origin' });
   return new Response(JSON.stringify(body), { status, headers: h });
+}
+
+// Hands the request to our Google script. True only when it says the email was sent.
+async function viaGoogle(lead, env) {
+  if (!env.GOOGLE_FORM_URL) return false;
+  try {
+    const res = await fetch(env.GOOGLE_FORM_URL, {
+      method: 'POST', headers: { 'content-type': 'text/plain;charset=utf-8' }, body: JSON.stringify(lead), signal: AbortSignal.timeout(20000)
+    });
+    const j = await res.json();
+    if (j && j.ok === true) return true;
+    console.log('Google script refused the request', res.status, j && j.error);
+  } catch (e) { console.log('Google script unreachable', String(e)); }
+  return false;
 }
 
 export default {
@@ -86,7 +90,7 @@ export default {
     }
 
     if (url.pathname === '/api/health' && request.method === 'GET') {
-      return json(200, { ok: true, email: !!env.RESEND_API_KEY }, origin);
+      return json(200, { ok: true, email: !!(env.GOOGLE_FORM_URL || env.RESEND_API_KEY), google: !!env.GOOGLE_FORM_URL }, origin);
     }
 
     if (url.pathname === '/api/check' && request.method === 'POST') {
@@ -112,8 +116,9 @@ export default {
       if (r.spam) return json(200, { ok: true }, origin); // look normal to bots
       if (r.error) return json(400, { ok: false, error: r.error }, origin);
 
+      if (await viaGoogle(r.lead, env)) return json(200, { ok: true }, origin);
       if (!env.RESEND_API_KEY) return json(503, { ok: false, error: 'email_not_set_up' }, origin);
-      const mail = leadEmail(r.lead);
+      const mail = leadEmail(r.lead, new Date().toLocaleString('en-US', { timeZone: 'America/Denver', weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }));
       const payload = {
         from: env.LEAD_FROM || 'Coll Website <onboarding@resend.dev>',
         to: [env.LEAD_TO || 'collbusinesssolutions@gmail.com'],
